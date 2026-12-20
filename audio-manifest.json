@@ -1,11 +1,11 @@
 {
   "version": "lm-v2-20261220",
-  "total": 148676196,
+  "total": 137363493,
   "files": [
     {
       "path": "audio/a01.m4a",
-      "bytes": 11338670,
-      "dur": 1376
+      "bytes": 25967,
+      "dur": 3
     },
     {
       "path": "audio/a02.m4a",
