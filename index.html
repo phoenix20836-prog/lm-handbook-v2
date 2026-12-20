@@ -801,7 +801,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     box-shadow: 0 1px 4px rgba(0,0,0,0.4);
   }
   #mx-seek.disabled { opacity: 0.4; cursor: default; }
-  .mx-btns { display: grid; grid-template-columns: 1.55fr 0.95fr 0.95fr; gap: 6px; margin-top: 8px; }
+  /* v3.1: 主音樂 4 顆按鈕改 2×2，避免 330px 右欄橫向溢出 */
+  .mx-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .mx-btns .mx-btn { min-width: 0; width: 100%; padding: 0 6px; }
   .mx-btn {
     white-space: nowrap; padding: 0 4px; font-size: 12.5px; gap: 4px;
     height: 40px; border-radius: 10px; font-size: 13px; font-weight: 800;
@@ -1190,6 +1192,19 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   #qlab-resizer:hover::after, #qlab-resizer.dragging::after { background: var(--role-accent); }
 }
 
+
+  /* ===== v3: dedupe toggle, loop buttons ===== */
+  .ql-head, .ql-row { grid-template-columns: 24px 34px minmax(0, 1fr) 50px 52px 54px 44px 54px 96px; }
+  .ql-loop.active-loop { background: rgba(168, 85, 247, 0.22); border-color: rgba(168, 85, 247, 0.7); color: #D8B4FE; font-weight: 800; }
+  [data-theme="light"] .ql-loop.active-loop { background: rgba(126, 34, 206, 0.14); border-color: rgba(126, 34, 206, 0.55); color: #6B21A8; }
+  .ql-badge.merged { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.5); color: #7DD3FC; font-weight: 800; }
+  [data-theme="light"] .ql-badge.merged { color: #0369A1; }
+  .ql-badge.palette { background: rgba(148, 163, 184, 0.16); border-color: rgba(148, 163, 184, 0.45); }
+  #ql-dedupe.on { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.55); color: #7DD3FC; }
+  [data-theme="light"] #ql-dedupe.on { color: #0369A1; }
+  .loop-btn.on, .mp-loop.on { background: #7C3AED !important; border-color: #A78BFA !important; color: #FFFFFF !important; box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.35); }
+  .mp-loop { height: 36px; min-width: 36px; padding: 0 8px; border-radius: 10px; font-size: 15px; font-weight: 800; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-sub); flex: none; }
+  @media (max-width: 420px) { .mini-player { gap: 5px; padding: 0 8px; } .mp-btn { padding: 0 9px; } }
 </style>
 </head>
 <body>
@@ -1257,6 +1272,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         <button class="mx-btn primary" id="mx-play" disabled><span>▶ 播放</span><kbd class="k">Space</kbd></button>
         <button class="mx-btn" id="mx-fade" disabled><span>淡出</span><kbd class="k">F</kbd></button>
         <button class="mx-btn" id="mx-mode">柔切</button>
+        <button class="mx-btn loop-btn" id="mx-loop" title="單曲循環 開／關 (快捷鍵 L)" aria-pressed="true"><span>🔁 單曲循環</span><kbd class="k">L</kbd></button>
       </div>
       <div class="mx-row">
         <label>主音樂音量</label>
@@ -1305,6 +1321,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
           <button data-qscope="act" class="on">本幕排程</button>
           <button data-qscope="all">全劇總排程</button>
         </div>
+        <button class="ql-sbtn on" id="ql-dedupe" title="智慧去重：隱藏各幕頂部「讀本 BGM／環節 BGM／音效」捷徑列中與正文重複的曲目，並合併同幕內連續相同 BGM">去重</button>
         <button class="ql-sbtn sfx-add" id="ql-add-sfx" title="在待命列下方插入一筆音效">＋ 插入音效</button>
         <button class="ql-sbtn" id="ql-h-toggle" title="切換 QLab 面板高度">高度：標準</button>
         <button class="ql-sbtn danger" id="ql-reset" title="恢復本排程預設順序與設定">↺ 重置</button>
@@ -1340,6 +1357,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         <span style="text-align:center">Pre-Wait</span>
         <span style="text-align:center">過渡</span>
         <span style="text-align:center">接續</span>
+        <span style="text-align:center" title="單曲循環">循環</span>
         <span style="text-align:right">剩餘</span>
         <span style="text-align:right">操作</span>
       </div>
@@ -1368,6 +1386,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         <div class="mp-sub" id="mp-sub">雙軌就緒・預設 1.4s 柔切</div>
       </div>
       <button class="mp-mode" id="mp-mode-btn" title="切換切歌模式">柔切</button>
+      <button class="mp-loop" id="mp-loop-btn" title="單曲循環 開／關" aria-pressed="true">🔁</button>
       <button class="mp-btn primary" id="mp-play-btn" disabled>▶ 播放</button>
       <button class="mp-btn" id="mp-fade-btn" disabled>淡出</button>
     </div>
@@ -1482,6 +1501,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       <tr><td><kbd class="k">P</kbd></td><td><b>QLab PANIC</b>：全軌 1.5s 淡出＋取消倒數（再按立刻全軌瞬停）</td></tr>
       <tr><td><kbd class="k">[</kbd> / <kbd class="k">]</kbd></td><td>QLab 待命游標 上移／下移</td></tr>
       <tr><td><kbd class="k">Q</kbd></td><td>循環切換中欄視圖（文本＋QLab ／ 純 QLab ／ 純文本）</td></tr>
+      <tr><td><kbd class="k">L</kbd></td><td><b>單曲循環</b>：切換目前主音樂的單曲循環（與 QLab 該軌 🔁 同步）</td></tr>
       <tr><td><kbd class="k">?</kbd></td><td>開啟／關閉快捷鍵提示</td></tr>
     </table>
   </div>
@@ -1856,6 +1876,103 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   const activeSfx = new Set(); // Set<{ audio, name, src, btn }>
 
+  // ---- v3: single-track loop (單曲循環) ----
+  function lmSrcKey(src) { return (src || "").split("#")[0].split("?")[0]; }
+  function lmIsChainSrc(src) {
+    return !!(src && DATA && DATA.chains && DATA.chains.some((c) => lmSrcKey(c.fromSrc) === lmSrcKey(src)));
+  }
+  function lmFindCue(id) {
+    if (!id) return null;
+    const inPlan = (qlabPlanCues || []).find((c) => c.id === id);
+    if (inPlan) return inPlan;
+    let hit = null;
+    Object.keys(qlabBaseByAct || {}).forEach((k) => {
+      if (hit) return;
+      const f = (qlabBaseByAct[k] || []).find((c) => c.id === id);
+      if (f) hit = f;
+    });
+    if (!hit) hit = (qlabPlanCues || []).find((c) => c.qid === id) || null;
+    return hit;
+  }
+  function qlabCueLoop(cue) {
+    if (!cue) return false;
+    const ov = state.qlabLoop || {};
+    if (Object.prototype.hasOwnProperty.call(ov, cue.id)) return !!ov[cue.id];
+    if (cue.ch === "s") return false;          // SFX default 1x
+    if (cue.autoFollow) return false;          // Auto-Follow needs "ended"
+    if (lmIsChainSrc(cue.src)) return false;   // auto-chain source (開場電台) must end to chain
+    return true;                               // BGM default loop
+  }
+  function desiredBgmLoop(src, cueId) {
+    const cue = lmFindCue(cueId);
+    if (cue && cue.ch !== "s") return qlabCueLoop(cue);
+    const k = lmSrcKey(src);
+    if (k && state.loopBySrc && Object.prototype.hasOwnProperty.call(state.loopBySrc, k)) return !!state.loopBySrc[k];
+    if (lmIsChainSrc(src)) return false;
+    return state.bgmLoop !== false;
+  }
+  function currentBgmLoopOn() {
+    if (curBgm) return !!front.loop;
+    return state.bgmLoop !== false;
+  }
+  function syncLoopButtons() {
+    const on = currentBgmLoopOn();
+    ["#mx-loop", "#mp-loop-btn"].forEach((sel) => {
+      const b = $(sel);
+      if (!b) return;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    try { document.body.dataset.bgmLoop = on ? "1" : "0"; } catch (e) {}
+  }
+  function applyLoopToPlaying(row) {
+    const ids = row ? qlabRowMembers(row).map((m) => m.id).concat([row.id]) : null;
+    if (curBgm && (!row || (qlabBgmCueId && ids.includes(qlabBgmCueId)) || (!qlabBgmCueId && row.src && lmSrcKey(row.src) === lmSrcKey(curBgm.src)))) {
+      const want = desiredBgmLoop(curBgm.src, qlabBgmCueId);
+      front.loop = want; back.loop = want;
+    }
+    if (row && row.ch === "s") {
+      activeSfx.forEach((it) => { if (it.qlabCueId && ids.includes(it.qlabCueId)) it.audio.loop = qlabCueLoop(lmFindCue(it.qlabCueId) || row); });
+    }
+    syncLoopButtons();
+    if (typeof qlabRenderLoopPills === "function") qlabRenderLoopPills();
+  }
+  function toggleBgmLoop() {
+    let next;
+    if (curBgm) {
+      next = !front.loop;
+      const cue = lmFindCue(qlabBgmCueId);
+      if (cue && cue.ch !== "s") {
+        const ids = qlabGroupOf.has(cue.id) ? qlabRowMembers(qlabGroupOf.get(cue.id)).map((m) => m.id) : [cue.id];
+        ids.forEach((id) => { state.qlabLoop[id] = next; });
+        state.qlabLoop[cue.id] = next;
+        if (next) {
+          ids.forEach((id) => { const c = lmFindCue(id); if (c) c.autoFollow = false; });
+          if (qlabGroupOf.has(cue.id)) qlabGroupOf.get(cue.id).autoFollow = false;
+          qlabPersistPlanSafe();
+        }
+      } else {
+        const k = lmSrcKey(curBgm.src);
+        if (lmIsChainSrc(curBgm.src)) state.loopBySrc[k] = next;
+        else state.bgmLoop = next;
+      }
+      front.loop = next;
+      back.loop = next;
+    } else {
+      next = !(state.bgmLoop !== false);
+      state.bgmLoop = next;
+      front.loop = next;
+      back.loop = next;
+    }
+    saveState();
+    syncLoopButtons();
+    if (typeof qlabRenderList === "function" && qlabInitialized) qlabRenderList();
+    toast(next ? "🔁 單曲循環：開啟" : "1× 單曲循環：關閉（播完即停）");
+  }
+  function qlabPersistPlanSafe() {
+    try { if (qlabInitialized && qlabPlanCues.length) qlabPersistPlan(); } catch (e) {}
+  }
+
   function effectiveBgmTargetVol() {
     const base = state.bgmVol;
     if (state.ducking && activeSfx.size > 0) return base * 0.45;
@@ -1925,6 +2042,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
     curBgm = { src, name, start: startSec || 0, btn };
     const targetV = effectiveBgmTargetVol();
+    incoming.loop = desiredBgmLoop(src, qlabBgmCueId);
+    outgoing.loop = false;
+    syncLoopButtons();
 
     if (useHard) {
       outgoing.pause();
@@ -2060,7 +2180,8 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     const startSec = parseFloat(btn.dataset.start || "0") || 0;
     if (typeof qlabSyncFromDom === "function") qlabSyncFromDom(btn);
     if (ch === "s") {
-      playSfx(src, name, btn);
+      const it = playSfx(src, name, btn);
+      if (it && it.qlabCueId) { const c = lmFindCue(it.qlabCueId); if (c) it.audio.loop = qlabCueLoop(c); }
     } else {
       playBgm(src, name, startSec, btn, forceHard);
     }
@@ -2098,6 +2219,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       else b.classList.toggle("playing", bgmPlaying && curBgm && curBgm.src === f);
     });
     syncMacMixer();
+    syncLoopButtons();
     if (typeof qlabSyncRowStates === "function") { qlabSyncRowStates(); qlabUpdateTransport(); }
   }
 
@@ -2717,6 +2839,8 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   $("#mx-play").addEventListener("click", () => $("#mp-play-btn").click());
   $("#mx-fade").addEventListener("click", () => fadeOutBgm());
   $("#mx-mode").addEventListener("click", () => toggleCutMode());
+  if ($("#mx-loop")) $("#mx-loop").addEventListener("click", () => toggleBgmLoop());
+  if ($("#mp-loop-btn")) $("#mp-loop-btn").addEventListener("click", () => toggleBgmLoop());
   $("#mx-duck").addEventListener("click", () => $("#duck-toggle").click());
   $("#mx-stop-sfx").addEventListener("click", () => stopAllSfx());
   $("#mx-bgm-vol").addEventListener("input", (e) => {
@@ -2755,6 +2879,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (k === "j" || k === "J") { e.preventDefault(); advanceCue(false); return; }
     if (k === "ArrowLeft" || k === "k" || k === "K") { e.preventDefault(); retreatCue(); return; }
     if (k === "f" || k === "F") { e.preventDefault(); fadeOutBgm(); return; }
+    if (k === "l" || k === "L") { e.preventDefault(); toggleBgmLoop(); return; }
     if (/^[1-6]$/.test(k)) { e.preventDefault(); triggerMacPad(+k - 1); return; }
     if (k === "0") { e.preventDefault(); if (activeSfx.size) stopAllSfx(); return; }
     if (k === "m" || k === "M") { e.preventDefault(); $("#tb-onlyme-btn").click(); return; }
@@ -2796,6 +2921,10 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (!["act", "all"].includes(state.qlabScope)) state.qlabScope = "act";
     if (typeof state.qlabHeight !== "number" || state.qlabHeight < 185 || state.qlabHeight > 560) state.qlabHeight = 296;
     if (!state.qlabPlans || typeof state.qlabPlans !== "object") state.qlabPlans = {};
+    if (typeof state.qlabDedupe !== "boolean") state.qlabDedupe = true;
+    if (!state.qlabLoop || typeof state.qlabLoop !== "object") state.qlabLoop = {};
+    if (!state.loopBySrc || typeof state.loopBySrc !== "object") state.loopBySrc = {};
+    if (typeof state.bgmLoop !== "boolean") state.bgmLoop = true;
     if (!state.qlabStandby || typeof state.qlabStandby !== "object") state.qlabStandby = {};
   }
 
@@ -2843,10 +2972,14 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
           const context = qlabExtractContext(btn);
           const preWait = qlabDetectPreWait(btn, name);
           const autoFollow = !!(DATA.chains && src && DATA.chains.some((c) => c.fromSrc === src));
+          const mgBox = btn.closest(".mg");
+          const mlEl = mgBox ? mgBox.querySelector(".ml") : null;
+          const zone = mgBox ? "palette" : (btn.closest(".readcue") ? "readcue" : "flow");
           const cue = {
             id: qid, qid, actId: a.id, actShort: a.short || a.id,
             src, name, ch, start, nofile, context,
-            preWait, cut: "inherit", autoFollow, skipped: false, inserted: false
+            preWait, cut: "inherit", autoFollow, skipped: false, inserted: false,
+            palette: !!mgBox, zone, zoneLabel: mlEl ? (mlEl.textContent || "").trim() : ""
           };
           list.push(cue);
           if (a.id.startsWith("act")) qlabBaseAll.push(cue);
@@ -2854,6 +2987,116 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       }
       qlabBaseByAct[a.id] = list;
     });
+  }
+
+  // ---- v3: smart dedupe (palette shortcuts + consecutive same BGM within one act) ----
+  let qlabPlanCues = [];    // full underlying plan (all original cards)
+  let qlabGroupOf = new Map(); // underlying cue id -> display row cue
+
+  function qlabDedupeOn() {
+    return state.qlabDedupe !== false;
+  }
+
+  function qlabIdent(c) {
+    const src = (c.src || "").split("#")[0].split("?")[0];
+    const base = src || ("nofile:" + (c.name || ""));
+    return (c.ch || "m") + "|" + base + "|" + (Number(c.start) || 0);
+  }
+
+  function qlabApplyDedupe() {
+    qlabGroupOf = new Map();
+    if (!qlabDedupeOn()) {
+      qlabCues = qlabPlanCues.map((c) => { c.mergeCount = 1; c.memberIds = [c.id]; c.members = [c]; qlabGroupOf.set(c.id, c); return c; });
+      qlabFixStandby();
+      return;
+    }
+    // 1) Hide act-top shortcut palette buttons (.mg) whose track also appears on a real card in the same act
+    const bodyIds = new Map();
+    qlabPlanCues.forEach((c) => {
+      if (c.inserted || c.palette) return;
+      if (!bodyIds.has(c.actId)) bodyIds.set(c.actId, new Set());
+      bodyIds.get(c.actId).add(qlabIdent(c));
+    });
+    const hiddenByKey = new Map();
+    const kept = [];
+    qlabPlanCues.forEach((c) => {
+      const s = bodyIds.get(c.actId);
+      if (!c.inserted && c.palette && s && s.has(qlabIdent(c))) {
+        const k = c.actId + "#" + qlabIdent(c);
+        if (!hiddenByKey.has(k)) hiddenByKey.set(k, []);
+        hiddenByKey.get(k).push(c);
+        return;
+      }
+      kept.push(c);
+    });
+    // 2) Merge consecutive identical BGM within the same act (never SFX, never across acts, never different start offset)
+    const groups = [];
+    kept.forEach((c) => {
+      const g = groups[groups.length - 1];
+      const prev = g ? g.members[g.members.length - 1] : null;
+      if (g && !c.inserted && !prev.inserted && c.ch !== "s" && prev.ch !== "s" &&
+          prev.actId === c.actId && qlabIdent(prev) === qlabIdent(c)) {
+        g.members.push(c);
+      } else {
+        groups.push({ members: [c] });
+      }
+    });
+    const claimed = new Set();
+    qlabCues = groups.map((g) => {
+      const rep = Object.assign({}, g.members[0]);
+      const mem = g.members.slice();
+      const k = rep.actId + "#" + qlabIdent(rep);
+      if (!claimed.has(k) && hiddenByKey.has(k)) {
+        claimed.add(k);
+        hiddenByKey.get(k).forEach((h) => mem.push(h));
+      }
+      rep.members = mem;
+      rep.memberIds = mem.map((m) => m.id);
+      rep.mergeCount = mem.length;
+      mem.forEach((m) => qlabGroupOf.set(m.id, rep));
+      return rep;
+    });
+    qlabFixStandby();
+  }
+
+  function qlabFixStandby() {
+    const key = qlabScopeKey();
+    let sid = state.qlabStandby[key];
+    if (sid && qlabGroupOf.has(sid)) sid = qlabGroupOf.get(sid).id;
+    const ok = sid && qlabCues.some((c) => c.id === sid && !c.skipped);
+    if (!ok) {
+      const first = qlabCues.find((c) => !c.skipped) || qlabCues[0];
+      sid = first ? first.id : "";
+    }
+    state.qlabStandby[key] = sid;
+  }
+
+  function qlabMoveRow(fromIdx, toIdx) {
+    const arr = qlabCues.slice();
+    if (!arr[fromIdx] || !arr[toIdx]) return;
+    const tmp = arr[fromIdx]; arr[fromIdx] = arr[toIdx]; arr[toIdx] = tmp;
+    // Rebuild underlying plan in display-group order so hidden palette members travel with their group
+    const next = [];
+    const used = new Set();
+    arr.forEach((row) => {
+      qlabRowMembers(row).forEach((m) => { if (!used.has(m.id)) { next.push(m); used.add(m.id); } });
+    });
+    qlabPlanCues.forEach((c) => { if (!used.has(c.id)) next.push(c); });
+    qlabPlanCues = next;
+    qlabApplyDedupe();
+  }
+
+  function qlabPlanIndexOf(id) {
+    return qlabPlanCues.findIndex((c) => c.id === id);
+  }
+
+  function qlabRowMembers(row) {
+    return (row && row.members && row.members.length) ? row.members : (row ? [row] : []);
+  }
+
+  function qlabSetRowProp(row, prop, val) {
+    row[prop] = val;
+    qlabRowMembers(row).forEach((m) => { m[prop] = val; });
   }
 
   function qlabLoadActiveList() {
@@ -2894,23 +3137,17 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       // Append any newly discovered base cues not in saved plan
       const seen = new Set(built.map((c) => c.id));
       base.forEach((orig) => { if (!seen.has(orig.id)) built.push(Object.assign({}, orig)); });
-      qlabCues = built;
+      qlabPlanCues = built;
     } else {
-      qlabCues = base.map((c) => Object.assign({}, c));
+      qlabPlanCues = base.map((c) => Object.assign({}, c));
     }
 
-    // Ensure valid standby cursor
-    const curId = state.qlabStandby[key];
-    const hasCur = curId && qlabCues.some((c) => c.id === curId && !c.skipped);
-    if (!hasCur) {
-      const first = qlabCues.find((c) => !c.skipped) || qlabCues[0];
-      state.qlabStandby[key] = first ? first.id : "";
-    }
+    qlabApplyDedupe();
   }
 
   function qlabPersistPlan() {
     const key = qlabScopeKey();
-    state.qlabPlans[key] = qlabCues.map((c) => ({
+    state.qlabPlans[key] = qlabPlanCues.map((c) => ({
       id: c.id, inserted: !!c.inserted,
       actId: c.actId, actShort: c.actShort,
       src: c.src, name: c.name, ch: c.ch, start: c.start, context: c.context,
@@ -2987,7 +3224,8 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     const btn = el.matches && el.matches("button.mp[data-qid]") ? el : (el.querySelector ? el.querySelector("button.mp[data-qid]") : null);
     if (!btn || !btn.dataset.qid) return;
     const qid = btn.dataset.qid;
-    const found = qlabCues.find((c) => c.qid === qid);
+    let found = qlabCues.find((c) => c.qid === qid);
+    if (!found && qlabGroupOf.has(qid)) found = qlabGroupOf.get(qid);
     if (found) {
       qlabSetStandbyById(found.id, true);
     }
@@ -3008,6 +3246,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (cue.ch === "s") {
       const item = playSfx(cue.src, cue.name, domBtn, cue.id);
       if (item && item.audio) {
+        item.audio.loop = qlabCueLoop(cue);
         item.audio.addEventListener("ended", () => qlabOnSfxEnded(cue.id), { once: true });
       }
     } else {
@@ -3084,6 +3323,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   }
 
   function qlabTriggerAutoFollow(endedCueId) {
+    if (qlabGroupOf.has(endedCueId)) endedCueId = qlabGroupOf.get(endedCueId).id;
     const idx = qlabCues.findIndex((c) => c.id === endedCueId);
     if (idx < 0) return false;
     const cue = qlabCues[idx];
@@ -3187,6 +3427,18 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     return "-" + macFmt(rem);
   }
 
+  function qlabRenderLoopPills() {
+    if (!qlabInitialized) return;
+    $$("#qlab-list .ql-row").forEach((row) => {
+      const cue = qlabCues.find((c) => c.id === row.dataset.cid);
+      const b = row.querySelector(".ql-loop");
+      if (!cue || !b) return;
+      const on = qlabCueLoop(cue);
+      b.classList.toggle("active-loop", on);
+      b.textContent = on ? "🔁" : "1×";
+    });
+  }
+
   function qlabRenderList() {
     const box = $("#qlab-list");
     if (!box) return;
@@ -3218,6 +3470,10 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       if (cue.start > 0) badges.push('<span class="ql-badge">' + macFmt(cue.start) + ' 起播</span>');
       if (cue.nofile) badges.push('<span class="ql-badge nofile">自備曲</span>');
       if (cue.inserted) badges.push('<span class="ql-badge">自訂</span>');
+      if (cue.mergeCount > 1) badges.push('<span class="ql-badge merged" title="已合併 ' + cue.mergeCount + ' 張重複卡（含本幕頂部捷徑列）">×' + cue.mergeCount + '</span>');
+      if (cue.palette) badges.push('<span class="ql-badge palette" title="本幕頂部捷徑列按鈕">捷徑列</span>');
+      const loopOn = qlabCueLoop(cue);
+      const loopCls = "ql-pill ql-loop" + (loopOn ? " active-loop" : "");
 
       row.innerHTML =
         '<div class="ql-st"></div>' +
@@ -3234,6 +3490,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         '<button class="' + pwCls + ' ql-pw" title="點擊循環調整 Pre-Wait 延遲 (0/1/2/3/5s)">' + pwText + '</button>' +
         '<button class="' + cutCls + ' ql-cut" title="點擊切換 柔切 / 瞬切">' + cutText + '</button>' +
         '<button class="' + afCls + ' ql-af" title="播完自動接下一軌 Auto-Follow">' + (cue.autoFollow ? "↓ 自動" : "—") + '</button>' +
+        '<button class="' + loopCls + '" title="' + (loopOn ? "🔁 單曲循環中（點擊改為 1× 播完即停）" : "1× 播完即停（點擊改為 🔁 單曲循環）") + '">' + (loopOn ? "🔁" : "1×") + '</button>' +
         '<div class="ql-rem"></div>' +
         '<div class="ql-ops">' +
           '<button class="ql-ibtn play-now" title="立即單獨試播此軌">▶</button>' +
@@ -3259,7 +3516,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       row.querySelector(".ql-pw").addEventListener("click", (ev) => {
         ev.stopPropagation();
         const pos = QLAB_PREWAIT_STEPS.indexOf(cue.preWait);
-        cue.preWait = QLAB_PREWAIT_STEPS[(pos + 1) % QLAB_PREWAIT_STEPS.length];
+        qlabSetRowProp(cue, "preWait", QLAB_PREWAIT_STEPS[(pos + 1) % QLAB_PREWAIT_STEPS.length]);
         qlabPersistPlan();
         qlabRenderList();
       });
@@ -3269,7 +3526,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       if (cue.ch !== "s") {
         cutBtn.addEventListener("click", (ev) => {
           ev.stopPropagation();
-          cue.cut = cue.cut === "hard" ? "soft" : "hard";
+          qlabSetRowProp(cue, "cut", cue.cut === "hard" ? "soft" : "hard");
           qlabPersistPlan();
           qlabRenderList();
         });
@@ -3278,8 +3535,29 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       // Auto-Follow toggle
       row.querySelector(".ql-af").addEventListener("click", (ev) => {
         ev.stopPropagation();
-        cue.autoFollow = !cue.autoFollow;
+        const nextAf = !cue.autoFollow;
+        qlabSetRowProp(cue, "autoFollow", nextAf);
+        if (nextAf) {
+          // mutual exclusion: Auto-Follow needs the track to end, so loop must be off
+          qlabRowMembers(cue).forEach((m) => { state.qlabLoop[m.id] = false; });
+          state.qlabLoop[cue.id] = false;
+        }
         qlabPersistPlan();
+        applyLoopToPlaying(cue);
+        qlabRenderList();
+      });
+
+      // Loop toggle (mutual exclusion with Auto-Follow)
+      row.querySelector(".ql-loop").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const next = !qlabCueLoop(cue);
+        const mem = qlabRowMembers(cue);
+        mem.forEach((m) => { state.qlabLoop[m.id] = next; });
+        state.qlabLoop[cue.id] = next;
+        if (next && cue.autoFollow) qlabSetRowProp(cue, "autoFollow", false);
+        saveState();
+        qlabPersistPlan();
+        applyLoopToPlaying(cue);
         qlabRenderList();
       });
 
@@ -3293,18 +3571,14 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       row.querySelector(".move-up").addEventListener("click", (ev) => {
         ev.stopPropagation();
         if (idx <= 0) return;
-        const tmp = qlabCues[idx - 1];
-        qlabCues[idx - 1] = cue;
-        qlabCues[idx] = tmp;
+        qlabMoveRow(idx, idx - 1);
         qlabPersistPlan();
         qlabRenderList();
       });
       row.querySelector(".move-dn").addEventListener("click", (ev) => {
         ev.stopPropagation();
         if (idx >= qlabCues.length - 1) return;
-        const tmp = qlabCues[idx + 1];
-        qlabCues[idx + 1] = cue;
-        qlabCues[idx] = tmp;
+        qlabMoveRow(idx, idx + 1);
         qlabPersistPlan();
         qlabRenderList();
       });
@@ -3314,14 +3588,17 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       if (delBtn) {
         delBtn.addEventListener("click", (ev) => {
           ev.stopPropagation();
-          qlabCues.splice(idx, 1);
+          const pi = qlabPlanIndexOf(cue.id);
+          if (pi >= 0) qlabPlanCues.splice(pi, 1);
+          qlabApplyDedupe();
           qlabPersistPlan();
           qlabRenderList();
         });
       } else {
         row.querySelector(".skip-cue").addEventListener("click", (ev) => {
           ev.stopPropagation();
-          cue.skipped = !cue.skipped;
+          const nextSkip = !cue.skipped;
+          qlabSetRowProp(cue, "skipped", nextSkip);
           if (cue.skipped && state.qlabStandby[qlabScopeKey()] === cue.id) {
             const nxt = qlabFindNextUnskipped(idx);
             const prv = qlabFindPrevUnskipped(idx);
@@ -3515,7 +3792,15 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
           context: "手動插入音效（" + (pad.sub || "疊播") + "）",
           preWait: 0, cut: "inherit", autoFollow: false, skipped: false, inserted: true
         };
-        qlabCues.splice(insertAt, 0, newCue);
+        let planAt = qlabPlanCues.length;
+        if (idx >= 0 && qlabCues[idx]) {
+          const mem = qlabRowMembers(qlabCues[idx]);
+          const last = mem[mem.length - 1];
+          const pi = qlabPlanIndexOf(last.id);
+          planAt = pi >= 0 ? pi + 1 : qlabPlanCues.length;
+        }
+        qlabPlanCues.splice(planAt, 0, newCue);
+        qlabApplyDedupe();
         qlabPersistPlan();
         qlabRenderList();
         pop.classList.remove("show");
@@ -3580,6 +3865,23 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       if (pop.classList.contains("show") && !ev.target.closest("#ql-sfx-pop") && !ev.target.closest("#ql-add-sfx")) {
         pop.classList.remove("show");
       }
+    });
+
+    // Dedupe toggle
+    const dd = $("#ql-dedupe");
+    const syncDd = () => {
+      if (!dd) return;
+      dd.classList.toggle("on", qlabDedupeOn());
+      dd.textContent = qlabDedupeOn() ? "去重" : "全列";
+    };
+    syncDd();
+    if (dd) dd.addEventListener("click", () => {
+      state.qlabDedupe = !qlabDedupeOn();
+      saveState();
+      syncDd();
+      qlabApplyDedupe();
+      qlabRenderList();
+      toast(qlabDedupeOn() ? ("智慧去重：顯示 " + qlabCues.length + " 軌（原 " + qlabPlanCues.length + " 張卡）") : ("全列：顯示全部 " + qlabCues.length + " 張音訊卡"));
     });
 
     // Reset current plan
