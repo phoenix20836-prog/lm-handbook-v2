@@ -1,4 +1,4 @@
-const SHELL_CACHE = "lm-v2-shell-v2";
+const SHELL_CACHE = "lm-v2-shell-v3";
 const AUDIO_CACHE = "lm-v2-audio-v1";
 const SHELL_URLS = [
   "./",
