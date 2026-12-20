@@ -194,6 +194,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 
 /* Act Quick Strip 36px */
 .actstrip {
+  position: relative; z-index: 65;
   height: var(--actstrip-h); flex: none;
   display: flex; align-items: center; gap: 6px;
   padding: 0 10px;
@@ -1694,7 +1695,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-  const AUDIO_CACHE = "lm-v2-audio-v2";
+  const AUDIO_CACHE = "lm-v2-audio-v3";
   const KEY_STORAGE = "lm_v2_key";
   const STATE_STORAGE = "lm_v2_state";
 
@@ -1827,6 +1828,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
     // Inject full verbatim script HTML
     $("#script-root").innerHTML = DATA.mainHtml;
+    lmPromoteWitnessAudio();
 
     // Open all <details class="flow"> by default for seamless Cue flow
     $$("details.flow").forEach((d) => d.setAttribute("open", ""));
@@ -2056,6 +2058,22 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   // ---- v3: single-track loop (單曲循環) ----
   function lmSrcKey(src) { return (src || "").split("#")[0].split("?")[0]; }
+  // 證人證詞音頻（錄音筆證人 a28）＝完整主音頻，不視為疊播音效
+  function lmIsWitnessSrc(src) { return /(^|\/)a28\.m4a$/.test(lmSrcKey(src)); }
+  function lmPromoteWitnessAudio() {
+    $$('button.mp[data-f]').forEach((b) => {
+      if (!lmIsWitnessSrc(b.dataset.f)) return;
+      b.dataset.ch = "m";
+      b.classList.add("witness-main");
+      const tn = b.firstChild;
+      if (tn && tn.nodeType === 3 && /音效/.test(tn.nodeValue)) tn.nodeValue = tn.nodeValue.replace("音效", "音樂");
+    });
+    ((DATA && DATA.sfxBoard) || []).forEach((p) => {
+      if (!lmIsWitnessSrc(p.src)) return;
+      p.ch = "m";
+      p.sub = "主音頻・第7幕證詞（不循環）";
+    });
+  }
   function lmIsRainSrc(src) { return /(^|\/)a01\.m4a$/.test(lmSrcKey(src)); }
   function lmIsRainCue(cue) {
     if (!cue) return false;
@@ -2086,6 +2104,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (cue.autoFollow) return false;          // Auto-Follow needs "ended"
     if (lmIsChainSrc(cue.src)) return false;   // auto-chain source (開場電台) must end to chain
     if (lmIsRainCue(cue)) return false;        // Thunder&Rain = 3 秒讀本開始提示音 → default 1×
+    if (lmIsWitnessSrc(cue.src)) return false; // 證人證詞完整音頻 → default 1×（播完即停）
     return true;                               // BGM default loop
   }
   function desiredBgmLoop(src, cueId) {
@@ -2095,6 +2114,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (k && state.loopBySrc && Object.prototype.hasOwnProperty.call(state.loopBySrc, k)) return !!state.loopBySrc[k];
     if (lmIsChainSrc(src)) return false;
     if (lmIsRainSrc(src)) return false;
+    if (lmIsWitnessSrc(src)) return false;
     return state.bgmLoop !== false;
   }
   function currentBgmLoopOn() {
@@ -2434,6 +2454,10 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     $("#drawer-backdrop").classList.add("show");
     $("#" + id).classList.add("open");
     if (id === "drawer-props") renderPropsDrawer("act");
+    if (id === "drawer-sfx" && typeof qlabInitialized !== "undefined" && qlabInitialized) {
+      qlabLoadActiveList();
+      qlabRenderList();
+    }
   }
   function closeDrawers() {
     openDrawerId = null;
@@ -2809,9 +2833,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     grid.innerHTML = "";
     macPads = [];
     const seen = new Set();
-    // 1) existing SFX board pads (SFX first)
+    // 1) existing SFX board pads (SFX first)＋證人證詞主音頻（保留原播板第 2 格位置）
     (DATA.sfxBoard || []).forEach((p) => {
-      if (p.ch === "s" && p.src && !seen.has(p.src)) { seen.add(p.src); macPads.push({ ch: "s", src: p.src, name: p.name, label: p.label, sub: p.sub }); }
+      if ((p.ch === "s" || lmIsWitnessSrc(p.src)) && p.src && !seen.has(p.src)) { seen.add(p.src); macPads.push({ ch: lmIsWitnessSrc(p.src) ? "m" : "s", src: p.src, name: p.name, label: p.label, sub: p.sub }); }
     });
     // 2) other distinct SFX used by cue cards
     $$("button.mp[data-ch=s]").forEach((b) => {
@@ -2820,7 +2844,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     });
     // 3) fill remaining slots with the board's BGM shortcuts (clearly marked as 主音樂)
     (DATA.sfxBoard || []).forEach((p) => {
-      if (macPads.length < 6 && p.ch !== "s" && p.src) macPads.push({ ch: "m", src: p.src, name: p.name, label: p.label, sub: p.sub });
+      if (macPads.length < 6 && p.ch !== "s" && p.src && !macPads.some((x) => x.src === p.src)) macPads.push({ ch: "m", src: p.src, name: p.name, label: p.label, sub: p.sub });
     });
     macPads = macPads.slice(0, 6);
     for (let i = 0; i < 6; i++) {
@@ -4039,10 +4063,11 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (!qlabCues.length) {
       box.innerHTML = qlabInDarkScope()
         ? ('<div class="ql-empty">' + (qlabDarkRange() === "act" ? "本幕" : "全劇") + '沒有小黑屋音樂</div>')
-        : '<div class="ql-empty">本幕無音訊 Cue（可切「全劇總排程」或按「＋ 插入音效」）</div>';
+        : '<div class="ql-empty">' + qlabEmptyText(false) + '</div>';
       qlabUpdateTransport();
       qlabRenderDarkStrip();
       if (typeof mqlRender === "function") mqlRender();
+      qlabApplyAllScroll();
       return;
     }
 
@@ -4221,6 +4246,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     qlabUpdateTransport();
     qlabRenderDarkStrip();
     if (typeof mqlRender === "function") mqlRender();
+    qlabApplyAllScroll();
   }
 
   function qlabSyncRowStates() {
@@ -4419,15 +4445,39 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     });
   }
 
+  function qlabEmptyText(mobile) {
+    if (state.act === "intro" || state.act === "props") return "本頁無音訊排程（可切至全劇或小黑屋）";
+    return mobile ? "本幕無音訊 Cue（可切「全劇」）" : "本幕無音訊 Cue（可切「全劇總排程」或按「＋ 插入音效」）";
+  }
+
   function qlabOnActChange() {
     if (!DATA || !qlabInitialized) return;
-    if (state.qlabScope === "act" || (qlabInDarkScope() && qlabDarkRange() === "act")) {
-      qlabLoadActiveList();
-      qlabRenderList();
-    } else {
-      qlabRenderDarkStrip();
-    }
+    qlabLoadActiveList();
+    if (state.qlabScope === "all") qlabFollowActInAll();
+    const ql = $("#qlab-list"); if (ql) ql.scrollTop = 0;
+    const ms = $("#mql-scroll"); if (ms) ms.scrollTop = 0;
+    qlabRenderList();
     renderRoomMusicButtons();
+  }
+
+  // 全劇總排程：切幕後把待命游標與捲動位置對齊到新幕第一軌（若該幕在全劇中有排程）
+  function qlabFollowActInAll() {
+    const idx = qlabCues.findIndex((c) => c.actId === state.act && !c.skipped);
+    if (idx < 0) return;
+    state.qlabStandby["all"] = qlabCues[idx].id;
+    qlabScrollAllTo = qlabCues[idx].id;
+  }
+  let qlabScrollAllTo = null;
+  function qlabApplyAllScroll() {
+    if (!qlabScrollAllTo) return;
+    const id = qlabScrollAllTo; qlabScrollAllTo = null;
+    [["#qlab-list", ".ql-row"], ["#mql-scroll", ".mql-card"]].forEach(([boxSel, rowSel]) => {
+      const box = $(boxSel); if (!box) return;
+      const row = box.querySelector(rowSel + '[data-cid="' + CSS.escape(id) + '"]');
+      if (!row) return;
+      const br = box.getBoundingClientRect(), rr = row.getBoundingClientRect();
+      box.scrollTop += (rr.top - br.top);
+    });
   }
 
   function initQlab() {
@@ -4660,7 +4710,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     box.innerHTML = "";
     const dark = qlabInDarkScope();
     if (!qlabCues.length) {
-      box.innerHTML = '<div class="mql-empty">' + (dark ? ((qlabDarkRange() === "act" ? "本幕" : "全劇") + "沒有小黑屋音樂") : "本幕無音訊 Cue（可切「全劇」）") + '</div>';
+      box.innerHTML = '<div class="mql-empty">' + (dark ? ((qlabDarkRange() === "act" ? "本幕" : "全劇") + "沒有小黑屋音樂") : qlabEmptyText(true)) + '</div>';
     }
     const showActTag = state.qlabScope === "all";
     qlabCues.forEach((cue, idx) => {
