@@ -869,6 +869,327 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   .mac-help-card td { padding: 6px 4px; border-bottom: 1px solid var(--border); color: var(--text-sub); }
   .mac-help-card td:first-child { width: 150px; white-space: nowrap; }
 }
+
+/* ==================== QLAB SHOW CONTROL (>= 1024px ONLY) ==================== */
+#center-col { display: contents; }
+.qlab-only { display: none !important; }
+
+@media (min-width: 1024px) {
+  .qlab-only { display: revert !important; }
+  #center-col {
+    grid-column: 2; grid-row: 3;
+    display: flex; flex-direction: column;
+    min-width: 0; min-height: 0; overflow: hidden;
+    position: relative; background: var(--bg);
+  }
+  #center-col #script-scroll {
+    grid-column: auto; grid-row: auto;
+    flex: 1 1 0%; min-height: 0; overflow-y: auto;
+    padding: 18px 28px 96px;
+  }
+  #center-col #mac-cuebar {
+    left: 50%; bottom: 14px;
+    max-width: calc(100% - 32px);
+  }
+
+  /* View mode visibility */
+  #center-col[data-qview="text"] #qlab-panel,
+  #center-col[data-qview="text"] #qlab-resizer { display: none !important; }
+  #center-col[data-qview="qlab"] #script-scroll,
+  #center-col[data-qview="qlab"] #qlab-resizer,
+  #center-col[data-qview="qlab"] #mac-cuebar { display: none !important; }
+  #center-col[data-qview="qlab"] #qlab-panel {
+    flex: 1 1 0% !important; height: auto !important; max-height: none !important;
+  }
+
+  /* Top view switcher bar (36px) */
+  #qlab-viewbar {
+    flex: none; height: 38px;
+    display: flex !important; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 0 12px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    z-index: 20;
+  }
+  .ql-seg {
+    display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .ql-seg button {
+    height: 26px; padding: 0 11px; border-radius: 7px; font-size: 12px; font-weight: 700;
+    color: var(--text-sub); display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap; transition: background 0.14s, color 0.14s;
+  }
+  .ql-seg button:hover { color: var(--text); }
+  .ql-seg button.on {
+    background: var(--role-soft); color: var(--role-accent);
+    box-shadow: inset 0 0 0 1px var(--role-accent);
+  }
+  .ql-vright {
+    display: flex; align-items: center; gap: 6px; position: relative;
+  }
+  #center-col[data-qview="text"] .ql-vright { display: none; }
+  #center-col[data-qview="qlab"] #ql-h-toggle { display: none; }
+  .ql-sbtn {
+    height: 26px; padding: 0 9px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text-sub);
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  }
+  .ql-sbtn:hover { color: var(--text); border-color: var(--border-strong); }
+  .ql-sbtn.on { background: var(--role-soft); border-color: var(--role-accent); color: var(--role-accent); }
+  .ql-sbtn.sfx-add { border-color: var(--sfx-border); color: var(--sfx-text); background: var(--sfx-bg); }
+  .ql-sbtn.danger:hover { border-color: rgba(255,93,108,0.5); color: var(--danger); }
+
+  /* Insert SFX Popover */
+  #ql-sfx-pop {
+    display: none; position: absolute; top: 32px; right: 0; z-index: 60;
+    width: 240px; padding: 8px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+  #ql-sfx-pop.show { display: block; }
+  #ql-sfx-pop .pop-title {
+    font-size: 11px; font-weight: 800; color: var(--text-dim);
+    padding: 2px 4px 6px; letter-spacing: 0.04em;
+  }
+  #ql-sfx-pop .pop-item {
+    width: 100%; text-align: left; padding: 7px 9px; border-radius: 8px;
+    font-size: 12px; font-weight: 700; color: var(--sfx-text);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 3px; background: var(--sfx-bg); border: 1px solid var(--sfx-border);
+  }
+  #ql-sfx-pop .pop-item:hover { filter: brightness(1.12); }
+  #ql-sfx-pop .pop-item span { font-size: 10.5px; opacity: 0.78; font-weight: 600; }
+
+  /* QLab Panel Container */
+  #qlab-panel {
+    flex: none;
+    height: var(--qlab-h, 292px);
+    min-height: 185px; max-height: 68vh;
+    display: flex !important; flex-direction: column;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-strong);
+    overflow: hidden;
+  }
+
+  /* Transport Header (GO / Standby / PANIC) */
+  #qlab-transport {
+    flex: none; display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border-bottom: 1px solid var(--border);
+  }
+  #qlab-go {
+    flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 14px; border-radius: 11px;
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+    color: #04150B; font-weight: 900; font-size: 13.5px;
+    display: inline-flex; align-items: center; gap: 9px;
+    box-shadow: 0 4px 16px rgba(34, 197, 94, 0.30);
+    transition: transform 0.08s, filter 0.12s;
+  }
+  #qlab-go:hover { filter: brightness(1.06); }
+  #qlab-go:active { transform: scale(0.985); }
+  #qlab-go:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+  #qlab-go.waiting {
+    background: linear-gradient(135deg, #F59E0B, #D97706);
+    color: #1A1003; box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+  }
+  #qlab-go .go-pill {
+    flex: none; padding: 2px 7px; border-radius: 6px;
+    background: rgba(4, 21, 11, 0.20); font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
+  }
+  #qlab-go .go-label {
+    flex: 1; min-width: 0; text-align: left;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #qlab-go .go-meta {
+    flex: none; font-size: 11px; font-weight: 800; opacity: 0.85;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  #qlab-go kbd.k { background: rgba(4,21,11,0.18); border-color: rgba(4,21,11,0.3); color: inherit; }
+
+  .ql-nav {
+    flex: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .ql-step {
+    width: 32px; height: 36px; border-radius: 9px;
+    background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+    font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ql-step:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  #qlab-stat {
+    flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px;
+    min-width: 74px; padding: 0 4px;
+  }
+  #qlab-stat .st-pos { font: 800 11.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); }
+  #qlab-stat .st-live { font-size: 10.5px; font-weight: 700; color: var(--text-dim); }
+  #qlab-stat .st-live.on { color: var(--ok); }
+
+  #qlab-panic {
+    flex: none; height: 42px; padding: 0 13px; border-radius: 11px;
+    background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.48);
+    color: var(--danger); font-size: 12.5px; font-weight: 900; letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  #qlab-panic:hover { background: rgba(239, 68, 68, 0.22); }
+  #qlab-panic.fading {
+    background: #EF4444; border-color: #EF4444; color: #FFFFFF;
+    animation: qlPulse 0.7s ease-in-out infinite;
+  }
+  @keyframes qlPulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+
+  /* Cue List Header & Rows */
+  .ql-head {
+    flex: none; display: grid;
+    grid-template-columns: 24px 34px minmax(0, 1fr) 50px 52px 54px 54px 96px;
+    align-items: center; gap: 6px;
+    padding: 5px 12px;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    font-size: 10.5px; font-weight: 800; color: var(--text-dim); letter-spacing: 0.04em;
+  }
+  #qlab-list {
+    flex: 1 1 0%; min-height: 0; overflow-y: auto;
+    padding: 4px 6px 8px;
+  }
+  .ql-empty {
+    padding: 26px 12px; text-align: center; font-size: 12.5px; color: var(--text-dim);
+  }
+  .ql-row {
+    position: relative; display: grid;
+    grid-template-columns: 24px 34px minmax(0, 1fr) 50px 52px 54px 54px 96px;
+    align-items: center; gap: 6px;
+    padding: 6px 6px 8px; margin-bottom: 3px;
+    border-radius: 9px; border: 1px solid transparent;
+    background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+    cursor: pointer; transition: background 0.12s, border-color 0.12s;
+    overflow: hidden;
+  }
+  .ql-row:hover { background: var(--surface-2); border-color: var(--border); }
+  .ql-row.is-standby {
+    background: rgba(34, 197, 94, 0.11);
+    border-color: rgba(34, 197, 94, 0.42);
+    box-shadow: inset 3px 0 0 #22C55E;
+  }
+  [data-theme="light"] .ql-row.is-standby { background: rgba(22, 163, 74, 0.10); }
+  .ql-row.is-playing {
+    background: rgba(56, 189, 248, 0.11);
+    border-color: rgba(56, 189, 248, 0.42);
+  }
+  .ql-row.is-playing.is-sfx {
+    background: rgba(245, 183, 73, 0.13);
+    border-color: rgba(245, 183, 73, 0.48);
+  }
+  .ql-row.is-playing.is-standby {
+    box-shadow: inset 3px 0 0 #22C55E, 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+  .ql-row.is-waiting {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+  .ql-row.is-skipped { opacity: 0.42; }
+  .ql-row.is-skipped .ql-name { text-decoration: line-through; }
+
+  /* Row cells */
+  .ql-st {
+    text-align: center; font-size: 13px; font-weight: 900; color: var(--text-dim);
+  }
+  .ql-row.is-standby .ql-st { color: #22C55E; }
+  .ql-row.is-playing .ql-st { color: var(--info); }
+  .ql-row.is-playing.is-sfx .ql-st { color: var(--warn); }
+  .ql-row.is-waiting .ql-st { color: var(--warn); }
+
+  .ql-num {
+    font: 800 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--text-sub);
+  }
+  .ql-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .ql-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .ql-ch {
+    flex: none; padding: 1px 5px; border-radius: 5px;
+    font: 800 10px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: rgba(56, 189, 248, 0.16); color: #38BDF8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  [data-theme="light"] .ql-ch { color: #0369A1; background: rgba(14, 165, 233, 0.12); }
+  .ql-ch.sfx {
+    background: var(--sfx-bg); color: var(--sfx-text); border-color: var(--sfx-border);
+  }
+  .ql-act-tag {
+    flex: none; padding: 1px 5px; border-radius: 4px; font-size: 10px; font-weight: 700;
+    background: var(--surface-3); color: var(--text-dim);
+  }
+  .ql-name {
+    font-size: 12.5px; font-weight: 800; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ql-badge {
+    flex: none; padding: 1px 5px; border-radius: 4px; font-size: 10px; font-weight: 700;
+    background: rgba(167, 139, 250, 0.18); color: var(--mp-text);
+  }
+  .ql-badge.nofile { background: rgba(255,93,108,0.14); color: var(--danger); }
+  .ql-ctx {
+    font-size: 11px; color: var(--text-dim);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* Inline editable pills */
+  .ql-pill {
+    height: 24px; padding: 0 6px; border-radius: 6px; width: 100%;
+    font: 700 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--surface-3); border: 1px solid var(--border); color: var(--text-dim);
+    display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+    white-space: nowrap;
+  }
+  .ql-pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .ql-pill.active-pw { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: var(--warn); }
+  .ql-pill.active-hard { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: var(--warn); }
+  .ql-pill.active-af { background: rgba(61, 214, 140, 0.16); border-color: rgba(61, 214, 140, 0.45); color: var(--ok); }
+  .ql-pill.static { pointer-events: none; opacity: 0.72; }
+
+  /* Progress + Action icons cell */
+  .ql-ops {
+    display: flex; align-items: center; justify-content: flex-end; gap: 3px;
+  }
+  .ql-rem {
+    font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--info); text-align: right; white-space: nowrap;
+  }
+  .ql-row.is-sfx .ql-rem { color: var(--warn); }
+  .ql-row.is-waiting .ql-rem { color: var(--warn); }
+  .ql-ibtn {
+    width: 22px; height: 22px; border-radius: 6px;
+    font-size: 11px; font-weight: 800; color: var(--text-dim);
+    background: transparent; border: 1px solid transparent;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ql-ibtn:hover { background: var(--surface-3); border-color: var(--border); color: var(--text); }
+  .ql-ibtn.play-now:hover { color: var(--ok); border-color: rgba(61,214,140,0.4); }
+  .ql-ibtn.skip-on { color: var(--danger); }
+
+  /* Bottom live progress bar inside playing row */
+  .ql-prog {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: rgba(255,255,255,0.06); pointer-events: none;
+  }
+  .ql-prog-fill {
+    height: 100%; width: 0%; background: var(--info);
+    transition: width 0.12s linear;
+  }
+  .ql-row.is-sfx .ql-prog-fill { background: var(--warn); }
+  .ql-row.is-waiting .ql-prog-fill { background: #F59E0B; }
+
+  /* Split-mode drag resizer */
+  #qlab-resizer {
+    flex: none; height: 7px; cursor: row-resize;
+    display: flex !important; align-items: center; justify-content: center;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  #qlab-resizer::after {
+    content: ""; width: 42px; height: 3px; border-radius: 99px;
+    background: var(--border-strong); transition: background 0.15s;
+  }
+  #qlab-resizer:hover::after, #qlab-resizer.dragging::after { background: var(--role-accent); }
+}
+
 </style>
 </head>
 <body>
@@ -961,10 +1282,6 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     </section>
   </aside>
 
-  <div id="mac-cuebar" class="mac-only">
-    <button class="mac-cue-btn" id="mac-prev">← 上一個 <kbd class="k">←</kbd></button>
-    <button id="mac-next">下一個 Cue → <kbd class="k">→</kbd></button>
-  </div>
   <header class="topbar">
     <button class="tb-act" id="tb-act-btn">第0幕：開場</button>
     <button class="tb-cache" id="tb-cache-btn">⬇ 離線快取</button>
@@ -975,9 +1292,69 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   <nav class="actstrip" id="actstrip"></nav>
   <div id="cache-bar-wrap"><div id="cache-bar-fill"></div></div>
 
-  <main id="script-scroll">
-    <div id="script-root"></div>
-  </main>
+  <div id="center-col" data-qview="split">
+    <!-- ===== QLAB SHOW CONTROL PANEL (Desktop >= 1024px ONLY) ===== -->
+    <div id="qlab-viewbar" class="qlab-only">
+      <div class="ql-seg" id="qlab-view-seg" role="tablist" aria-label="中欄視圖模式">
+        <button data-qview="split" class="on">文本＋QLab</button>
+        <button data-qview="qlab">純 QLab 排程</button>
+        <button data-qview="text">純文本</button>
+      </div>
+      <div class="ql-vright">
+        <div class="ql-seg" id="qlab-scope-seg">
+          <button data-qscope="act" class="on">本幕排程</button>
+          <button data-qscope="all">全劇總排程</button>
+        </div>
+        <button class="ql-sbtn sfx-add" id="ql-add-sfx" title="在待命列下方插入一筆音效">＋ 插入音效</button>
+        <button class="ql-sbtn" id="ql-h-toggle" title="切換 QLab 面板高度">高度：標準</button>
+        <button class="ql-sbtn danger" id="ql-reset" title="恢復本排程預設順序與設定">↺ 重置</button>
+        <div id="ql-sfx-pop"></div>
+      </div>
+    </div>
+
+    <section id="qlab-panel" class="qlab-only" aria-label="QLab 音訊排程系統">
+      <div id="qlab-transport">
+        <button id="qlab-go" title="執行待命 Cue 並推進 (快捷鍵 G)">
+          <span class="go-pill">▶ GO</span>
+          <span class="go-label" id="qlab-go-label">就緒</span>
+          <span class="go-meta" id="qlab-go-meta"></span>
+          <kbd class="k">G</kbd>
+        </button>
+        <div class="ql-nav">
+          <button class="ql-step" id="qlab-up" title="待命游標上移 ([)">▲</button>
+          <button class="ql-step" id="qlab-down" title="待命游標下移 (])">▼</button>
+        </div>
+        <div id="qlab-stat">
+          <span class="st-pos" id="qlab-pos">0 / 0</span>
+          <span class="st-live" id="qlab-live">待命</span>
+        </div>
+        <button id="qlab-panic" title="全軌 1.5s 淡出＋取消倒數；淡出中再按瞬停 (快捷鍵 P)">
+          <span>⏹ PANIC</span>
+          <kbd class="k">P</kbd>
+        </button>
+      </div>
+      <div class="ql-head">
+        <span>狀態</span>
+        <span>編號</span>
+        <span>軌別・曲目・台詞摘要</span>
+        <span style="text-align:center">Pre-Wait</span>
+        <span style="text-align:center">過渡</span>
+        <span style="text-align:center">接續</span>
+        <span style="text-align:right">剩餘</span>
+        <span style="text-align:right">操作</span>
+      </div>
+      <div id="qlab-list"></div>
+    </section>
+    <div id="qlab-resizer" class="qlab-only" title="上下拖拉調整 QLab 排程高度"></div>
+
+    <main id="script-scroll">
+      <div id="script-root"></div>
+    </main>
+    <div id="mac-cuebar" class="mac-only">
+      <button class="mac-cue-btn" id="mac-prev">← 上一個 <kbd class="k">←</kbd></button>
+      <button id="mac-next">下一個 Cue → <kbd class="k">→</kbd></button>
+    </div>
+  </div>
 
   <!-- Fixed Bottom Dock -->
   <div class="dock">
@@ -1101,6 +1478,10 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       <tr><td><kbd class="k">0</kbd> / <kbd class="k">Esc</kbd></td><td>一鍵只停音效（或關閉此視窗）</td></tr>
       <tr><td><kbd class="k">M</kbd></td><td>切換「只看我＋接話句」</td></tr>
       <tr><td><kbd class="k">T</kbd></td><td>切換 OLED 真暗色／紙感亮色</td></tr>
+      <tr><td><kbd class="k">G</kbd></td><td><b>QLab GO</b>：執行待命軌並自動推進（Pre-Wait 中再按立即開播）</td></tr>
+      <tr><td><kbd class="k">P</kbd></td><td><b>QLab PANIC</b>：全軌 1.5s 淡出＋取消倒數（再按立刻全軌瞬停）</td></tr>
+      <tr><td><kbd class="k">[</kbd> / <kbd class="k">]</kbd></td><td>QLab 待命游標 上移／下移</td></tr>
+      <tr><td><kbd class="k">Q</kbd></td><td>循環切換中欄視圖（文本＋QLab ／ 純 QLab ／ 純文本）</td></tr>
       <tr><td><kbd class="k">?</kbd></td><td>開啟／關閉快捷鍵提示</td></tr>
     </table>
   </div>
@@ -1266,6 +1647,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         // Also sync active cue index if clicked
         const idx = currentActCues.indexOf(c);
         if (idx >= 0) setActiveCue(idx, false);
+        if (typeof qlabSyncFromDom === "function") qlabSyncFromDom(c);
       });
     });
 
@@ -1299,6 +1681,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     showAct(state.act || "act0", false);
     checkOfflineCacheStatus();
     initMacConsole();
+    initQlab();
   }
 
   // ==================== THEME, FONT, ROLE, ONLY-ME ====================
@@ -1391,6 +1774,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (scrollTop) $("#script-scroll").scrollTo({ top: 0, behavior: "instant" });
     updateThumbButton();
     syncMacActs(); renderMacProps();
+    if (typeof qlabOnActChange === "function") qlabOnActChange();
   }
 
   function setActiveCue(idx, doScroll) {
@@ -1513,20 +1897,24 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     }
   }
 
-  function playBgm(src, name, startSec, btn, forceHard) {
+  function playBgm(src, name, startSec, btn, forceHard, forceRestart, forceSoft) {
     const now = performance.now();
     // 250ms anti-misfire ONLY on exact same track
-    if (curBgm && curBgm.src === src && (now - lastSameTap.ts) < 250) return;
+    if (!forceRestart && curBgm && curBgm.src === src && (now - lastSameTap.ts) < 250) return;
     lastSameTap = { src, ts: now };
 
-    // Toggle pause if tapping currently playing identical track
-    if (curBgm && curBgm.src === src && !front.paused && !fadeOutActive) {
+    // Toggle pause if tapping currently playing identical track (unless QLab forceRestart)
+    if (!forceRestart && curBgm && curBgm.src === src && !front.paused && !fadeOutActive) {
       front.pause();
       updatePlayerUi();
       return;
     }
 
-    const useHard = forceHard || state.cutMode === "hard" || !curBgm || front.paused;
+    if (!forceRestart) {
+      qlabBgmCueId = (btn && btn.dataset && btn.dataset.qid) ? btn.dataset.qid : null;
+    }
+
+    const useHard = forceHard || (!forceSoft && state.cutMode === "hard") || !curBgm || front.paused;
     cancelFade();
 
     // Instant 0ms takeover: swap decks cleanly
@@ -1621,7 +2009,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   }
   [bedA, bedB].forEach((d) => {
     d.addEventListener("ended", () => {
-      checkAutoChain(d);
+      if (!(typeof qlabOnBgmEnded === "function" && qlabOnBgmEnded(d))) {
+        checkAutoChain(d);
+      }
       updatePlayerUi();
     });
     d.addEventListener("play", updatePlayerUi);
@@ -1629,10 +2019,10 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   });
 
   // Independent Multi-Layer SFX Playback (NEVER interrupts BGM!)
-  function playSfx(src, name, btn) {
+  function playSfx(src, name, btn, qlabCueId) {
     const a = new Audio(new URL(src, location.href).href);
     a.volume = state.sfxVol;
-    const item = { audio: a, name, src, btn };
+    const item = { audio: a, name, src, btn, qlabCueId: qlabCueId || (btn && btn.dataset ? btn.dataset.qid : null) };
     activeSfx.add(item);
     applyDuckingLevel();
     updatePlayerUi();
@@ -1646,6 +2036,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     a.addEventListener("error", () => { toast("音效載入失敗：" + name); cleanup(); });
     const p = a.play();
     if (p && p.catch) p.catch(() => { toast("無法播放音效：" + name); cleanup(); });
+    return item;
   }
 
   function stopAllSfx() {
@@ -1667,6 +2058,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     }
     const ch = btn.dataset.ch || "m";
     const startSec = parseFloat(btn.dataset.start || "0") || 0;
+    if (typeof qlabSyncFromDom === "function") qlabSyncFromDom(btn);
     if (ch === "s") {
       playSfx(src, name, btn);
     } else {
@@ -1706,6 +2098,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       else b.classList.toggle("playing", bgmPlaying && curBgm && curBgm.src === f);
     });
     syncMacMixer();
+    if (typeof qlabSyncRowStates === "function") { qlabSyncRowStates(); qlabUpdateTransport(); }
   }
 
   function applyAudioUi() {
@@ -2366,9 +2759,877 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (k === "0") { e.preventDefault(); if (activeSfx.size) stopAllSfx(); return; }
     if (k === "m" || k === "M") { e.preventDefault(); $("#tb-onlyme-btn").click(); return; }
     if (k === "t" || k === "T") { e.preventDefault(); $("#tb-theme-btn").click(); return; }
+    if (k === "g" || k === "G") { e.preventDefault(); qlabGo(); return; }
+    if (k === "p" || k === "P") { e.preventDefault(); qlabPanic(); return; }
+    if (k === "[") { e.preventDefault(); qlabStepStandby(-1); return; }
+    if (k === "]") { e.preventDefault(); qlabStepStandby(1); return; }
+    if (k === "q" || k === "Q") { e.preventDefault(); qlabCycleView(); return; }
     if (k === "?" || (k === "/" && e.shiftKey)) { e.preventDefault(); help.classList.toggle("show"); return; }
   });
   macMQ.addEventListener("change", () => { if (DATA) syncMacAll(); });
+
+
+  // ==================== QLAB SHOW CONTROL SEQUENCER (>= 1024px) ====================
+  const QLAB_PREWAIT_STEPS = [0, 1, 2, 3, 5];
+  const QLAB_HEIGHTS = [
+    { h: 224, label: "精簡" },
+    { h: 296, label: "標準" },
+    { h: 410, label: "展開" }
+  ];
+
+  let qlabBaseByAct = {};   // actId -> Cue[]
+  let qlabBaseAll = [];     // Cue[]
+  let qlabCues = [];        // active list for current scope
+  let qlabBgmCueId = null;
+  let qlabPreWaits = new Map(); // cueId -> { cueId, cue, startTs, endTs, totalMs, timerId }
+  let qlabPanicActive = false;
+  let qlabSfxFadeRaf = null;
+  let qlabTickTimer = null;
+  let qlabInitialized = false;
+
+  function qlabScopeKey() {
+    return state.qlabScope === "all" ? "all" : state.act;
+  }
+
+  function qlabEnsureState() {
+    if (!["split", "qlab", "text"].includes(state.qlabView)) state.qlabView = "split";
+    if (!["act", "all"].includes(state.qlabScope)) state.qlabScope = "act";
+    if (typeof state.qlabHeight !== "number" || state.qlabHeight < 185 || state.qlabHeight > 560) state.qlabHeight = 296;
+    if (!state.qlabPlans || typeof state.qlabPlans !== "object") state.qlabPlans = {};
+    if (!state.qlabStandby || typeof state.qlabStandby !== "object") state.qlabStandby = {};
+  }
+
+  function qlabExtractContext(btn) {
+    const host = btn.closest(".card, .stage, .readcue") || btn.parentElement;
+    if (!host) return "";
+    const clone = host.cloneNode(true);
+    clone.querySelectorAll("button.mp, .cuein-badge").forEach((n) => n.remove());
+    const txt = (clone.textContent || "").replace(/\s+/g, " ").trim();
+    return txt.length > 44 ? (txt.slice(0, 44) + "…") : txt;
+  }
+
+  function qlabDetectPreWait(btn, name) {
+    const check = (txt) => {
+      if (!txt) return 0;
+      const m = txt.match(/(?:暫停|停頓|等待|靜默)\s*(\d{1,2})\s*秒/) || txt.match(/(\d{1,2})\s*秒後/);
+      if (m) { const s = parseInt(m[1], 10); if (s >= 1 && s <= 15) return s; }
+      return 0;
+    };
+    const fromName = check(name) || check(btn.textContent || "");
+    if (fromName) return fromName;
+    const host = btn.closest(".card, .stage, .readcue");
+    if (host && host.querySelectorAll("button.mp").length === 1) {
+      return check(host.textContent || "");
+    }
+    return 0;
+  }
+
+  function qlabBuildBaseCatalog() {
+    qlabBaseByAct = {};
+    qlabBaseAll = [];
+    if (!DATA || !DATA.actsMeta) return;
+    DATA.actsMeta.forEach((a) => {
+      const pane = $("#p_" + a.id);
+      const list = [];
+      if (pane) {
+        $$("button.mp", pane).forEach((btn, idx) => {
+          const qid = a.id + "_" + idx;
+          btn.dataset.qid = qid;
+          const src = btn.dataset.f || "";
+          const name = btn.dataset.n || btn.textContent.replace(/^▶\s*(音樂|音效)：?/, "").trim();
+          const ch = btn.dataset.ch || "m";
+          const start = parseFloat(btn.dataset.start || "0") || 0;
+          const nofile = !src || btn.classList.contains("nofile");
+          const context = qlabExtractContext(btn);
+          const preWait = qlabDetectPreWait(btn, name);
+          const autoFollow = !!(DATA.chains && src && DATA.chains.some((c) => c.fromSrc === src));
+          const cue = {
+            id: qid, qid, actId: a.id, actShort: a.short || a.id,
+            src, name, ch, start, nofile, context,
+            preWait, cut: "inherit", autoFollow, skipped: false, inserted: false
+          };
+          list.push(cue);
+          if (a.id.startsWith("act")) qlabBaseAll.push(cue);
+        });
+      }
+      qlabBaseByAct[a.id] = list;
+    });
+  }
+
+  function qlabLoadActiveList() {
+    qlabEnsureState();
+    const key = qlabScopeKey();
+    const base = state.qlabScope === "all" ? qlabBaseAll : (qlabBaseByAct[state.act] || []);
+    const baseMap = new Map(base.map((c) => [c.id, c]));
+    const saved = state.qlabPlans[key];
+    if (Array.isArray(saved) && saved.length) {
+      const built = [];
+      saved.forEach((item) => {
+        if (!item || !item.id) return;
+        if (item.inserted) {
+          built.push({
+            id: item.id, qid: "", actId: item.actId || state.act,
+            actShort: item.actShort || "插入",
+            src: item.src || "", name: item.name || "音效", ch: item.ch || "s",
+            start: item.start || 0, nofile: !item.src,
+            context: item.context || "手動插入音效軌",
+            preWait: Number(item.preWait) || 0,
+            cut: item.cut || "inherit",
+            autoFollow: !!item.autoFollow,
+            skipped: !!item.skipped,
+            inserted: true
+          });
+        } else {
+          const orig = baseMap.get(item.id);
+          if (orig) {
+            built.push(Object.assign({}, orig, {
+              preWait: typeof item.preWait === "number" ? item.preWait : orig.preWait,
+              cut: item.cut || "inherit",
+              autoFollow: typeof item.autoFollow === "boolean" ? item.autoFollow : orig.autoFollow,
+              skipped: !!item.skipped
+            }));
+          }
+        }
+      });
+      // Append any newly discovered base cues not in saved plan
+      const seen = new Set(built.map((c) => c.id));
+      base.forEach((orig) => { if (!seen.has(orig.id)) built.push(Object.assign({}, orig)); });
+      qlabCues = built;
+    } else {
+      qlabCues = base.map((c) => Object.assign({}, c));
+    }
+
+    // Ensure valid standby cursor
+    const curId = state.qlabStandby[key];
+    const hasCur = curId && qlabCues.some((c) => c.id === curId && !c.skipped);
+    if (!hasCur) {
+      const first = qlabCues.find((c) => !c.skipped) || qlabCues[0];
+      state.qlabStandby[key] = first ? first.id : "";
+    }
+  }
+
+  function qlabPersistPlan() {
+    const key = qlabScopeKey();
+    state.qlabPlans[key] = qlabCues.map((c) => ({
+      id: c.id, inserted: !!c.inserted,
+      actId: c.actId, actShort: c.actShort,
+      src: c.src, name: c.name, ch: c.ch, start: c.start, context: c.context,
+      preWait: c.preWait, cut: c.cut, autoFollow: c.autoFollow, skipped: c.skipped
+    }));
+    saveState();
+  }
+
+  function qlabGetStandbyIdx() {
+    const key = qlabScopeKey();
+    const sid = state.qlabStandby[key];
+    const idx = qlabCues.findIndex((c) => c.id === sid);
+    if (idx >= 0) return idx;
+    return qlabCues.findIndex((c) => !c.skipped);
+  }
+
+  function qlabSetStandbyById(id, scrollRow) {
+    const key = qlabScopeKey();
+    state.qlabStandby[key] = id || "";
+    saveState();
+    qlabSyncRowStates();
+    qlabUpdateTransport();
+    if (scrollRow && id) {
+      const row = $("#qlab-list .ql-row[data-cid='" + CSS.escape(id) + "']");
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function qlabFindNextUnskipped(fromIdx) {
+    for (let i = fromIdx + 1; i < qlabCues.length; i++) {
+      if (!qlabCues[i].skipped) return i;
+    }
+    return -1;
+  }
+
+  function qlabFindPrevUnskipped(fromIdx) {
+    for (let i = fromIdx - 1; i >= 0; i--) {
+      if (!qlabCues[i].skipped) return i;
+    }
+    return -1;
+  }
+
+  function qlabStepStandby(dir) {
+    if (!qlabCues.length) return;
+    const cur = qlabGetStandbyIdx();
+    const next = dir > 0 ? qlabFindNextUnskipped(cur) : qlabFindPrevUnskipped(cur);
+    if (next >= 0) {
+      const cue = qlabCues[next];
+      qlabSetStandbyById(cue.id, true);
+      qlabScrollScriptToCue(cue);
+    }
+  }
+
+  function qlabScrollScriptToCue(cue) {
+    if (!cue || !cue.qid) return;
+    if (cue.actId && cue.actId !== state.act) {
+      showAct(cue.actId, false);
+    }
+    const btn = document.querySelector("button.mp[data-qid='" + CSS.escape(cue.qid) + "']");
+    if (!btn) return;
+    const card = btn.closest(".card, .stage, .readcue") || btn;
+    const idx = currentActCues.indexOf(card);
+    if (idx >= 0) {
+      setActiveCue(idx, state.qlabView !== "qlab");
+    } else if (state.qlabView !== "qlab") {
+      $$(".cue-active").forEach((el) => el.classList.remove("cue-active"));
+      card.classList.add("cue-active");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function qlabSyncFromDom(el) {
+    if (!DATA || !el) return;
+    const btn = el.matches && el.matches("button.mp[data-qid]") ? el : (el.querySelector ? el.querySelector("button.mp[data-qid]") : null);
+    if (!btn || !btn.dataset.qid) return;
+    const qid = btn.dataset.qid;
+    const found = qlabCues.find((c) => c.qid === qid);
+    if (found) {
+      qlabSetStandbyById(found.id, true);
+    }
+  }
+
+  function qlabClearPreWaits() {
+    qlabPreWaits.forEach((pw) => { clearTimeout(pw.timerId); });
+    qlabPreWaits.clear();
+  }
+
+  function qlabPlayNow(cue) {
+    if (!cue) return;
+    if (cue.nofile || !cue.src) {
+      toast("自備曲目（請外部播放）：" + cue.name);
+      return;
+    }
+    const domBtn = cue.qid ? document.querySelector("button.mp[data-qid='" + CSS.escape(cue.qid) + "']") : null;
+    if (cue.ch === "s") {
+      const item = playSfx(cue.src, cue.name, domBtn, cue.id);
+      if (item && item.audio) {
+        item.audio.addEventListener("ended", () => qlabOnSfxEnded(cue.id), { once: true });
+      }
+    } else {
+      qlabBgmCueId = cue.id;
+      const forceHard = cue.cut === "hard";
+      const forceSoft = cue.cut === "soft";
+      playBgm(cue.src, cue.name, cue.start || 0, domBtn, forceHard, true, forceSoft);
+    }
+    qlabSyncRowStates();
+    qlabUpdateTransport();
+  }
+
+  function qlabFireCue(cue, opts) {
+    if (!cue) return;
+    const options = opts || {};
+    const idx = qlabCues.findIndex((c) => c.id === cue.id);
+    if (options.advanceStandby && idx >= 0) {
+      const nextIdx = qlabFindNextUnskipped(idx);
+      if (nextIdx >= 0) {
+        state.qlabStandby[qlabScopeKey()] = qlabCues[nextIdx].id;
+        saveState();
+      }
+    }
+    qlabScrollScriptToCue(cue);
+
+    if (cue.nofile || !cue.src) {
+      toast("自備曲目（無內建檔）：" + cue.name);
+      qlabSyncRowStates();
+      qlabUpdateTransport();
+      return;
+    }
+
+    if (cue.preWait > 0 && !options.skipPreWait) {
+      if (qlabPreWaits.has(cue.id)) {
+        clearTimeout(qlabPreWaits.get(cue.id).timerId);
+        qlabPreWaits.delete(cue.id);
+      }
+      const totalMs = cue.preWait * 1000;
+      const now = performance.now();
+      const timerId = setTimeout(() => {
+        qlabPreWaits.delete(cue.id);
+        qlabPlayNow(cue);
+      }, totalMs);
+      qlabPreWaits.set(cue.id, { cueId: cue.id, cue, startTs: now, endTs: now + totalMs, totalMs, timerId });
+      toast("⏳ Pre-Wait " + cue.preWait + "s → " + cue.name);
+      qlabSyncRowStates();
+      qlabUpdateTransport();
+      return;
+    }
+
+    qlabPlayNow(cue);
+  }
+
+  function qlabGo() {
+    if (!qlabCues.length) return;
+    // If any cue is currently in Pre-Wait countdown, pressing GO skips remaining wait and fires it immediately!
+    if (qlabPreWaits.size > 0) {
+      const firstPw = qlabPreWaits.values().next().value;
+      clearTimeout(firstPw.timerId);
+      qlabPreWaits.delete(firstPw.cueId);
+      toast("⚡ 略過 Pre-Wait，立即播：" + firstPw.cue.name);
+      qlabPlayNow(firstPw.cue);
+      return;
+    }
+    const idx = qlabGetStandbyIdx();
+    if (idx < 0 || !qlabCues[idx]) return;
+    const cue = qlabCues[idx];
+    qlabFireCue(cue, { advanceStandby: true, skipPreWait: false });
+    const newSid = state.qlabStandby[qlabScopeKey()];
+    if (newSid) {
+      const row = $("#qlab-list .ql-row[data-cid='" + CSS.escape(newSid) + "']");
+      if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function qlabTriggerAutoFollow(endedCueId) {
+    const idx = qlabCues.findIndex((c) => c.id === endedCueId);
+    if (idx < 0) return false;
+    const cue = qlabCues[idx];
+    if (!cue || !cue.autoFollow) return false;
+    const nextIdx = qlabFindNextUnskipped(idx);
+    if (nextIdx < 0) return false;
+    const nextCue = qlabCues[nextIdx];
+    toast("↓ Auto-Follow：" + nextCue.name);
+    qlabFireCue(nextCue, { advanceStandby: true, skipPreWait: false });
+    return true;
+  }
+
+  function qlabOnBgmEnded(endedDeck) {
+    if (!isMacLayout() || endedDeck !== front || !qlabBgmCueId) return false;
+    const cid = qlabBgmCueId;
+    qlabBgmCueId = null;
+    return qlabTriggerAutoFollow(cid);
+  }
+
+  function qlabOnSfxEnded(cueId) {
+    if (!isMacLayout() || !cueId) return;
+    qlabTriggerAutoFollow(cueId);
+  }
+
+  function qlabPanic() {
+    // Second press during fade -> immediate hard stop ALL tracks!
+    if (qlabPanicActive || fadeOutActive) {
+      qlabClearPreWaits();
+      if (qlabSfxFadeRaf) { cancelAnimationFrame(qlabSfxFadeRaf); qlabSfxFadeRaf = null; }
+      qlabPanicActive = false;
+      cancelFade();
+      try { front.pause(); front.currentTime = 0; front.volume = effectiveBgmTargetVol(); } catch (e) {}
+      try { back.pause(); back.currentTime = 0; } catch (e) {}
+      activeSfx.forEach((it) => { try { it.audio.pause(); it.audio.currentTime = 0; } catch (e) {} });
+      activeSfx.clear();
+      qlabBgmCueId = null;
+      applyDuckingLevel();
+      updatePlayerUi();
+      qlabUpdateTransport();
+      toast("⏹ PANIC 瞬停：全軌已靜音");
+      return;
+    }
+
+    const hadWait = qlabPreWaits.size > 0;
+    qlabClearPreWaits();
+    const hasBgm = !!(curBgm && !front.paused);
+    const hasSfx = activeSfx.size > 0;
+
+    if (!hasBgm && !hasSfx) {
+      toast(hadWait ? "⏹ 已取消 Pre-Wait 倒數" : "目前無播放中音軌");
+      qlabSyncRowStates();
+      qlabUpdateTransport();
+      return;
+    }
+
+    qlabPanicActive = true;
+    if (hasBgm) fadeOutBgm();
+
+    if (hasSfx) {
+      const sfxList = Array.from(activeSfx).map((it) => ({ it, v0: it.audio.volume }));
+      const t0 = performance.now();
+      const DUR = 1500;
+      const step = (nowTs) => {
+        const k = Math.min(1, (nowTs - t0) / DUR);
+        sfxList.forEach(({ it, v0 }) => {
+          try { it.audio.volume = Math.max(0, Math.min(1, v0 * (1 - k))); } catch (e) {}
+        });
+        if (k < 1 && qlabPanicActive) {
+          qlabSfxFadeRaf = requestAnimationFrame(step);
+        } else {
+          qlabSfxFadeRaf = null;
+          sfxList.forEach(({ it }) => {
+            try { it.audio.pause(); it.audio.currentTime = 0; } catch (e) {}
+            activeSfx.delete(it);
+          });
+          qlabPanicActive = false;
+          applyDuckingLevel();
+          updatePlayerUi();
+          qlabUpdateTransport();
+        }
+      };
+      qlabSfxFadeRaf = requestAnimationFrame(step);
+    } else {
+      // Wait for BGM fadeOut to finish then clear panic flag
+      setTimeout(() => {
+        if (!fadeOutActive && activeSfx.size === 0) {
+          qlabPanicActive = false;
+          qlabUpdateTransport();
+        }
+      }, 1560);
+    }
+
+    toast("⏹ PANIC：全軌 1.5s 淡出（再按 P 立刻瞬停）");
+    qlabSyncRowStates();
+    qlabUpdateTransport();
+  }
+
+  function qlabFmtRem(cur, dur) {
+    if (!isFinite(dur) || dur <= 0) return "";
+    const rem = Math.max(0, dur - (cur || 0));
+    return "-" + macFmt(rem);
+  }
+
+  function qlabRenderList() {
+    const box = $("#qlab-list");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!qlabCues.length) {
+      box.innerHTML = '<div class="ql-empty">本幕無音訊 Cue（可切「全劇總排程」或按「＋ 插入音效」）</div>';
+      qlabUpdateTransport();
+      return;
+    }
+
+    const showActTag = state.qlabScope === "all";
+    qlabCues.forEach((cue, idx) => {
+      const row = document.createElement("div");
+      row.className = "ql-row" + (cue.ch === "s" ? " is-sfx" : "") + (cue.skipped ? " is-skipped" : "");
+      row.dataset.cid = cue.id;
+
+      const cutText = cue.ch === "s"
+        ? "疊播"
+        : (cue.cut === "hard" ? "⚡瞬切" : (cue.cut === "soft" ? "柔切" : (state.cutMode === "hard" ? "⚡全域" : "柔切")));
+      const cutCls = cue.ch === "s"
+        ? "ql-pill static"
+        : ("ql-pill" + ((cue.cut === "hard" || (cue.cut === "inherit" && state.cutMode === "hard")) ? " active-hard" : ""));
+
+      const pwText = cue.preWait > 0 ? (cue.preWait + "s") : "0s";
+      const pwCls = "ql-pill" + (cue.preWait > 0 ? " active-pw" : "");
+      const afCls = "ql-pill" + (cue.autoFollow ? " active-af" : "");
+
+      const badges = [];
+      if (cue.start > 0) badges.push('<span class="ql-badge">' + macFmt(cue.start) + ' 起播</span>');
+      if (cue.nofile) badges.push('<span class="ql-badge nofile">自備曲</span>');
+      if (cue.inserted) badges.push('<span class="ql-badge">自訂</span>');
+
+      row.innerHTML =
+        '<div class="ql-st"></div>' +
+        '<div class="ql-num">Q' + (idx + 1) + '</div>' +
+        '<div class="ql-main">' +
+          '<div class="ql-top">' +
+            '<span class="ql-ch' + (cue.ch === "s" ? " sfx" : "") + '">' + (cue.ch === "s" ? "SFX" : "BGM") + '</span>' +
+            (showActTag ? ('<span class="ql-act-tag">' + cue.actShort + '</span>') : "") +
+            '<span class="ql-name"></span>' +
+            badges.join("") +
+          '</div>' +
+          '<div class="ql-ctx"></div>' +
+        '</div>' +
+        '<button class="' + pwCls + ' ql-pw" title="點擊循環調整 Pre-Wait 延遲 (0/1/2/3/5s)">' + pwText + '</button>' +
+        '<button class="' + cutCls + ' ql-cut" title="點擊切換 柔切 / 瞬切">' + cutText + '</button>' +
+        '<button class="' + afCls + ' ql-af" title="播完自動接下一軌 Auto-Follow">' + (cue.autoFollow ? "↓ 自動" : "—") + '</button>' +
+        '<div class="ql-rem"></div>' +
+        '<div class="ql-ops">' +
+          '<button class="ql-ibtn play-now" title="立即單獨試播此軌">▶</button>' +
+          '<button class="ql-ibtn move-up" title="上移">▲</button>' +
+          '<button class="ql-ibtn move-dn" title="下移">▼</button>' +
+          (cue.inserted
+            ? '<button class="ql-ibtn del-cue" title="移除此插入軌">🗑</button>'
+            : '<button class="ql-ibtn skip-cue' + (cue.skipped ? " skip-on" : "") + '" title="' + (cue.skipped ? "恢復此軌" : "跳過此軌") + '">' + (cue.skipped ? "↺" : "✕") + '</button>') +
+        '</div>' +
+        '<div class="ql-prog"><div class="ql-prog-fill"></div></div>';
+
+      row.querySelector(".ql-name").textContent = cue.name;
+      row.querySelector(".ql-ctx").textContent = cue.context || "—";
+
+      // Click row -> set standby & sync script (do NOT immediately fire)
+      row.addEventListener("click", (ev) => {
+        if (ev.target.closest("button")) return;
+        qlabSetStandbyById(cue.id, false);
+        qlabScrollScriptToCue(cue);
+      });
+
+      // Pre-Wait cycle
+      row.querySelector(".ql-pw").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const pos = QLAB_PREWAIT_STEPS.indexOf(cue.preWait);
+        cue.preWait = QLAB_PREWAIT_STEPS[(pos + 1) % QLAB_PREWAIT_STEPS.length];
+        qlabPersistPlan();
+        qlabRenderList();
+      });
+
+      // Cut mode toggle (BGM only)
+      const cutBtn = row.querySelector(".ql-cut");
+      if (cue.ch !== "s") {
+        cutBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          cue.cut = cue.cut === "hard" ? "soft" : "hard";
+          qlabPersistPlan();
+          qlabRenderList();
+        });
+      }
+
+      // Auto-Follow toggle
+      row.querySelector(".ql-af").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        cue.autoFollow = !cue.autoFollow;
+        qlabPersistPlan();
+        qlabRenderList();
+      });
+
+      // Audition play now
+      row.querySelector(".play-now").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        qlabFireCue(cue, { advanceStandby: false, skipPreWait: false });
+      });
+
+      // Move up / down
+      row.querySelector(".move-up").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (idx <= 0) return;
+        const tmp = qlabCues[idx - 1];
+        qlabCues[idx - 1] = cue;
+        qlabCues[idx] = tmp;
+        qlabPersistPlan();
+        qlabRenderList();
+      });
+      row.querySelector(".move-dn").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (idx >= qlabCues.length - 1) return;
+        const tmp = qlabCues[idx + 1];
+        qlabCues[idx + 1] = cue;
+        qlabCues[idx] = tmp;
+        qlabPersistPlan();
+        qlabRenderList();
+      });
+
+      // Skip or Delete inserted
+      const delBtn = row.querySelector(".del-cue");
+      if (delBtn) {
+        delBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          qlabCues.splice(idx, 1);
+          qlabPersistPlan();
+          qlabRenderList();
+        });
+      } else {
+        row.querySelector(".skip-cue").addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          cue.skipped = !cue.skipped;
+          if (cue.skipped && state.qlabStandby[qlabScopeKey()] === cue.id) {
+            const nxt = qlabFindNextUnskipped(idx);
+            const prv = qlabFindPrevUnskipped(idx);
+            const pick = nxt >= 0 ? qlabCues[nxt].id : (prv >= 0 ? qlabCues[prv].id : "");
+            state.qlabStandby[qlabScopeKey()] = pick;
+          }
+          qlabPersistPlan();
+          qlabRenderList();
+        });
+      }
+
+      box.appendChild(row);
+    });
+
+    qlabSyncRowStates();
+    qlabUpdateTransport();
+  }
+
+  function qlabSyncRowStates() {
+    if (!DATA || !qlabInitialized) return;
+    const standbyId = state.qlabStandby[qlabScopeKey()] || "";
+    const bgmPlaying = !!(curBgm && !front.paused);
+    const sfxByCueId = new Map();
+    const sfxBySrc = new Map();
+    activeSfx.forEach((it) => {
+      if (it.qlabCueId) sfxByCueId.set(it.qlabCueId, it);
+      if (it.src && !sfxBySrc.has(it.src)) sfxBySrc.set(it.src, it);
+    });
+
+    const now = performance.now();
+    $$("#qlab-list .ql-row").forEach((row) => {
+      const cid = row.dataset.cid;
+      const cue = qlabCues.find((c) => c.id === cid);
+      if (!cue) return;
+      const isStandby = cid === standbyId && !cue.skipped;
+      const pw = qlabPreWaits.get(cid);
+      let isPlaying = false;
+      let pct = 0;
+      let remTxt = "";
+
+      if (pw) {
+        const leftMs = Math.max(0, pw.endTs - now);
+        pct = Math.min(100, Math.max(0, ((pw.totalMs - leftMs) / pw.totalMs) * 100));
+        remTxt = "⏳" + (leftMs / 1000).toFixed(1) + "s";
+      } else if (cue.ch === "s") {
+        const hit = sfxByCueId.get(cid) || (cue.src ? sfxBySrc.get(cue.src) : null);
+        if (hit && hit.audio && !hit.audio.paused) {
+          isPlaying = true;
+          const d = hit.audio.duration || 0;
+          const c = hit.audio.currentTime || 0;
+          pct = d > 0 ? Math.min(100, (c / d) * 100) : 0;
+          remTxt = qlabFmtRem(c, d);
+        }
+      } else if (bgmPlaying) {
+        if (qlabBgmCueId ? (qlabBgmCueId === cid) : (curBgm && curBgm.src === cue.src)) {
+          isPlaying = true;
+          const d = front.duration || 0;
+          const c = front.currentTime || 0;
+          pct = d > 0 ? Math.min(100, (c / d) * 100) : 0;
+          remTxt = qlabFmtRem(c, d);
+        }
+      }
+
+      row.classList.toggle("is-standby", isStandby);
+      row.classList.toggle("is-playing", isPlaying);
+      row.classList.toggle("is-waiting", !!pw);
+      row.classList.toggle("is-skipped", !!cue.skipped);
+
+      const st = row.querySelector(".ql-st");
+      if (cue.skipped) st.textContent = "✕";
+      else if (pw) st.textContent = "⏳";
+      else if (isPlaying) st.textContent = "▶";
+      else if (isStandby) st.textContent = "→";
+      else st.textContent = "";
+
+      const remEl = row.querySelector(".ql-rem");
+      if (remEl) remEl.textContent = remTxt;
+      const fill = row.querySelector(".ql-prog-fill");
+      if (fill) fill.style.width = (isPlaying || pw) ? (pct.toFixed(1) + "%") : "0%";
+    });
+  }
+
+  function qlabUpdateTransport() {
+    if (!DATA || !qlabInitialized) return;
+    const goBtn = $("#qlab-go");
+    const goLbl = $("#qlab-go-label");
+    const goMeta = $("#qlab-go-meta");
+    const posEl = $("#qlab-pos");
+    const liveEl = $("#qlab-live");
+    const panicBtn = $("#qlab-panic");
+    if (!goBtn) return;
+
+    const idx = qlabGetStandbyIdx();
+    const cue = idx >= 0 ? qlabCues[idx] : null;
+    const activeCount = (curBgm && !front.paused ? 1 : 0) + activeSfx.size;
+
+    if (qlabPreWaits.size > 0) {
+      const pw = qlabPreWaits.values().next().value;
+      const left = Math.max(0, (pw.endTs - performance.now()) / 1000).toFixed(1);
+      goBtn.disabled = false;
+      goBtn.classList.add("waiting");
+      goBtn.querySelector(".go-pill").textContent = "⚡ 略過等待";
+      goLbl.textContent = "立即播：" + pw.cue.name;
+      goMeta.textContent = "⏳ " + left + "s";
+    } else if (cue) {
+      goBtn.disabled = false;
+      goBtn.classList.remove("waiting");
+      goBtn.querySelector(".go-pill").textContent = "▶ GO";
+      goLbl.textContent = "Q" + (idx + 1) + " " + cue.name;
+      const tags = [];
+      if (cue.preWait > 0) tags.push(cue.preWait + "s");
+      if (cue.ch === "s") tags.push("SFX");
+      else if (cue.cut === "hard") tags.push("⚡");
+      if (cue.autoFollow) tags.push("↓");
+      goMeta.textContent = tags.length ? ("(" + tags.join(" · ") + ")") : "";
+    } else {
+      goBtn.disabled = true;
+      goBtn.classList.remove("waiting");
+      goBtn.querySelector(".go-pill").textContent = "▶ GO";
+      goLbl.textContent = "本排程無可播項目";
+      goMeta.textContent = "";
+    }
+
+    posEl.textContent = qlabCues.length ? ("待命 Q" + (idx >= 0 ? idx + 1 : 0) + " / " + qlabCues.length) : "0 / 0";
+    if (qlabPreWaits.size > 0) {
+      liveEl.textContent = "⏳ 倒數中";
+      liveEl.className = "st-live on";
+    } else if (activeCount > 0) {
+      liveEl.textContent = "● " + activeCount + " 軌播放中";
+      liveEl.className = "st-live on";
+    } else {
+      liveEl.textContent = "待命";
+      liveEl.className = "st-live";
+    }
+
+    const isFading = qlabPanicActive || fadeOutActive;
+    panicBtn.classList.toggle("fading", isFading);
+    panicBtn.querySelector("span").textContent = isFading ? "⏹ 再按瞬停" : "⏹ PANIC";
+  }
+
+  function qlabApplyViewUi() {
+    const col = $("#center-col");
+    if (!col) return;
+    col.dataset.qview = state.qlabView;
+    const panel = $("#qlab-panel");
+    if (panel) panel.style.setProperty("--qlab-h", state.qlabHeight + "px");
+    $$("#qlab-view-seg button").forEach((b) => b.classList.toggle("on", b.dataset.qview === state.qlabView));
+    $$("#qlab-scope-seg button").forEach((b) => b.classList.toggle("on", b.dataset.qscope === state.qlabScope));
+    const hBtn = $("#ql-h-toggle");
+    if (hBtn) {
+      const closest = QLAB_HEIGHTS.reduce((a, b) => Math.abs(b.h - state.qlabHeight) < Math.abs(a.h - state.qlabHeight) ? b : a);
+      hBtn.textContent = "高度：" + closest.label;
+    }
+  }
+
+  function qlabSetView(view) {
+    if (!["split", "qlab", "text"].includes(view)) return;
+    state.qlabView = view;
+    saveState();
+    qlabApplyViewUi();
+    if (view !== "text") {
+      qlabSyncRowStates();
+      qlabUpdateTransport();
+    }
+  }
+
+  function qlabCycleView() {
+    const order = ["split", "qlab", "text"];
+    const next = order[(order.indexOf(state.qlabView) + 1) % order.length];
+    qlabSetView(next);
+    const names = { split: "文本＋QLab", qlab: "純 QLab 排程", text: "純文本" };
+    toast("中欄視圖：" + names[next]);
+  }
+
+  function qlabBuildSfxPopover() {
+    const pop = $("#ql-sfx-pop");
+    if (!pop || !DATA || !DATA.sfxBoard) return;
+    pop.innerHTML = '<div class="pop-title">插入音效到待命列下方（不中斷 BGM）</div>';
+    const sfxItems = DATA.sfxBoard.filter((p) => p.ch === "s");
+    sfxItems.forEach((pad) => {
+      const b = document.createElement("button");
+      b.className = "pop-item";
+      b.innerHTML = "<strong>" + pad.label + "</strong><span>＋ 插入</span>";
+      b.addEventListener("click", () => {
+        const idx = qlabGetStandbyIdx();
+        const insertAt = idx >= 0 ? idx + 1 : qlabCues.length;
+        const newCue = {
+          id: "ins_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          qid: "", actId: state.act, actShort: "插入",
+          src: pad.src, name: pad.name, ch: "s", start: 0, nofile: false,
+          context: "手動插入音效（" + (pad.sub || "疊播") + "）",
+          preWait: 0, cut: "inherit", autoFollow: false, skipped: false, inserted: true
+        };
+        qlabCues.splice(insertAt, 0, newCue);
+        qlabPersistPlan();
+        qlabRenderList();
+        pop.classList.remove("show");
+        toast("已插入音效：" + pad.name);
+      });
+      pop.appendChild(b);
+    });
+  }
+
+  function qlabOnActChange() {
+    if (!DATA || !qlabInitialized) return;
+    if (state.qlabScope === "act") {
+      qlabLoadActiveList();
+      qlabRenderList();
+    }
+  }
+
+  function initQlab() {
+    qlabEnsureState();
+    qlabInitialized = true;
+    qlabBuildBaseCatalog();
+    qlabLoadActiveList();
+    qlabBuildSfxPopover();
+    qlabApplyViewUi();
+    qlabRenderList();
+
+    $$("#qlab-view-seg button").forEach((b) => {
+      b.addEventListener("click", () => qlabSetView(b.dataset.qview));
+    });
+    $$("#qlab-scope-seg button").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.qlabScope = b.dataset.qscope;
+        saveState();
+        qlabApplyViewUi();
+        qlabLoadActiveList();
+        qlabRenderList();
+      });
+    });
+
+    $("#qlab-go").addEventListener("click", qlabGo);
+    $("#qlab-panic").addEventListener("click", qlabPanic);
+    $("#qlab-up").addEventListener("click", () => qlabStepStandby(-1));
+    $("#qlab-down").addEventListener("click", () => qlabStepStandby(1));
+
+    // Height quick toggle
+    $("#ql-h-toggle").addEventListener("click", () => {
+      const idx = QLAB_HEIGHTS.findIndex((x) => Math.abs(x.h - state.qlabHeight) < 35);
+      const next = QLAB_HEIGHTS[((idx >= 0 ? idx : 1) + 1) % QLAB_HEIGHTS.length];
+      state.qlabHeight = next.h;
+      saveState();
+      qlabApplyViewUi();
+    });
+
+    // Insert SFX popover
+    const addBtn = $("#ql-add-sfx");
+    const pop = $("#ql-sfx-pop");
+    addBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      pop.classList.toggle("show");
+    });
+    document.addEventListener("click", (ev) => {
+      if (pop.classList.contains("show") && !ev.target.closest("#ql-sfx-pop") && !ev.target.closest("#ql-add-sfx")) {
+        pop.classList.remove("show");
+      }
+    });
+
+    // Reset current plan
+    $("#ql-reset").addEventListener("click", () => {
+      const key = qlabScopeKey();
+      delete state.qlabPlans[key];
+      delete state.qlabStandby[key];
+      saveState();
+      qlabLoadActiveList();
+      qlabRenderList();
+      toast("↺ 已重置本排程為預設順序");
+    });
+
+    // Split-mode drag resizer
+    const resizer = $("#qlab-resizer");
+    let resizing = false, startY = 0, startH = 296;
+    resizer.addEventListener("pointerdown", (e) => {
+      resizing = true;
+      startY = e.clientY;
+      startH = $("#qlab-panel").getBoundingClientRect().height;
+      resizer.classList.add("dragging");
+      resizer.setPointerCapture(e.pointerId);
+    });
+    resizer.addEventListener("pointermove", (e) => {
+      if (!resizing) return;
+      const maxH = Math.round(window.innerHeight * 0.68);
+      const nh = Math.max(185, Math.min(maxH, Math.round(startH + (e.clientY - startY))));
+      state.qlabHeight = nh;
+      $("#qlab-panel").style.setProperty("--qlab-h", nh + "px");
+    });
+    const endResize = () => {
+      if (!resizing) return;
+      resizing = false;
+      resizer.classList.remove("dragging");
+      saveState();
+      qlabApplyViewUi();
+    };
+    resizer.addEventListener("pointerup", endResize);
+    resizer.addEventListener("pointercancel", endResize);
+
+    // Live 120ms progress & Pre-Wait countdown tick
+    if (qlabTickTimer) clearInterval(qlabTickTimer);
+    qlabTickTimer = setInterval(() => {
+      if (!isMacLayout() || !DATA || state.qlabView === "text") return;
+      if (qlabPreWaits.size > 0 || (curBgm && !front.paused) || activeSfx.size > 0) {
+        qlabSyncRowStates();
+        if (qlabPreWaits.size > 0) qlabUpdateTransport();
+      }
+    }, 120);
+  }
 
   // Auto-unlock if saved key exists
   trySavedUnlock();
