@@ -1205,6 +1205,130 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   .loop-btn.on, .mp-loop.on { background: #7C3AED !important; border-color: #A78BFA !important; color: #FFFFFF !important; box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.35); }
   .mp-loop { height: 36px; min-width: 36px; padding: 0 8px; border-radius: 10px; font-size: 15px; font-weight: 800; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-sub); flex: none; }
   @media (max-width: 420px) { .mini-player { gap: 5px; padding: 0 8px; } .mp-btn { padding: 0 9px; } }
+
+  /* ===== darkroom: independent 小黑屋 music area ===== */
+  #ql-scope-dark.on { background: rgba(168, 85, 247, 0.28) !important; color: #E9D5FF !important; }
+  #qlab-dark-range { flex: none; display: flex; align-items: center; gap: 10px; padding: 5px 12px; border-bottom: 1px solid var(--border); background: rgba(168, 85, 247, 0.08); }
+  #qlab-dark-range[hidden] { display: none !important; }
+  #qlab-dark-range .qdr-label { font-size: 12px; font-weight: 800; color: #D8B4FE; white-space: nowrap; }
+  #qlab-panel.dark-mode .ql-head, #qlab-panel.dark-mode .ql-row { grid-template-columns: 24px 34px minmax(0, 1fr) 52px 44px 54px 64px; }
+  #qlab-panel.dark-mode .ql-head > :nth-child(4),
+  #qlab-panel.dark-mode .ql-head > :nth-child(6),
+  #qlab-panel.dark-mode .ql-row > .ql-pw,
+  #qlab-panel.dark-mode .ql-row > .ql-af { display: none; }
+  .ql-badge.darkroom { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.55); color: #D8B4FE; }
+  .ql-dark-jump { font-size: 11px; }
+  #qlab-dark-strip { flex: none; border-top: 1px solid rgba(168, 85, 247, 0.45); background: rgba(168, 85, 247, 0.06); max-height: 42%; display: flex; flex-direction: column; }
+  #qlab-dark-strip[hidden] { display: none !important; }
+  #qlab-dark-strip-toggle { flex: none; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 5px 12px; font-size: 12px; font-weight: 800; color: #D8B4FE; background: transparent; border: 0; cursor: pointer; text-align: left; }
+  #qlab-dark-strip-body { overflow-y: auto; overflow-x: hidden; padding: 0 8px 6px; }
+  #qlab-dark-strip.collapsed #qlab-dark-strip-body { display: none; }
+  .qds-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto auto auto; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+  .qds-row:hover { background: var(--surface-2); }
+  .qds-row.is-playing { background: rgba(168, 85, 247, 0.18); }
+  .qds-room { font-size: 12px; font-weight: 800; color: var(--gold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qds-song { font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qds-rem { font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-dim); min-width: 38px; text-align: right; }
+  .room-music { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 7px; }
+  .room-play { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(168, 85, 247, 0.55); color: #D8B4FE; }
+  .room-play .rp-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .room-play.playing { background: rgba(168, 85, 247, 0.42); border-color: #C084FC; color: #fff; box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.35); }
+  .room-play.nofile { border-style: dashed; }
+  [data-theme="light"] .room-play { color: #6B21A8; background: rgba(126, 34, 206, 0.08); }
+  [data-theme="light"] .room-play.playing { background: #7E22CE; color: #fff; }
+  [data-theme="light"] #qlab-dark-range .qdr-label, [data-theme="light"] #qlab-dark-strip-toggle, [data-theme="light"] .ql-badge.darkroom { color: #6B21A8; }
+
+/* ==================== MOBILE ONE-HAND QLAB (<= 1023px) ==================== */
+#drawer-sfx .mql-head-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+#drawer-sfx .mql-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); min-width: 0; }
+#drawer-sfx .mql-tabs button { padding: 7px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; color: var(--text-sub); white-space: nowrap; border: 0; background: transparent; }
+#drawer-sfx .mql-tabs button.on { background: var(--role-accent, #D7B07A); color: #0B0D12; }
+#drawer-sfx .drawer-head { padding: 10px 12px; gap: 8px; }
+#drawer-sfx #mql-expand { white-space: nowrap; padding: 6px 8px; }
+#drawer-sfx.mql-full { max-height: 92dvh; height: 92dvh; }
+#drawer-sfx.mql-qlab-mode { height: 78dvh; max-height: 78dvh; }
+#drawer-sfx.mql-qlab-mode.mql-full { height: 92dvh; max-height: 92dvh; }
+#mql-qlab { display: none; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+#drawer-sfx.mql-qlab-mode #mql-qlab { display: flex; }
+#drawer-sfx.mql-qlab-mode > .drawer-body { display: none; }
+.mql-transport { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; padding: 8px 10px 6px; align-items: stretch; }
+.mql-go { min-height: 50px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 14px; border: 1.5px solid #34D399; background: linear-gradient(180deg, #1F9D63, #157A4B); color: #fff; text-align: left; min-width: 0; box-shadow: 0 2px 10px rgba(16, 185, 129, 0.28); }
+.mql-go:active { transform: scale(0.985); }
+.mql-go:disabled { opacity: 0.55; }
+.mql-go .mql-go-pill { flex: none; font-size: 17px; font-weight: 900; letter-spacing: 0.04em; }
+.mql-go .mql-go-txt { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.mql-go .mql-go-label { font-size: 13px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mql-go .mql-go-meta { font-size: 11px; opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mql-go.waiting { border-color: #FBBF24; background: linear-gradient(180deg, #B7791F, #8A5A12); }
+.mql-panic { min-height: 50px; min-width: 62px; padding: 4px 8px; border-radius: 14px; border: 1.5px solid #F87171; background: linear-gradient(180deg, #B4232C, #8C1A22); color: #fff; font-size: 12px; font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.mql-panic b { font-size: 13px; }
+.mql-panic.fading { animation: mqlBlink 0.7s infinite alternate; background: #7F1D1D; }
+@keyframes mqlBlink { from { opacity: 1; } to { opacity: 0.6; } }
+.mql-steps { display: flex; flex-direction: column; gap: 4px; }
+.mql-steps button { flex: 1 1 0; width: 40px; min-height: 23px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); font-size: 12px; font-weight: 800; }
+.mql-scopes { flex: none; display: flex; align-items: center; gap: 5px; padding: 2px 10px 7px; border-bottom: 1px solid var(--border); }
+.mql-scopes button { flex: 0 1 auto; min-width: 0; padding: 6px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-sub); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.mql-scopes button.on { background: var(--role-soft); border-color: var(--role-accent); color: var(--text); }
+.mql-scopes button[data-mscope="dark"].on { background: rgba(168, 85, 247, 0.22); border-color: #C084FC; color: #E9D5FF; }
+.mql-scopes #mql-dedupe.on { border-color: #34D399; color: #6EE7B7; }
+.mql-scopes .mql-spacer { flex: 1 1 auto; }
+.mql-scopes #mql-reset { flex: none; padding: 6px 10px; }
+.mql-scopes #mql-pos { flex: none; font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-dim); white-space: nowrap; }
+#mql-dark-range { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 10px; background: rgba(168, 85, 247, 0.08); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 800; color: #D8B4FE; }
+#mql-dark-range[hidden] { display: none !important; }
+#mql-dark-range .mql-dr-seg { display: flex; gap: 4px; }
+#mql-dark-range button { padding: 4px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-sub); font-size: 12px; font-weight: 800; }
+#mql-dark-range button.on { border-color: #C084FC; color: #E9D5FF; background: rgba(168, 85, 247, 0.22); }
+.mql-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 6px 8px calc(14px + env(safe-area-inset-bottom, 0px)); }
+#mql-list { display: flex; flex-direction: column; gap: 6px; }
+.mql-empty { padding: 22px 10px; text-align: center; color: var(--text-dim); font-size: 13px; }
+.mql-card { position: relative; border-radius: 12px; background: var(--surface-2); border: 1.5px solid var(--border); padding: 7px 8px 8px; overflow: hidden; }
+.mql-card.is-standby { border-color: #34D399; box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.55), 0 0 12px rgba(52, 211, 153, 0.18); background: rgba(16, 185, 129, 0.08); }
+.mql-card.is-playing { border-color: #FBBF24; }
+.mql-card.is-waiting { border-color: #FBBF24; border-style: dashed; }
+.mql-card.is-skipped { opacity: 0.5; }
+.mql-card.is-skipped .mql-name { text-decoration: line-through; }
+.mql-l1 { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.mql-st { flex: none; width: 14px; text-align: center; font-size: 12px; color: #34D399; }
+.mql-card.is-playing .mql-st { color: #FBBF24; }
+.mql-num { flex: none; font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-dim); min-width: 22px; }
+.mql-ch { flex: none; font-size: 10px; font-weight: 900; padding: 2px 5px; border-radius: 5px; background: rgba(215, 176, 122, 0.18); color: var(--gold, #D7B07A); }
+.mql-ch.sfx { background: rgba(56, 189, 248, 0.18); color: #38BDF8; }
+.mql-name { flex: 1 1 auto; min-width: 64px; font-size: 14px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mql-badge { flex: none; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); color: var(--text-sub); white-space: nowrap; }
+.mql-badge.merged { color: #6EE7B7; border-color: rgba(52, 211, 153, 0.5); }
+.mql-badge.darkroom { color: #D8B4FE; border-color: rgba(192, 132, 252, 0.5); max-width: 150px; overflow: hidden; text-overflow: ellipsis; margin-right: auto; }
+.mql-rem { flex: none; font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-sub); min-width: 40px; text-align: right; }
+.mql-card.is-playing .mql-rem { color: #FBBF24; }
+.mql-play { flex: none; width: 36px; height: 32px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--text); font-size: 13px; font-weight: 800; }
+.mql-l2 { display: flex; align-items: center; gap: 5px; margin-top: 6px; padding-left: 20px; }
+.mql-pill { flex: 1 1 0; min-width: 0; height: 32px; padding: 0 4px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--text-sub); font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; }
+.mql-pill.active-pw { border-color: #FBBF24; color: #FBBF24; }
+.mql-pill.active-hard { border-color: #F87171; color: #FCA5A5; }
+.mql-pill.active-af { border-color: #38BDF8; color: #7DD3FC; background: rgba(56, 189, 248, 0.12); }
+.mql-pill.active-loop { border-color: #C084FC; color: #D8B4FE; background: rgba(168, 85, 247, 0.14); }
+.mql-pill.static { opacity: 0.7; }
+.mql-skip { flex: 0 0 36px; height: 32px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--text-sub); font-size: 13px; font-weight: 800; }
+.mql-skip.skip-on { color: #6EE7B7; border-color: #34D399; }
+.mql-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
+.mql-prog-fill { height: 100%; width: 0%; background: #FBBF24; transition: width 0.12s linear; }
+.mql-card.is-waiting .mql-prog-fill { background: #FBBF24; }
+#mql-dark-strip { margin-top: 10px; border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 12px; background: rgba(168, 85, 247, 0.06); overflow: hidden; }
+#mql-dark-strip[hidden] { display: none !important; }
+#mql-dark-strip-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 9px 10px; font-size: 12.5px; font-weight: 800; color: #D8B4FE; background: transparent; border: 0; text-align: left; }
+#mql-dark-strip.collapsed #mql-dark-strip-body { display: none; }
+#mql-dark-strip-body { padding: 0 6px 6px; display: flex; flex-direction: column; gap: 4px; }
+.mql-ds-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 6px; padding: 6px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); }
+.mql-ds-row.is-playing { border-color: #C084FC; background: rgba(168, 85, 247, 0.18); }
+.mql-ds-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mql-ds-room { font-size: 11.5px; font-weight: 800; color: var(--gold, #D7B07A); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mql-ds-song { font-size: 13px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mql-ds-row .mql-pill { flex: none; width: 52px; }
+.mql-ds-rem { font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #D8B4FE; }
+@media (max-width: 360px) { #drawer-sfx .mql-tabs button { padding: 7px 8px; font-size: 12px; } .mql-scopes button { padding: 6px 7px; font-size: 12px; } }
+@media (min-width: 1024px) { #drawer-sfx .mql-tabs, #drawer-sfx #mql-expand, #mql-qlab { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -1320,8 +1444,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         <div class="ql-seg" id="qlab-scope-seg">
           <button data-qscope="act" class="on">本幕排程</button>
           <button data-qscope="all">全劇總排程</button>
+          <button data-qscope="dark" id="ql-scope-dark" title="獨立小黑屋音樂區：不混入主場排程，點播不會推進主場 GO 待命游標">🔒 小黑屋音樂</button>
         </div>
-        <button class="ql-sbtn on" id="ql-dedupe" title="智慧去重：隱藏各幕頂部「讀本 BGM／環節 BGM／音效」捷徑列中與正文重複的曲目，並合併同幕內連續相同 BGM">去重</button>
+        <button class="ql-sbtn on" id="ql-dedupe" title="同幕完全去重：隱藏各幕頂部捷徑列重複按鈕，同一幕內同一首音檔（同起播點）只保留第一次出現的一列；上一幕底部「下一幕讀本 cue」與本幕開頭重複的讀本樂也會合併。真正的流程切回（A→B→A）會保留。">去重</button>
         <button class="ql-sbtn sfx-add" id="ql-add-sfx" title="在待命列下方插入一筆音效">＋ 插入音效</button>
         <button class="ql-sbtn" id="ql-h-toggle" title="切換 QLab 面板高度">高度：標準</button>
         <button class="ql-sbtn danger" id="ql-reset" title="恢復本排程預設順序與設定">↺ 重置</button>
@@ -1361,7 +1486,18 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         <span style="text-align:right">剩餘</span>
         <span style="text-align:right">操作</span>
       </div>
+      <div id="qlab-dark-range" hidden>
+        <span class="qdr-label">🔒 小黑屋音樂（獨立區・不影響主場 GO）</span>
+        <div class="ql-seg qdr-seg">
+          <button data-qdrange="act">本幕小黑屋</button>
+          <button data-qdrange="all" class="on">全部小黑屋</button>
+        </div>
+      </div>
       <div id="qlab-list"></div>
+      <div id="qlab-dark-strip" hidden>
+        <button type="button" id="qlab-dark-strip-toggle" aria-expanded="true"><span class="qds-title">🔒 本幕小黑屋音樂</span><span class="qds-caret">▾</span></button>
+        <div id="qlab-dark-strip-body"></div>
+      </div>
     </section>
     <div id="qlab-resizer" class="qlab-only" title="上下拖拉調整 QLab 排程高度"></div>
 
@@ -1393,7 +1529,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     <div class="action-bar">
       <button class="ab-tool" id="ab-role"><span class="ic">🎭</span><span id="ab-role-lbl">角色</span></button>
       <button class="ab-tool" id="ab-props"><span class="ic">🧳</span><span>道具黑屋</span></button>
-      <button class="ab-tool" id="ab-sfx"><span class="ic">⚡</span><span>音效</span></button>
+      <button class="ab-tool" id="ab-sfx" title="音控：QLab 排程／音效播板"><span class="ic">🎛</span><span>音控</span></button>
       <button id="thumb-next">下一個 Cue →</button>
     </div>
   </div>
@@ -1455,10 +1591,52 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 </div>
 
 <!-- SFX Overlap Board Drawer -->
-<div class="drawer" id="drawer-sfx">
+<div class="drawer mql-qlab-mode" id="drawer-sfx">
   <div class="drawer-head">
-    <h3>⚡ 音效疊播板・雙軌控台</h3>
-    <button class="drawer-close" data-close>關閉</button>
+    <div class="mql-tabs" role="tablist" aria-label="音控分頁">
+      <button type="button" class="on" data-mtab="qlab" id="mql-tab-qlab" role="tab" aria-selected="true">🎛 QLab 排程</button>
+      <button type="button" data-mtab="sfx" id="mql-tab-sfx" role="tab" aria-selected="false">⚡ 音效播板</button>
+    </div>
+    <div class="mql-head-actions">
+      <button type="button" class="drawer-close" id="mql-expand" aria-pressed="false">⤢ 全展開</button>
+      <button class="drawer-close" data-close>關閉</button>
+    </div>
+  </div>
+  <div id="mql-qlab" aria-label="手機 QLab 音訊排程">
+    <div class="mql-transport">
+      <button type="button" id="mql-go" class="mql-go">
+        <span class="mql-go-pill">▶ GO</span>
+        <span class="mql-go-txt"><span class="mql-go-label" id="mql-go-label">就緒</span><span class="mql-go-meta" id="mql-go-meta"></span></span>
+      </button>
+      <button type="button" id="mql-panic" class="mql-panic" title="按 1 下全軌 1.5s 淡出；再按 1 下瞬停"><span>■</span><b>PANIC</b></button>
+      <div class="mql-steps">
+        <button type="button" id="mql-up" title="待命游標上移">▲</button>
+        <button type="button" id="mql-down" title="待命游標下移">▼</button>
+      </div>
+    </div>
+    <div class="mql-scopes">
+      <button type="button" data-mscope="act" class="on">本幕</button>
+      <button type="button" data-mscope="all">全劇</button>
+      <button type="button" data-mscope="dark" id="mql-dark">🔒 小黑屋</button>
+      <button type="button" id="mql-dedupe" class="on">去重</button>
+      <span class="mql-spacer"></span>
+      <span id="mql-pos"></span>
+      <button type="button" id="mql-reset" title="恢復本排程預設順序與設定">↺</button>
+    </div>
+    <div id="mql-dark-range" hidden>
+      <span>🔒 小黑屋音樂（獨立區・不影響主場 GO）</span>
+      <div class="mql-dr-seg">
+        <button type="button" data-mdrange="act">本幕</button>
+        <button type="button" data-mdrange="all" class="on">全部</button>
+      </div>
+    </div>
+    <div class="mql-scroll" id="mql-scroll">
+      <div id="mql-list"></div>
+      <div id="mql-dark-strip" hidden>
+        <button type="button" id="mql-dark-strip-toggle" aria-expanded="true"><span class="mql-ds-title">🔒 本幕小黑屋音樂</span><span class="mql-ds-caret">▾</span></button>
+        <div id="mql-dark-strip-body"></div>
+      </div>
+    </div>
   </div>
   <div class="drawer-body">
     <div class="sfx-grid" id="sfx-grid"></div>
@@ -1516,7 +1694,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-  const AUDIO_CACHE = "lm-v2-audio-v1";
+  const AUDIO_CACHE = "lm-v2-audio-v2";
   const KEY_STORAGE = "lm_v2_key";
   const STATE_STORAGE = "lm_v2_state";
 
@@ -1878,6 +2056,12 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   // ---- v3: single-track loop (單曲循環) ----
   function lmSrcKey(src) { return (src || "").split("#")[0].split("?")[0]; }
+  function lmIsRainSrc(src) { return /(^|\/)a01\.m4a$/.test(lmSrcKey(src)); }
+  function lmIsRainCue(cue) {
+    if (!cue) return false;
+    if (cue.src) return lmIsRainSrc(cue.src);
+    return /thunder\s*&\s*rain/i.test(cue.name || "");
+  }
   function lmIsChainSrc(src) {
     return !!(src && DATA && DATA.chains && DATA.chains.some((c) => lmSrcKey(c.fromSrc) === lmSrcKey(src)));
   }
@@ -1901,6 +2085,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (cue.ch === "s") return false;          // SFX default 1x
     if (cue.autoFollow) return false;          // Auto-Follow needs "ended"
     if (lmIsChainSrc(cue.src)) return false;   // auto-chain source (開場電台) must end to chain
+    if (lmIsRainCue(cue)) return false;        // Thunder&Rain = 3 秒讀本開始提示音 → default 1×
     return true;                               // BGM default loop
   }
   function desiredBgmLoop(src, cueId) {
@@ -1909,6 +2094,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     const k = lmSrcKey(src);
     if (k && state.loopBySrc && Object.prototype.hasOwnProperty.call(state.loopBySrc, k)) return !!state.loopBySrc[k];
     if (lmIsChainSrc(src)) return false;
+    if (lmIsRainSrc(src)) return false;
     return state.bgmLoop !== false;
   }
   function currentBgmLoopOn() {
@@ -2188,6 +2374,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   }
 
   function updatePlayerUi() {
+    if (typeof qlabSyncDarkUi === "function" && DATA) { try { qlabSyncDarkUi(); } catch (e) {} }
     const bgmPlaying = !!(curBgm && !front.paused);
     $("#mp-title").textContent = curBgm ? ("♪ " + curBgm.name) : "（尚未播放）";
     const modeTxt = state.cutMode === "hard" ? "⚡ 瞬切模式" : "柔切 1.4s";
@@ -2300,9 +2487,12 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         const card = document.createElement("div");
         card.className = "room-card" + (isMine ? " mine" : "");
         card.innerHTML =
-          '<div class="room-card-title">' + (isMine ? "★ " : "") + rm.title + '</div>' +
-          '<div class="room-card-meta">' + rm.enter + '</div>' +
+          '<div class="room-card-title"></div>' +
+          '<div class="room-card-meta"></div>' +
           '<button class="room-jump">跳轉至該房間 →</button>';
+        card.querySelector(".room-card-title").textContent = (isMine ? "★ " : "") + lmDecodeEntities(rm.title);
+        card.querySelector(".room-card-meta").textContent = lmDecodeEntities(rm.enter || "");
+        appendRoomMusicButtons(card, rm.aid, rm.idx);
         card.querySelector(".room-jump").addEventListener("click", () => {
           closeDrawers();
           showAct(rm.aid, false);
@@ -2567,8 +2757,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         const card = document.createElement("div");
         card.className = "room-card" + (isMine ? " mine" : "");
         card.innerHTML = '<div class="room-card-title"></div><div class="room-card-meta"></div><button class="room-jump">跳轉至該房間 →</button>';
-        card.querySelector(".room-card-title").textContent = (isMine ? "★ " : "") + rm.title;
-        card.querySelector(".room-card-meta").textContent = rm.enter || "";
+        card.querySelector(".room-card-title").textContent = (isMine ? "★ " : "") + lmDecodeEntities(rm.title);
+        card.querySelector(".room-card-meta").textContent = lmDecodeEntities(rm.enter || "");
+        appendRoomMusicButtons(card, rm.aid, rm.idx);
         card.querySelector(".room-jump").addEventListener("click", () => {
           const els = $$("#p_" + rm.aid + " .room");
           if (els[rm.idx]) els[rm.idx].scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2913,12 +3104,17 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   let qlabInitialized = false;
 
   function qlabScopeKey() {
+    if (state.qlabScope === "dark") return qlabDarkRange() === "act" ? ("dark:" + state.act) : "dark:all";
     return state.qlabScope === "all" ? "all" : state.act;
   }
+  function qlabDarkRange() { return state.qlabDarkRange === "act" ? "act" : "all"; }
+  function qlabInDarkScope() { return state.qlabScope === "dark"; }
 
   function qlabEnsureState() {
     if (!["split", "qlab", "text"].includes(state.qlabView)) state.qlabView = "split";
-    if (!["act", "all"].includes(state.qlabScope)) state.qlabScope = "act";
+    if (!["act", "all", "dark"].includes(state.qlabScope)) state.qlabScope = "act";
+    if (!["act", "all"].includes(state.qlabDarkRange)) state.qlabDarkRange = "all";
+    if (typeof state.qlabDarkStripOpen !== "boolean") state.qlabDarkStripOpen = true;
     if (typeof state.qlabHeight !== "number" || state.qlabHeight < 185 || state.qlabHeight > 560) state.qlabHeight = 296;
     if (!state.qlabPlans || typeof state.qlabPlans !== "object") state.qlabPlans = {};
     if (typeof state.qlabDedupe !== "boolean") state.qlabDedupe = true;
@@ -2975,8 +3171,10 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
           const mgBox = btn.closest(".mg");
           const mlEl = mgBox ? mgBox.querySelector(".ml") : null;
           const zone = mgBox ? "palette" : (btn.closest(".readcue") ? "readcue" : "flow");
+          const roomEl = btn.closest(".room");
           const cue = {
             id: qid, qid, actId: a.id, actShort: a.short || a.id,
+            dark: !!roomEl, darkPalette: false, roomIdx: -1, roomLabel: "",
             src, name, ch, start, nofile, context,
             preWait, cut: "inherit", autoFollow, skipped: false, inserted: false,
             palette: !!mgBox, zone, zoneLabel: mlEl ? (mlEl.textContent || "").trim() : ""
@@ -2986,6 +3184,47 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         });
       }
       qlabBaseByAct[a.id] = list;
+    });
+    qlabMarkDarkRooms();
+  }
+
+  // ---- darkroom: mark 小房間 / 小黑屋 music (buttons inside .room + their act-top palette shortcuts) ----
+  let qlabRooms = []; // { actId, idx, label, cues:[qid...] }
+  function qlabRoomLabelOf(roomEl) {
+    const rh = roomEl.querySelector(".rh");
+    let t = rh ? (rh.textContent || "") : "";
+    t = t.replace(/^\s*🚪\s*/, "").replace(/^小房間流程\s*[：:]\s*/, "").trim();
+    return t || "小黑屋";
+  }
+  function qlabMarkDarkRooms() {
+    qlabRooms = [];
+    if (!DATA || !DATA.actsMeta) return;
+    DATA.actsMeta.forEach((a) => {
+      const pane = $("#p_" + a.id);
+      if (!pane) return;
+      const roomEls = $$(".room", pane);
+      const list = qlabBaseByAct[a.id] || [];
+      roomEls.forEach((rm, idx) => {
+        const label = qlabRoomLabelOf(rm);
+        const info = { actId: a.id, actShort: a.short || a.id, idx, label, qids: [] };
+        list.forEach((c) => {
+          const btn = document.querySelector("button.mp[data-qid='" + CSS.escape(c.qid) + "']");
+          if (btn && btn.closest(".room") === rm) {
+            c.dark = true; c.roomIdx = idx; c.roomLabel = label;
+            info.qids.push(c.qid);
+          }
+        });
+        qlabRooms.push(info);
+      });
+      // palette shortcut whose track appears only inside a room of the same act -> belongs to that room
+      list.forEach((c) => {
+        if (!c.palette || c.dark) return;
+        const inRoom = list.find((x) => x.dark && !x.palette && qlabIdent(x) === qlabIdent(c));
+        const inMainBody = list.some((x) => !x.dark && !x.palette && qlabIdent(x) === qlabIdent(c));
+        if (inRoom && !inMainBody) {
+          c.dark = true; c.darkPalette = true; c.roomIdx = inRoom.roomIdx; c.roomLabel = inRoom.roomLabel;
+        }
+      });
     });
   }
 
@@ -3005,6 +3244,11 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   function qlabApplyDedupe() {
     qlabGroupOf = new Map();
+    if (qlabInDarkScope()) {
+      qlabCues = qlabBuildDarkRows(qlabPlanCues, !qlabDedupeOn());
+      qlabFixStandby();
+      return;
+    }
     if (!qlabDedupeOn()) {
       qlabCues = qlabPlanCues.map((c) => { c.mergeCount = 1; c.memberIds = [c.id]; c.members = [c]; qlabGroupOf.set(c.id, c); return c; });
       qlabFixStandby();
@@ -3020,8 +3264,8 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     const hiddenByKey = new Map();
     const kept = [];
     qlabPlanCues.forEach((c) => {
-      const s = bodyIds.get(c.actId);
-      if (!c.inserted && c.palette && s && s.has(qlabIdent(c))) {
+      const b = bodyIds.get(c.actId);
+      if (!c.inserted && c.palette && b && b.has(qlabIdent(c))) {
         const k = c.actId + "#" + qlabIdent(c);
         if (!hiddenByKey.has(k)) hiddenByKey.set(k, []);
         hiddenByKey.get(k).push(c);
@@ -3029,27 +3273,91 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       }
       kept.push(c);
     });
-    // 2) Merge consecutive identical BGM within the same act (never SFX, never across acts, never different start offset)
+    // 2) Same-act dedupe by resolved src + start (nofile: normalized name):
+    //    - consecutive repeats merge;
+    //    - non-consecutive repeat = real show return (A→B→A, e.g. The River → Gangsta → The River) → kept;
+    //    - in 全劇總排程, the previous act's bottom「下一幕讀本 cue」pair repeated at the next act opening is merged.
     const groups = [];
-    kept.forEach((c) => {
-      const g = groups[groups.length - 1];
-      const prev = g ? g.members[g.members.length - 1] : null;
-      if (g && !c.inserted && !prev.inserted && c.ch !== "s" && prev.ch !== "s" &&
-          prev.actId === c.actId && qlabIdent(prev) === qlabIdent(c)) {
+    const seenInAct = new Map(); // actId -> Map(ident -> group)
+    const lastGroupByAct = new Map();
+    const boundaryTarget = new Map(); // next actId -> Map(ident -> group of previous act readcue)
+    kept.forEach((c, i) => {
+      if (c.inserted) { groups.push({ members: [c] }); return; }
+      const ident = qlabIdent(c);
+      // boundary: previous act readcue duplicates
+      const bt = boundaryTarget.get(c.actId);
+      if (bt && c.zone !== "readcue" && bt.has(ident)) {
+        const g = bt.get(ident);
         g.members.push(c);
-      } else {
-        groups.push({ members: [c] });
+        if (!seenInAct.has(c.actId)) seenInAct.set(c.actId, new Map());
+        if (!seenInAct.get(c.actId).has(ident)) seenInAct.get(c.actId).set(ident, g);
+        return;
       }
+      if (!seenInAct.has(c.actId)) seenInAct.set(c.actId, new Map());
+      const seen = seenInAct.get(c.actId);
+      const prevG = lastGroupByAct.get(c.actId);
+      if (seen.has(ident)) {
+        const consecutive = prevG && prevG.members.length && !prevG.members[prevG.members.length - 1].inserted &&
+          qlabIdent(prevG.members[prevG.members.length - 1]) === ident;
+        if (consecutive) {
+          seen.get(ident).members.push(c);
+          return;
+        }
+        // A→B→A real return: keep separate row, but future consecutive repeats merge into this new row
+        const ng = { members: [c] };
+        groups.push(ng);
+        seen.set(ident, ng);
+        lastGroupByAct.set(c.actId, ng);
+        return;
+      }
+      const ng = { members: [c] };
+      groups.push(ng);
+      seen.set(ident, ng);
+      lastGroupByAct.set(c.actId, ng);
     });
+    // Build boundary map: readcue cues at the end of act N correspond to the opening of act N+1.
+    // Done in a second pass because the walk above needs the map before reaching the next act.
+    // (Re-run grouping with boundary info.)
+    if (state.qlabScope === "all") {
+      const order = (DATA && DATA.actsMeta ? DATA.actsMeta.map((a) => a.id) : []).filter((id) => id.startsWith("act"));
+      const nextOf = new Map();
+      order.forEach((id, i) => { if (i + 1 < order.length) nextOf.set(id, order[i + 1]); });
+      const bmap = new Map();
+      groups.forEach((g) => {
+        const c = g.members[0];
+        if (c.zone !== "readcue" || c.inserted) return;
+        const nx = nextOf.get(c.actId);
+        if (!nx) return;
+        if (!bmap.has(nx)) bmap.set(nx, new Map());
+        const ident = qlabIdent(c);
+        if (!bmap.get(nx).has(ident)) bmap.get(nx).set(ident, g);
+      });
+      // pull next-act OPENING duplicates into the previous readcue group (stop at first non-duplicate cue of that act)
+      const stopped = new Set();
+      groups.forEach((g) => {
+        const c = g.members[0];
+        if (c.inserted || c.zone === "readcue" || !g.members.length) return;
+        const bm = bmap.get(c.actId);
+        if (!bm || stopped.has(c.actId)) return;
+        const ident = qlabIdent(c);
+        if (!bm.has(ident)) { stopped.add(c.actId); return; }
+        const tgt = bm.get(ident);
+        if (tgt === g) return;
+        g.members.forEach((m) => tgt.members.push(m));
+        g.members = [];
+      });
+    }
     const claimed = new Set();
-    qlabCues = groups.map((g) => {
-      const rep = Object.assign({}, g.members[0]);
+    qlabCues = groups.filter((g) => g.members.length).map((g) => {
+      const rep = Object.assign({}, g.members.find((m) => !m.darkPalette) || g.members[0]);
       const mem = g.members.slice();
-      const k = rep.actId + "#" + qlabIdent(rep);
-      if (!claimed.has(k) && hiddenByKey.has(k)) {
-        claimed.add(k);
-        hiddenByKey.get(k).forEach((h) => mem.push(h));
-      }
+      g.members.forEach((m) => {
+        const k = m.actId + "#" + qlabIdent(m);
+        if (!claimed.has(k) && hiddenByKey.has(k)) {
+          claimed.add(k);
+          hiddenByKey.get(k).forEach((h) => mem.push(h));
+        }
+      });
       rep.members = mem;
       rep.memberIds = mem.map((m) => m.id);
       rep.mergeCount = mem.length;
@@ -3057,6 +3365,36 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       return rep;
     });
     qlabFixStandby();
+  }
+
+  // Build darkroom rows: one row per 小黑屋 room (grouped), members = room buttons + palette shortcut
+  function qlabBuildDarkRows(plan, full) {
+    const rows = [];
+    if (full) {
+      plan.forEach((c) => {
+        const rep = Object.assign({}, c);
+        rep.members = [c]; rep.memberIds = [c.id]; rep.mergeCount = 1;
+        qlabGroupOf.set(c.id, rep);
+        rows.push(rep);
+      });
+      return rows;
+    }
+    const byRoom = new Map();
+    plan.forEach((c) => {
+      const k = c.actId + "#" + c.roomIdx + "#" + qlabIdent(c);
+      if (byRoom.has(k)) { byRoom.get(k).push(c); return; }
+      byRoom.set(k, [c]);
+    });
+    byRoom.forEach((mem) => {
+      const base = mem.find((m) => !m.darkPalette) || mem[0];
+      const rep = Object.assign({}, base);
+      rep.members = mem.slice();
+      rep.memberIds = mem.map((m) => m.id);
+      rep.mergeCount = mem.length;
+      mem.forEach((m) => qlabGroupOf.set(m.id, rep));
+      rows.push(rep);
+    });
+    return rows;
   }
 
   function qlabFixStandby() {
@@ -3102,7 +3440,14 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   function qlabLoadActiveList() {
     qlabEnsureState();
     const key = qlabScopeKey();
-    const base = state.qlabScope === "all" ? qlabBaseAll : (qlabBaseByAct[state.act] || []);
+    let base;
+    if (qlabInDarkScope()) {
+      const src = qlabDarkRange() === "act" ? (qlabBaseByAct[state.act] || []) : qlabBaseAll;
+      base = src.filter((c) => c.dark);
+    } else {
+      const src = state.qlabScope === "all" ? qlabBaseAll : (qlabBaseByAct[state.act] || []);
+      base = src.filter((c) => !c.dark);
+    }
     const baseMap = new Map(base.map((c) => [c.id, c]));
     const saved = state.qlabPlans[key];
     if (Array.isArray(saved) && saved.length) {
@@ -3142,7 +3487,29 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       qlabPlanCues = base.map((c) => Object.assign({}, c));
     }
 
+    if (!qlabInDarkScope()) qlabApplyRainDefaults(base, Array.isArray(saved) && saved.length ? saved : null);
     qlabApplyDedupe();
+  }
+
+  // Thunder&Rain = 3 秒讀本開始提示音: default Auto-Follow into the 讀本樂 that follows it in the same act
+  function qlabApplyRainDefaults(base, saved) {
+    const savedAf = new Map();
+    if (saved) saved.forEach((it) => { if (it && it.id && typeof it.autoFollow === "boolean") savedAf.set(it.id, it.autoFollow); });
+    const byAct = new Map();
+    qlabPlanCues.forEach((c) => {
+      if (!byAct.has(c.actId)) byAct.set(c.actId, []);
+      byAct.get(c.actId).push(c);
+    });
+    qlabPlanCues.forEach((c) => {
+      if (c.inserted || !lmIsRainCue(c)) return;
+      if (savedAf.has(c.id)) { c.autoFollow = savedAf.get(c.id); return; }
+      const arr = byAct.get(c.actId) || [];
+      const i = arr.indexOf(c);
+      const nx = i >= 0 ? arr[i + 1] : null;
+      c.autoFollow = !!(nx && !nx.inserted && !lmIsRainCue(nx) && nx.ch !== "s" && c.ch !== "s");
+      // SFX rain (第7、11幕讀本以音效形式播放) 也接後面的讀本樂
+      if (!c.autoFollow && nx && !nx.inserted && !lmIsRainCue(nx)) c.autoFollow = true;
+    });
   }
 
   function qlabPersistPlan() {
@@ -3210,9 +3577,10 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (!btn) return;
     const card = btn.closest(".card, .stage, .readcue") || btn;
     const idx = currentActCues.indexOf(card);
+    const wantScroll = !isMacLayout() || state.qlabView !== "qlab";
     if (idx >= 0) {
-      setActiveCue(idx, state.qlabView !== "qlab");
-    } else if (state.qlabView !== "qlab") {
+      setActiveCue(idx, wantScroll);
+    } else if (wantScroll) {
       $$(".cue-active").forEach((el) => el.classList.remove("cue-active"));
       card.classList.add("cue-active");
       card.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3224,6 +3592,10 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     const btn = el.matches && el.matches("button.mp[data-qid]") ? el : (el.querySelector ? el.querySelector("button.mp[data-qid]") : null);
     if (!btn || !btn.dataset.qid) return;
     const qid = btn.dataset.qid;
+    // 小黑屋音樂不屬於主場排程：點播不推進主場 GO 待命游標
+    if (btn.closest(".room")) return;
+    const darkBase = lmFindCue(qid);
+    if (darkBase && darkBase.dark && !qlabInDarkScope()) return;
     let found = qlabCues.find((c) => c.qid === qid);
     if (!found && qlabGroupOf.has(qid)) found = qlabGroupOf.get(qid);
     if (found) {
@@ -3337,14 +3709,14 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   }
 
   function qlabOnBgmEnded(endedDeck) {
-    if (!isMacLayout() || endedDeck !== front || !qlabBgmCueId) return false;
+    if (endedDeck !== front || !qlabBgmCueId) return false;
     const cid = qlabBgmCueId;
     qlabBgmCueId = null;
     return qlabTriggerAutoFollow(cid);
   }
 
   function qlabOnSfxEnded(cueId) {
-    if (!isMacLayout() || !cueId) return;
+    if (!cueId) return;
     qlabTriggerAutoFollow(cueId);
   }
 
@@ -3439,13 +3811,238 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     });
   }
 
+  function escapeHtmlLite(t) {
+    return String(t == null ? "" : t).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  // ---------- darkroom helpers ----------
+  function qlabDarkRowsForAct(actId) {
+    const list = (qlabBaseByAct[actId] || []).filter((c) => c.dark);
+    const save = qlabGroupOf;
+    const rows = [];
+    const byRoom = new Map();
+    list.forEach((c) => {
+      const k = c.roomIdx + "#" + qlabIdent(c);
+      if (!byRoom.has(k)) byRoom.set(k, []);
+      byRoom.get(k).push(c);
+    });
+    byRoom.forEach((mem) => {
+      const base = mem.find((m) => !m.darkPalette) || mem[0];
+      const rep = Object.assign({}, base);
+      rep.members = mem.slice();
+      rep.memberIds = mem.map((m) => m.id);
+      rep.mergeCount = mem.length;
+      rows.push(rep);
+    });
+    qlabGroupOf = save;
+    return rows;
+  }
+  function qlabAllDarkRowCount() {
+    let n = 0;
+    Object.keys(qlabBaseByAct).forEach((a) => { if (a.startsWith("act")) n += qlabDarkRowsForAct(a).length; });
+    return n;
+  }
+  function qlabJumpToRoom(cue) {
+    if (!cue) return;
+    if (cue.actId && cue.actId !== state.act) showAct(cue.actId, false);
+    const rooms = $$("#p_" + cue.actId + " .room");
+    const rm = rooms[cue.roomIdx];
+    if (rm) {
+      $$(".cue-active").forEach((el) => el.classList.remove("cue-active"));
+      rm.classList.add("cue-active");
+      rm.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  function qlabDarkPlay(cue) {
+    // audition only: never touches the main GO standby cursor
+    if (!cue) return;
+    qlabPlayNow(cue);
+    qlabSyncDarkUi();
+  }
+  function qlabDarkIsPlaying(cue) {
+    if (!cue || !cue.src) return false;
+    const ids = (cue.memberIds || [cue.id]);
+    if (cue.ch === "s") {
+      let hit = false;
+      activeSfx.forEach((it) => { if (it.qlabCueId && ids.includes(it.qlabCueId) && !it.audio.paused) hit = true; });
+      return hit;
+    }
+    if (!(curBgm && !front.paused)) return false;
+    if (qlabBgmCueId && ids.includes(qlabBgmCueId)) return true;
+    return !!(curBgm.src && lmSrcKey(curBgm.src) === lmSrcKey(cue.src));
+  }
+
+  function qlabRenderDarkStrip() {
+    const strip = $("#qlab-dark-strip");
+    if (!strip) return;
+    const panel = $("#qlab-panel");
+    const rangeBar = $("#qlab-dark-range");
+    const dark = qlabInDarkScope();
+    if (panel) panel.classList.toggle("dark-mode", dark);
+    if (rangeBar) {
+      rangeBar.hidden = !dark;
+      $$("button", rangeBar).forEach((b) => b.classList.toggle("on", b.dataset.qdrange === qlabDarkRange()));
+    }
+    const btn = $("#ql-scope-dark");
+    if (btn) btn.textContent = "🔒 小黑屋音樂（" + qlabAllDarkRowCount() + "）";
+    if (dark) { strip.hidden = true; return; }
+    const rows = qlabDarkRowsForAct(state.act);
+    if (!rows.length) { strip.hidden = true; return; }
+    strip.hidden = false;
+    strip.classList.toggle("collapsed", !state.qlabDarkStripOpen);
+    const tg = $("#qlab-dark-strip-toggle");
+    tg.querySelector(".qds-title").textContent = "🔒 本幕小黑屋音樂（" + rows.length + "）・點播不影響主場 GO";
+    tg.querySelector(".qds-caret").textContent = state.qlabDarkStripOpen ? "▾" : "▸";
+    tg.setAttribute("aria-expanded", state.qlabDarkStripOpen ? "true" : "false");
+    const body = $("#qlab-dark-strip-body");
+    body.innerHTML = "";
+    rows.forEach((cue) => {
+      const row = document.createElement("div");
+      row.className = "qds-row";
+      row.dataset.cid = cue.id;
+      row.title = "點擊跳至該小黑屋卡片";
+      const loopOn = qlabCueLoop(cue);
+      row.innerHTML =
+        '<span class="qds-room"></span>' +
+        '<span class="qds-song"></span>' +
+        '<button class="ql-pill qds-cut" title="柔切／瞬切">柔切</button>' +
+        '<button class="ql-pill ql-loop qds-loop" title="單曲循環">' + (loopOn ? "🔁" : "1×") + '</button>' +
+        '<button class="ql-ibtn qds-play" title="播放此小黑屋音樂（不推進主場 GO）">▶</button>' +
+        '<span class="qds-rem"></span>';
+      row.querySelector(".qds-room").textContent = "🔒 " + (cue.roomLabel || "小黑屋") + (cue.nofile ? "" : "");
+      row.querySelector(".qds-song").textContent = "♪ " + cue.name + (cue.nofile ? "（自備曲）" : "") + (cue.mergeCount > 1 ? " ×" + cue.mergeCount : "");
+      const cutB = row.querySelector(".qds-cut");
+      const hard = cue.cut === "hard" || (cue.cut === "inherit" && state.cutMode === "hard");
+      cutB.textContent = hard ? "⚡瞬切" : "柔切";
+      cutB.classList.toggle("active-hard", hard);
+      const lp = row.querySelector(".qds-loop");
+      lp.classList.toggle("active-loop", loopOn);
+      row.addEventListener("click", (ev) => { if (ev.target.closest("button")) return; qlabJumpToRoom(cue); });
+      row.querySelector(".qds-play").addEventListener("click", (ev) => { ev.stopPropagation(); qlabDarkPlay(cue); });
+      cutB.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const next = cue.cut === "hard" ? "soft" : "hard";
+        (cue.members || [cue]).forEach((m) => { m.cut = next; });
+        qlabRenderDarkStrip();
+      });
+      lp.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const next = !qlabCueLoop(cue);
+        (cue.members || [cue]).forEach((m) => { state.qlabLoop[m.id] = next; });
+        state.qlabLoop[cue.id] = next;
+        saveState();
+        applyLoopToPlaying(cue);
+        qlabRenderDarkStrip();
+      });
+      body.appendChild(row);
+    });
+    qlabSyncDarkUi();
+    if (typeof mqlRenderDarkStrip === "function") mqlRenderDarkStrip();
+  }
+
+  function qlabSyncDarkUi() {
+    $$("#qlab-dark-strip .qds-row").forEach((row) => {
+      const cue = qlabDarkRowsForAct(state.act).find((c) => c.id === row.dataset.cid);
+      const playing = !!cue && qlabDarkIsPlaying(cue);
+      row.classList.toggle("is-playing", playing);
+      const rem = row.querySelector(".qds-rem");
+      if (rem) rem.textContent = playing && cue.ch !== "s" ? qlabFmtRem(front.currentTime, front.duration) : (playing ? "▶" : "");
+    });
+    $$(".room-play").forEach((b) => {
+      const cue = lmFindCue(b.dataset.qid);
+      const ids = cue ? [cue.id] : [];
+      let playing = false;
+      if (cue && cue.src && curBgm && !front.paused) {
+        playing = (qlabBgmCueId && ids.includes(qlabBgmCueId)) || lmSrcKey(curBgm.src) === lmSrcKey(cue.src);
+      }
+      b.classList.toggle("playing", !!playing);
+      const ic = b.querySelector(".rp-ic");
+      if (ic) ic.textContent = playing ? "❚❚" : "▶";
+    });
+    if (typeof mqlSyncDarkStrip === "function") mqlSyncDarkStrip();
+    if (typeof mqlSyncRows === "function" && qlabInDarkScope()) mqlSyncRows();
+  }
+
+  // Decode HTML entities that were double-escaped in room titles (e.g. "&amp;" shown literally)
+  function lmDecodeEntities(str) {
+    let t = String(str == null ? "" : str);
+    for (let i = 0; i < 3 && /&(amp|lt|gt|quot|#39|apos);/.test(t); i++) {
+      const ta = document.createElement("textarea");
+      ta.innerHTML = t;
+      if (ta.value === t) break;
+      t = ta.value;
+    }
+    return t;
+  }
+
+  function qlabRoomTracks(actId, idx) {
+    const list = (qlabBaseByAct[actId] || []).filter((c) => c.dark && c.roomIdx === idx && !c.darkPalette);
+    const out = [];
+    const seen = new Set();
+    list.forEach((c) => {
+      const k = qlabIdent(c);
+      if (seen.has(k)) return;
+      seen.add(k);
+      out.push(c);
+    });
+    return out;
+  }
+
+  function lmPlayRoomTrack(cue) {
+    if (!cue) return;
+    if (cue.nofile || !cue.src) { toast("自備曲目（請外部播放）：" + cue.name); return; }
+    const playing = curBgm && !front.paused && lmSrcKey(curBgm.src) === lmSrcKey(cue.src);
+    if (playing) {
+      front.pause();
+      updatePlayerUi();
+      qlabSyncDarkUi();
+      return;
+    }
+    qlabPlayNow(cue);
+    qlabSyncDarkUi();
+  }
+
+  function appendRoomMusicButtons(card, actId, idx) {
+    if (!qlabInitialized && !(qlabBaseByAct && qlabBaseByAct[actId])) return;
+    const tracks = qlabRoomTracks(actId, idx);
+    if (!tracks.length) return;
+    const wrap = document.createElement("div");
+    wrap.className = "room-music";
+    tracks.forEach((cue) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "room-play" + (cue.nofile ? " nofile" : "");
+      b.dataset.qid = cue.qid;
+      b.title = cue.nofile ? ("自備曲目（無內建音檔）：" + cue.name) : ("播放小黑屋音樂：" + cue.name);
+      b.innerHTML = '<span class="rp-ic">▶</span><span class="rp-name"></span>' + (cue.nofile ? '<span class="rp-nf">自備</span>' : "");
+      b.querySelector(".rp-name").textContent = cue.name;
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        lmPlayRoomTrack(cue);
+      });
+      wrap.appendChild(b);
+    });
+    const jump = card.querySelector(".room-jump");
+    if (jump) card.insertBefore(wrap, jump);
+    else card.appendChild(wrap);
+  }
+
+  function renderRoomMusicButtons() {
+    if (!DATA || !qlabBaseByAct) return;
+    qlabSyncDarkUi();
+  }
+
   function qlabRenderList() {
     const box = $("#qlab-list");
     if (!box) return;
     box.innerHTML = "";
     if (!qlabCues.length) {
-      box.innerHTML = '<div class="ql-empty">本幕無音訊 Cue（可切「全劇總排程」或按「＋ 插入音效」）</div>';
+      box.innerHTML = qlabInDarkScope()
+        ? ('<div class="ql-empty">' + (qlabDarkRange() === "act" ? "本幕" : "全劇") + '沒有小黑屋音樂</div>')
+        : '<div class="ql-empty">本幕無音訊 Cue（可切「全劇總排程」或按「＋ 插入音效」）</div>';
       qlabUpdateTransport();
+      qlabRenderDarkStrip();
+      if (typeof mqlRender === "function") mqlRender();
       return;
     }
 
@@ -3471,7 +4068,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       if (cue.nofile) badges.push('<span class="ql-badge nofile">自備曲</span>');
       if (cue.inserted) badges.push('<span class="ql-badge">自訂</span>');
       if (cue.mergeCount > 1) badges.push('<span class="ql-badge merged" title="已合併 ' + cue.mergeCount + ' 張重複卡（含本幕頂部捷徑列）">×' + cue.mergeCount + '</span>');
-      if (cue.palette) badges.push('<span class="ql-badge palette" title="本幕頂部捷徑列按鈕">捷徑列</span>');
+      if (cue.palette && !cue.dark) badges.push('<span class="ql-badge palette" title="本幕頂部捷徑列按鈕">捷徑列</span>');
+      if (qlabInDarkScope()) badges.push('<span class="ql-badge darkroom">🔒 ' + escapeHtmlLite(cue.actShort + "・" + (cue.roomLabel || "小黑屋")) + '</span>');
+      else if (cue.zone === "readcue") badges.push('<span class="ql-badge readcue-badge" title="本幕底部「下一幕讀本 cue」">下一幕讀本</span>');
       const loopOn = qlabCueLoop(cue);
       const loopCls = "ql-pill ql-loop" + (loopOn ? " active-loop" : "");
 
@@ -3508,6 +4107,11 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       // Click row -> set standby & sync script (do NOT immediately fire)
       row.addEventListener("click", (ev) => {
         if (ev.target.closest("button")) return;
+        if (qlabInDarkScope()) {
+          qlabSetStandbyById(cue.id, false);
+          qlabJumpToRoom(cue);
+          return;
+        }
         qlabSetStandbyById(cue.id, false);
         qlabScrollScriptToCue(cue);
       });
@@ -3615,6 +4219,8 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
     qlabSyncRowStates();
     qlabUpdateTransport();
+    qlabRenderDarkStrip();
+    if (typeof mqlRender === "function") mqlRender();
   }
 
   function qlabSyncRowStates() {
@@ -3679,6 +4285,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       const fill = row.querySelector(".ql-prog-fill");
       if (fill) fill.style.width = (isPlaying || pw) ? (pct.toFixed(1) + "%") : "0%";
     });
+    if (typeof mqlSyncRows === "function") mqlSyncRows();
   }
 
   function qlabUpdateTransport() {
@@ -3737,6 +4344,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     const isFading = qlabPanicActive || fadeOutActive;
     panicBtn.classList.toggle("fading", isFading);
     panicBtn.querySelector("span").textContent = isFading ? "⏹ 再按瞬停" : "⏹ PANIC";
+    if (typeof mqlSyncTransport === "function") mqlSyncTransport();
   }
 
   function qlabApplyViewUi() {
@@ -3747,6 +4355,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (panel) panel.style.setProperty("--qlab-h", state.qlabHeight + "px");
     $$("#qlab-view-seg button").forEach((b) => b.classList.toggle("on", b.dataset.qview === state.qlabView));
     $$("#qlab-scope-seg button").forEach((b) => b.classList.toggle("on", b.dataset.qscope === state.qlabScope));
+    if (typeof mqlSyncScopes === "function") mqlSyncScopes();
     const hBtn = $("#ql-h-toggle");
     if (hBtn) {
       const closest = QLAB_HEIGHTS.reduce((a, b) => Math.abs(b.h - state.qlabHeight) < Math.abs(a.h - state.qlabHeight) ? b : a);
@@ -3812,10 +4421,13 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   function qlabOnActChange() {
     if (!DATA || !qlabInitialized) return;
-    if (state.qlabScope === "act") {
+    if (state.qlabScope === "act" || (qlabInDarkScope() && qlabDarkRange() === "act")) {
       qlabLoadActiveList();
       qlabRenderList();
+    } else {
+      qlabRenderDarkStrip();
     }
+    renderRoomMusicButtons();
   }
 
   function initQlab() {
@@ -3823,6 +4435,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     qlabInitialized = true;
     qlabBuildBaseCatalog();
     qlabLoadActiveList();
+    renderMacProps();
+    const pm = $("#drawer-props .seg-tabs button.on");
+    if ($("#drawer-props").classList.contains("show") || $("#props-content").children.length) renderPropsDrawer(pm ? pm.dataset.pview : "act");
     qlabBuildSfxPopover();
     qlabApplyViewUi();
     qlabRenderList();
@@ -3830,6 +4445,21 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     $$("#qlab-view-seg button").forEach((b) => {
       b.addEventListener("click", () => qlabSetView(b.dataset.qview));
     });
+    $$("#qlab-dark-range button").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.qlabDarkRange = b.dataset.qdrange === "act" ? "act" : "all";
+        saveState();
+        qlabLoadActiveList();
+        qlabRenderList();
+      });
+    });
+    const dst = $("#qlab-dark-strip-toggle");
+    if (dst) dst.addEventListener("click", () => {
+      state.qlabDarkStripOpen = !state.qlabDarkStripOpen;
+      saveState();
+      qlabRenderDarkStrip();
+    });
+
     $$("#qlab-scope-seg button").forEach((b) => {
       b.addEventListener("click", () => {
         state.qlabScope = b.dataset.qscope;
@@ -3922,15 +4552,387 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     resizer.addEventListener("pointerup", endResize);
     resizer.addEventListener("pointercancel", endResize);
 
+    initMobileQlab();
+
     // Live 120ms progress & Pre-Wait countdown tick
     if (qlabTickTimer) clearInterval(qlabTickTimer);
     qlabTickTimer = setInterval(() => {
-      if (!isMacLayout() || !DATA || state.qlabView === "text") return;
+      if (!DATA) return;
+      if (isMacLayout()) { if (state.qlabView === "text") return; }
+      else if (!(typeof mqlDrawerOpen === "function" && mqlDrawerOpen())) return;
       if (qlabPreWaits.size > 0 || (curBgm && !front.paused) || activeSfx.size > 0) {
         qlabSyncRowStates();
         if (qlabPreWaits.size > 0) qlabUpdateTransport();
       }
+      qlabSyncDarkUi();
     }, 120);
+  }
+
+
+  // ==================== MOBILE ONE-HAND QLAB (<= 1023px, shares desktop QLab engine) ====================
+  let mqlTab = "qlab";
+  function mqlDrawerOpen() {
+    const d = $("#drawer-sfx");
+    return !!(d && d.classList.contains("open"));
+  }
+  function mqlApplyTab() {
+    const d = $("#drawer-sfx");
+    if (!d) return;
+    d.classList.toggle("mql-qlab-mode", mqlTab === "qlab");
+    $$("#drawer-sfx .mql-tabs button").forEach((b) => {
+      const on = b.dataset.mtab === mqlTab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+  function mqlSyncScopes() {
+    if (!$("#mql-qlab") || !qlabInitialized) return;
+    $$("#mql-qlab .mql-scopes button[data-mscope]").forEach((b) => b.classList.toggle("on", b.dataset.mscope === state.qlabScope));
+    const dk = $("#mql-dark");
+    if (dk) dk.textContent = "🔒 小黑屋(" + qlabAllDarkRowCount() + ")";
+    const dd = $("#mql-dedupe");
+    if (dd) { dd.classList.toggle("on", qlabDedupeOn()); dd.textContent = qlabDedupeOn() ? "去重" : "全列"; }
+    const pos = $("#mql-pos");
+    const idx = qlabGetStandbyIdx();
+    if (pos) pos.textContent = qlabCues.length ? ((idx >= 0 ? idx + 1 : 0) + "/" + qlabCues.length) : "0/0";
+    const dr = $("#mql-dark-range");
+    if (dr) {
+      dr.hidden = !qlabInDarkScope();
+      $$("button", dr).forEach((b) => b.classList.toggle("on", b.dataset.mdrange === qlabDarkRange()));
+    }
+  }
+  function mqlSetScope(scope) {
+    if (!["act", "all", "dark"].includes(scope)) return;
+    state.qlabScope = scope;
+    saveState();
+    qlabApplyViewUi();
+    qlabLoadActiveList();
+    qlabRenderList();
+    const sc = $("#mql-scroll");
+    if (sc) sc.scrollTop = 0;
+  }
+  function mqlSyncTransport() {
+    const go = $("#mql-go");
+    if (!go || !qlabInitialized) return;
+    const src = $("#qlab-go");
+    const pill = go.querySelector(".mql-go-pill");
+    const lbl = $("#mql-go-label");
+    const meta = $("#mql-go-meta");
+    const idx = qlabGetStandbyIdx();
+    const cue = idx >= 0 ? qlabCues[idx] : null;
+    if (qlabPreWaits.size > 0) {
+      const pw = qlabPreWaits.values().next().value;
+      const left = Math.max(0, (pw.endTs - performance.now()) / 1000).toFixed(1);
+      go.disabled = false;
+      go.classList.add("waiting");
+      pill.textContent = "⚡ 略過";
+      lbl.textContent = "立即播：" + pw.cue.name;
+      meta.textContent = "⏳ Pre-Wait " + left + "s";
+    } else if (cue) {
+      go.disabled = false;
+      go.classList.remove("waiting");
+      pill.textContent = "▶ GO";
+      lbl.textContent = "Q" + (idx + 1) + " " + cue.name;
+      const tags = [];
+      if (cue.preWait > 0) tags.push("Pre-Wait " + cue.preWait + "s");
+      if (cue.ch === "s") tags.push("SFX");
+      else if (cue.cut === "hard") tags.push("⚡瞬切");
+      if (cue.autoFollow) tags.push("↓ 接續");
+      if (qlabCueLoop(cue)) tags.push("🔁");
+      meta.textContent = tags.join(" · ");
+    } else {
+      go.disabled = true;
+      go.classList.remove("waiting");
+      pill.textContent = "▶ GO";
+      lbl.textContent = "本排程無可播項目";
+      meta.textContent = "";
+    }
+    if (src) go.disabled = src.disabled;
+    const panic = $("#mql-panic");
+    const isFading = qlabPanicActive || fadeOutActive;
+    panic.classList.toggle("fading", isFading);
+    panic.querySelector("b").textContent = isFading ? "再按瞬停" : "PANIC";
+    mqlSyncScopes();
+  }
+  function mqlRender() {
+    const box = $("#mql-list");
+    if (!box || !qlabInitialized) return;
+    box.innerHTML = "";
+    const dark = qlabInDarkScope();
+    if (!qlabCues.length) {
+      box.innerHTML = '<div class="mql-empty">' + (dark ? ((qlabDarkRange() === "act" ? "本幕" : "全劇") + "沒有小黑屋音樂") : "本幕無音訊 Cue（可切「全劇」）") + '</div>';
+    }
+    const showActTag = state.qlabScope === "all";
+    qlabCues.forEach((cue, idx) => {
+      const card = document.createElement("div");
+      card.className = "mql-card" + (cue.ch === "s" ? " is-sfx" : "") + (cue.skipped ? " is-skipped" : "");
+      card.dataset.cid = cue.id;
+      const cutText = cue.ch === "s" ? "疊播" : (cue.cut === "hard" ? "⚡瞬切" : (cue.cut === "soft" ? "柔切" : (state.cutMode === "hard" ? "⚡全域" : "柔切")));
+      const cutCls = cue.ch === "s" ? "mql-pill static" : ("mql-pill" + ((cue.cut === "hard" || (cue.cut === "inherit" && state.cutMode === "hard")) ? " active-hard" : ""));
+      const loopOn = qlabCueLoop(cue);
+      const badges = [];
+      if (showActTag) badges.push('<span class="mql-badge">' + escapeHtmlLite(cue.actShort) + '</span>');
+      if (cue.start > 0) badges.push('<span class="mql-badge">' + macFmt(cue.start) + ' 起</span>');
+      if (cue.nofile) badges.push('<span class="mql-badge">自備曲</span>');
+      if (cue.inserted) badges.push('<span class="mql-badge">自訂</span>');
+      if (cue.mergeCount > 1) badges.push('<span class="mql-badge merged">×' + cue.mergeCount + '</span>');
+      card.innerHTML =
+        '<div class="mql-l1">' +
+          '<span class="mql-st"></span>' +
+          '<span class="mql-num">Q' + (idx + 1) + '</span>' +
+          '<span class="mql-ch' + (cue.ch === "s" ? " sfx" : "") + '">' + (cue.ch === "s" ? "SFX" : "BGM") + '</span>' +
+          '<span class="mql-name"></span>' +
+          badges.join("") +
+          '<span class="mql-rem"></span>' +
+          '<button type="button" class="mql-play" title="' + (dark ? "播放此小黑屋音樂（不推進主場 GO）" : "立即單獨試播此軌") + '">▶</button>' +
+        '</div>' +
+        '<div class="mql-l2">' + (dark ? ('<span class="mql-badge darkroom">🔒 ' + escapeHtmlLite((qlabDarkRange() === "all" ? cue.actShort + "・" : "") + (cue.roomLabel || "小黑屋")) + '</span>') : "") +
+          '<button type="button" class="mql-pill' + (cue.preWait > 0 ? " active-pw" : "") + ' mql-pw" title="Pre-Wait (0/1/2/3/5s)">' + (cue.preWait > 0 ? cue.preWait + "s" : "0s") + '</button>' +
+          '<button type="button" class="' + cutCls + ' mql-cut">' + cutText + '</button>' +
+          '<button type="button" class="mql-pill' + (cue.autoFollow ? " active-af" : "") + ' mql-af">' + (cue.autoFollow ? "接續 ↓" : "接續 —") + '</button>' +
+          '<button type="button" class="mql-pill mql-loop' + (loopOn ? " active-loop" : "") + '">' + (loopOn ? "🔁" : "1×") + '</button>' +
+          (cue.inserted
+            ? '<button type="button" class="mql-skip del">🗑</button>'
+            : '<button type="button" class="mql-skip' + (cue.skipped ? " skip-on" : "") + '">' + (cue.skipped ? "↺" : "✕") + '</button>') +
+        '</div>' +
+        '<div class="mql-prog"><div class="mql-prog-fill"></div></div>';
+      card.querySelector(".mql-name").textContent = cue.name;
+      box.appendChild(card);
+    });
+    mqlRenderDarkStrip();
+    mqlSyncRows();
+    mqlSyncTransport();
+  }
+  function mqlSyncRows() {
+    if (!$("#mql-list") || !qlabInitialized) return;
+    const standbyId = state.qlabStandby[qlabScopeKey()] || "";
+    const bgmPlaying = !!(curBgm && !front.paused);
+    const sfxByCueId = new Map();
+    const sfxBySrc = new Map();
+    activeSfx.forEach((it) => {
+      if (it.qlabCueId) sfxByCueId.set(it.qlabCueId, it);
+      if (it.src && !sfxBySrc.has(it.src)) sfxBySrc.set(it.src, it);
+    });
+    const now = performance.now();
+    const dark = qlabInDarkScope();
+    $$("#mql-list .mql-card").forEach((card) => {
+      const cid = card.dataset.cid;
+      const cue = qlabCues.find((c) => c.id === cid);
+      if (!cue) return;
+      const isStandby = !dark && cid === standbyId && !cue.skipped;
+      const pw = qlabPreWaits.get(cid);
+      let isPlaying = false, pct = 0, remTxt = "";
+      if (dark) {
+        isPlaying = qlabDarkIsPlaying(cue);
+        if (isPlaying && cue.ch !== "s") remTxt = qlabFmtRem(front.currentTime, front.duration);
+        else if (isPlaying) remTxt = "▶";
+        if (isPlaying && cue.ch !== "s" && front.duration > 0) pct = Math.min(100, (front.currentTime / front.duration) * 100);
+      } else if (pw) {
+        const leftMs = Math.max(0, pw.endTs - now);
+        pct = Math.min(100, Math.max(0, ((pw.totalMs - leftMs) / pw.totalMs) * 100));
+        remTxt = "⏳" + (leftMs / 1000).toFixed(1) + "s";
+      } else if (cue.ch === "s") {
+        const hit = sfxByCueId.get(cid) || (cue.src ? sfxBySrc.get(cue.src) : null);
+        if (hit && hit.audio && !hit.audio.paused) {
+          isPlaying = true;
+          const d = hit.audio.duration || 0, c = hit.audio.currentTime || 0;
+          pct = d > 0 ? Math.min(100, (c / d) * 100) : 0;
+          remTxt = qlabFmtRem(c, d);
+        }
+      } else if (bgmPlaying) {
+        if (qlabBgmCueId ? (qlabBgmCueId === cid) : (curBgm && curBgm.src === cue.src)) {
+          isPlaying = true;
+          const d = front.duration || 0, c = front.currentTime || 0;
+          pct = d > 0 ? Math.min(100, (c / d) * 100) : 0;
+          remTxt = qlabFmtRem(c, d);
+        }
+      }
+      card.classList.toggle("is-standby", isStandby);
+      card.classList.toggle("is-playing", isPlaying);
+      card.classList.toggle("is-waiting", !!pw);
+      card.classList.toggle("is-skipped", !!cue.skipped);
+      const st = card.querySelector(".mql-st");
+      if (cue.skipped) st.textContent = "✕";
+      else if (pw) st.textContent = "⏳";
+      else if (isPlaying) st.textContent = "▶";
+      else if (isStandby) st.textContent = "→";
+      else st.textContent = "";
+      card.querySelector(".mql-rem").textContent = remTxt;
+      card.querySelector(".mql-prog-fill").style.width = (isPlaying || pw) ? (pct.toFixed(1) + "%") : "0%";
+      const lp = card.querySelector(".mql-loop");
+      if (lp) { const on = qlabCueLoop(cue); lp.classList.toggle("active-loop", on); lp.textContent = on ? "🔁" : "1×"; }
+    });
+    mqlSyncDarkStrip();
+  }
+  function mqlRenderDarkStrip() {
+    const strip = $("#mql-dark-strip");
+    if (!strip || !qlabInitialized) return;
+    if (qlabInDarkScope()) { strip.hidden = true; return; }
+    const rows = qlabDarkRowsForAct(state.act);
+    if (!rows.length) { strip.hidden = true; return; }
+    strip.hidden = false;
+    strip.classList.toggle("collapsed", !state.qlabDarkStripOpen);
+    const tg = $("#mql-dark-strip-toggle");
+    tg.querySelector(".mql-ds-title").textContent = "🔒 本幕小黑屋音樂（" + rows.length + "）・點播不影響主場 GO";
+    tg.querySelector(".mql-ds-caret").textContent = state.qlabDarkStripOpen ? "▾" : "▸";
+    tg.setAttribute("aria-expanded", state.qlabDarkStripOpen ? "true" : "false");
+    const body = $("#mql-dark-strip-body");
+    body.innerHTML = "";
+    rows.forEach((cue) => {
+      const row = document.createElement("div");
+      row.className = "mql-ds-row";
+      row.dataset.cid = cue.id;
+      const loopOn = qlabCueLoop(cue);
+      row.innerHTML =
+        '<div class="mql-ds-txt"><span class="mql-ds-room"></span><span class="mql-ds-song"></span></div>' +
+        '<button type="button" class="mql-pill mql-ds-loop' + (loopOn ? " active-loop" : "") + '">' + (loopOn ? "🔁" : "1×") + '</button>' +
+        '<button type="button" class="mql-play mql-ds-play" title="播放此小黑屋音樂（不推進主場 GO）">▶</button>' +
+        '<span class="mql-ds-rem"></span>';
+      row.querySelector(".mql-ds-room").textContent = "🔒 " + (cue.roomLabel || "小黑屋");
+      row.querySelector(".mql-ds-song").textContent = "♪ " + cue.name + (cue.nofile ? "（自備曲）" : "") + (cue.mergeCount > 1 ? " ×" + cue.mergeCount : "");
+      row.addEventListener("click", (ev) => { if (ev.target.closest("button")) return; qlabJumpToRoom(cue); });
+      row.querySelector(".mql-ds-play").addEventListener("click", (ev) => { ev.stopPropagation(); qlabDarkPlay(cue); mqlSyncRows(); });
+      row.querySelector(".mql-ds-loop").addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const next = !qlabCueLoop(cue);
+        (cue.members || [cue]).forEach((m) => { state.qlabLoop[m.id] = next; });
+        state.qlabLoop[cue.id] = next;
+        saveState();
+        applyLoopToPlaying(cue);
+        qlabRenderDarkStrip();
+      });
+      body.appendChild(row);
+    });
+    mqlSyncDarkStrip();
+  }
+  function mqlSyncDarkStrip() {
+    if (!$("#mql-dark-strip-body") || !qlabInitialized) return;
+    const rows = qlabDarkRowsForAct(state.act);
+    $$("#mql-dark-strip .mql-ds-row").forEach((row) => {
+      const cue = rows.find((c) => c.id === row.dataset.cid);
+      const playing = !!cue && qlabDarkIsPlaying(cue);
+      row.classList.toggle("is-playing", playing);
+      row.querySelector(".mql-ds-rem").textContent = playing && cue.ch !== "s" ? qlabFmtRem(front.currentTime, front.duration) : (playing ? "▶" : "");
+    });
+  }
+  function mqlFindCue(id) { return qlabCues.find((c) => c.id === id) || null; }
+  function mqlBindList() {
+    const box = $("#mql-list");
+    box.addEventListener("click", (ev) => {
+      const card = ev.target.closest(".mql-card");
+      if (!card) return;
+      const cue = mqlFindCue(card.dataset.cid);
+      if (!cue) return;
+      const idx = qlabCues.indexOf(cue);
+      const dark = qlabInDarkScope();
+      const btn = ev.target.closest("button");
+      if (!btn) {
+        if (dark) { qlabJumpToRoom(cue); return; }
+        qlabSetStandbyById(cue.id, false);
+        qlabScrollScriptToCue(cue);
+        return;
+      }
+      ev.stopPropagation();
+      if (btn.classList.contains("mql-play")) {
+        if (dark) { qlabDarkPlay(cue); mqlSyncRows(); }
+        else qlabFireCue(cue, { advanceStandby: false, skipPreWait: false });
+        return;
+      }
+      if (btn.classList.contains("mql-pw")) {
+        const pos = QLAB_PREWAIT_STEPS.indexOf(cue.preWait);
+        qlabSetRowProp(cue, "preWait", QLAB_PREWAIT_STEPS[(pos + 1) % QLAB_PREWAIT_STEPS.length]);
+        qlabPersistPlan(); qlabRenderList();
+        return;
+      }
+      if (btn.classList.contains("mql-cut")) {
+        if (cue.ch === "s") return;
+        qlabSetRowProp(cue, "cut", cue.cut === "hard" ? "soft" : "hard");
+        qlabPersistPlan(); qlabRenderList();
+        return;
+      }
+      if (btn.classList.contains("mql-af")) {
+        const nextAf = !cue.autoFollow;
+        qlabSetRowProp(cue, "autoFollow", nextAf);
+        if (nextAf) {
+          qlabRowMembers(cue).forEach((m) => { state.qlabLoop[m.id] = false; });
+          state.qlabLoop[cue.id] = false;
+        }
+        qlabPersistPlan(); applyLoopToPlaying(cue); qlabRenderList();
+        return;
+      }
+      if (btn.classList.contains("mql-loop")) {
+        const next = !qlabCueLoop(cue);
+        qlabRowMembers(cue).forEach((m) => { state.qlabLoop[m.id] = next; });
+        state.qlabLoop[cue.id] = next;
+        if (next && cue.autoFollow) qlabSetRowProp(cue, "autoFollow", false);
+        saveState(); qlabPersistPlan(); applyLoopToPlaying(cue); qlabRenderList();
+        return;
+      }
+      if (btn.classList.contains("mql-skip")) {
+        if (btn.classList.contains("del")) {
+          const pi = qlabPlanIndexOf(cue.id);
+          if (pi >= 0) qlabPlanCues.splice(pi, 1);
+          qlabApplyDedupe();
+        } else {
+          const nextSkip = !cue.skipped;
+          qlabSetRowProp(cue, "skipped", nextSkip);
+          if (cue.skipped && state.qlabStandby[qlabScopeKey()] === cue.id) {
+            const nxt = qlabFindNextUnskipped(idx);
+            const prv = qlabFindPrevUnskipped(idx);
+            state.qlabStandby[qlabScopeKey()] = nxt >= 0 ? qlabCues[nxt].id : (prv >= 0 ? qlabCues[prv].id : "");
+          }
+        }
+        qlabPersistPlan(); qlabRenderList();
+      }
+    });
+  }
+  function initMobileQlab() {
+    if (!$("#mql-qlab")) return;
+    $$("#drawer-sfx .mql-tabs button").forEach((b) => b.addEventListener("click", () => { mqlTab = b.dataset.mtab === "sfx" ? "sfx" : "qlab"; mqlApplyTab(); }));
+    const ex = $("#mql-expand");
+    ex.addEventListener("click", () => {
+      const d = $("#drawer-sfx");
+      const full = !d.classList.contains("mql-full");
+      d.classList.toggle("mql-full", full);
+      ex.textContent = full ? "⤡ 收合" : "⤢ 全展開";
+      ex.setAttribute("aria-pressed", full ? "true" : "false");
+    });
+    $("#ab-sfx").addEventListener("click", () => {
+      mqlTab = "qlab";
+      mqlApplyTab();
+      mqlRender();
+      const sid = state.qlabStandby[qlabScopeKey()];
+      const card = sid ? $("#mql-list .mql-card[data-cid='" + CSS.escape(sid) + "']") : $("#mql-list .mql-card.is-standby");
+      if (card) setTimeout(() => card.scrollIntoView({ block: "nearest" }), 260);
+    });
+    $("#mql-go").addEventListener("click", () => {
+      qlabGo();
+      const sid = state.qlabStandby[qlabScopeKey()];
+      const card = sid ? $("#mql-list .mql-card[data-cid='" + CSS.escape(sid) + "']") : null;
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+    $("#mql-panic").addEventListener("click", qlabPanic);
+    $("#mql-up").addEventListener("click", () => { qlabStepStandby(-1); const c = $("#mql-list .mql-card.is-standby"); if (c) c.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    $("#mql-down").addEventListener("click", () => { qlabStepStandby(1); const c = $("#mql-list .mql-card.is-standby"); if (c) c.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    $$("#mql-qlab .mql-scopes button[data-mscope]").forEach((b) => b.addEventListener("click", () => mqlSetScope(b.dataset.mscope)));
+    $$("#mql-dark-range button").forEach((b) => b.addEventListener("click", () => {
+      state.qlabDarkRange = b.dataset.mdrange === "act" ? "act" : "all";
+      saveState(); qlabLoadActiveList(); qlabRenderList();
+    }));
+    $("#mql-dedupe").addEventListener("click", () => { $("#ql-dedupe").click(); mqlSyncScopes(); });
+    $("#mql-reset").addEventListener("click", () => { $("#ql-reset").click(); });
+    $("#mql-dark-strip-toggle").addEventListener("click", () => {
+      state.qlabDarkStripOpen = !state.qlabDarkStripOpen;
+      saveState(); qlabRenderDarkStrip();
+    });
+    mqlBindList();
+    mqlApplyTab();
+    mqlRender();
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(min-width: 1024px)");
+      const onCh = () => { if (!mq.matches && qlabInitialized) { qlabLoadActiveList(); qlabRenderList(); } };
+      if (mq.addEventListener) mq.addEventListener("change", onCh); else if (mq.addListener) mq.addListener(onCh);
+    }
   }
 
   // Auto-unlock if saved key exists
