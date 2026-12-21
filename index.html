@@ -1725,7 +1725,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-  const AUDIO_CACHE = "lm-v2-audio-v5";
+  const AUDIO_CACHE = "lm-v2-audio-v6";
   const KEY_STORAGE = "lm_v2_key";
   const STATE_STORAGE = "lm_v2_state";
 
@@ -1851,7 +1851,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   };
 
   // ==================== 桌面匯入音效（14） ====================
-  const LM_DESKTOP_SFX = [{"src": "audio/sfx01.m4a", "name": "開場", "dur": "0:18", "bytes": 296689, "secs": 18}, {"src": "audio/sfx02.m4a", "name": "開場 2", "dur": "0:10", "bytes": 156736, "secs": 10}, {"src": "audio/sfx03.m4a", "name": "金獅醫院", "dur": "1:17", "bytes": 1234165, "secs": 77}, {"src": "audio/sfx04.m4a", "name": "奧丁", "dur": "0:09", "bytes": 146041, "secs": 9}, {"src": "audio/sfx05.m4a", "name": "盲 1", "dur": "0:10", "bytes": 164535, "secs": 10}, {"src": "audio/sfx06.m4a", "name": "盲 2", "dur": "0:04", "bytes": 61119, "secs": 4}, {"src": "audio/sfx07.m4a", "name": "程 1", "dur": "0:12", "bytes": 198440, "secs": 12}, {"src": "audio/sfx08.m4a", "name": "程 2", "dur": "0:13", "bytes": 218216, "secs": 13}, {"src": "audio/sfx09.m4a", "name": "程 3", "dur": "0:07", "bytes": 119228, "secs": 7}, {"src": "audio/sfx10.m4a", "name": "程 4", "dur": "0:05", "bytes": 82270, "secs": 5}, {"src": "audio/sfx11.m4a", "name": "程 5", "dur": "0:09", "bytes": 145760, "secs": 9}, {"src": "audio/sfx12.m4a", "name": "程 6", "dur": "0:18", "bytes": 301148, "secs": 18}, {"src": "audio/sfx13.m4a", "name": "程 7", "dur": "0:12", "bytes": 189430, "secs": 12}, {"src": "audio/sfx14.m4a", "name": "程 8", "dur": "0:09", "bytes": 141242, "secs": 9}];
+  const LM_DESKTOP_SFX = [{"src": "audio/sfx01.m4a", "name": "開場", "dur": "0:18", "bytes": 274574, "secs": 18}, {"src": "audio/sfx02.m4a", "name": "開場 2", "dur": "0:10", "bytes": 180389, "secs": 10}, {"src": "audio/sfx03.m4a", "name": "金獅醫院", "dur": "1:17", "bytes": 1413779, "secs": 77}, {"src": "audio/sfx04.m4a", "name": "奧丁", "dur": "0:09", "bytes": 167679, "secs": 9}, {"src": "audio/sfx05.m4a", "name": "盲 1", "dur": "0:10", "bytes": 191030, "secs": 10}, {"src": "audio/sfx06.m4a", "name": "盲 2", "dur": "0:04", "bytes": 70179, "secs": 4}, {"src": "audio/sfx07.m4a", "name": "程 1", "dur": "0:12", "bytes": 229424, "secs": 12}, {"src": "audio/sfx08.m4a", "name": "程 2", "dur": "0:13", "bytes": 252310, "secs": 13}, {"src": "audio/sfx09.m4a", "name": "程 3", "dur": "0:07", "bytes": 137943, "secs": 7}, {"src": "audio/sfx10.m4a", "name": "程 4", "dur": "0:05", "bytes": 94241, "secs": 5}, {"src": "audio/sfx11.m4a", "name": "程 5", "dur": "0:09", "bytes": 166750, "secs": 9}, {"src": "audio/sfx12.m4a", "name": "程 6", "dur": "0:18", "bytes": 349712, "secs": 18}, {"src": "audio/sfx13.m4a", "name": "程 7", "dur": "0:12", "bytes": 213895, "secs": 12}, {"src": "audio/sfx14.m4a", "name": "程 8", "dur": "0:09", "bytes": 165231, "secs": 9}];
   function lmExtendAudioManifest() {
     if (!DATA || !DATA.audioManifest || !Array.isArray(DATA.audioManifest.files)) return;
     const files = DATA.audioManifest.files;
