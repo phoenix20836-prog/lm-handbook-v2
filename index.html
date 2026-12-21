@@ -648,6 +648,21 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 .slider-row input[type="range"] { flex: 1; accent-color: var(--role-accent); }
 .slider-row span.val { width: 38px; text-align: right; font-weight: 700; }
 
+/* v7: 音效板「預選再播」防誤點 */
+.dsfx-pad { touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.dsfx-pad.armed { border: 2px solid #FBBF24; box-shadow: 0 0 0 3px rgba(251,191,36,0.28), 0 0 14px rgba(251,191,36,0.35); background: rgba(251,191,36,0.16); }
+.dsfx-pad.armed .dsfx-arm { display: inline-block; }
+.dsfx-pad .dsfx-arm { display: none; align-self: flex-start; font-size: 10.5px; font-weight: 800; padding: 0 6px; border-radius: 999px; background: #FBBF24; color: #1A1205; line-height: 1.5; }
+.dsfx-pad.playing .dsfx-arm { background: #1A1205; color: #FBBF24; }
+.dsfx-pad.armed.playing { outline: 2px dashed #FBBF24; outline-offset: 2px; }
+.dsfx-tools { display: flex; flex-direction: column; gap: 5px; margin: 0 0 8px; }
+.dsfx-play { width: 100%; min-height: 40px; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 800; background: var(--warn); border: 1px solid var(--warn); color: #1A1205; touch-action: manipulation; }
+.dsfx-play:disabled { opacity: 0.45; cursor: not-allowed; background: var(--surface-2); border-color: var(--border); color: var(--text-dim); }
+.dsfx-hint { font-size: 11px; color: var(--text-dim); line-height: 1.4; }
+#drawer-sfx .dsfx-play { min-height: 52px; font-size: 15px; border-radius: 12px; }
+#drawer-sfx .dsfx-hint { font-size: 12px; }
+#mx-dsfx .dsfx-play { min-height: 36px; font-size: 12.5px; }
+
 /* Toast */
 #toast {
   position: fixed; top: 52px; left: 50%; transform: translateX(-50%);
@@ -1410,7 +1425,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         <span id="mx-dur">0:00</span>
       </div>
       <div class="mx-btns">
-        <button class="mx-btn primary" id="mx-play" disabled><span>▶ 播放</span><kbd class="k">Space</kbd></button>
+        <button class="mx-btn primary" id="mx-play" disabled><span>▶ 播放</span></button>
         <button class="mx-btn" id="mx-fade" disabled><span>淡出</span><kbd class="k">F</kbd></button>
         <button class="mx-btn" id="mx-mode">柔切</button>
         <button class="mx-btn loop-btn" id="mx-loop" title="單曲循環 開／關 (快捷鍵 L)" aria-pressed="true"><span>🔁 單曲循環</span><kbd class="k">L</kbd></button>
@@ -1421,16 +1436,15 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         <span class="val" id="mx-bgm-vol-val">100%</span>
       </div>
       <div class="mx-toggle-row">
-        <span>音效期間自動閃避（降至 45%）</span>
+        <span>音效期間自動閃避（降至 15%）</span>
         <button class="mx-mini on" id="mx-duck">開啟中</button>
       </div>
     </section>
 
     <section class="mx-card" id="mx-sfx">
-      <div class="mx-head"><h4>即時音效疊播板 SFX</h4><span class="mx-badge" id="mx-sfx-badge">無疊播</span></div>
-      <div id="mx-sfx-grid"></div>
+      <div class="mx-head"><h4>即時音效疊播板（14）</h4><span class="mx-badge" id="mx-sfx-badge">無疊播</span></div>
       <div id="mx-dsfx"></div>
-      <div id="mx-sfx-status">按 1–6 或點擊疊播，主音樂不中斷</div>
+      <div id="mx-sfx-status">點一下預選，再點一次或按「▶ 播放」觸發（防誤點）</div>
       <div class="mx-row">
         <label>音效音量</label>
         <input type="range" id="mx-sfx-vol" min="0" max="100" value="100">
@@ -1474,15 +1488,15 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
     <section id="qlab-panel" class="qlab-only" aria-label="QLab 音訊排程系統">
       <div id="qlab-transport">
-        <button id="qlab-go" title="執行待命 Cue 並推進 (快捷鍵 G)">
+        <button id="qlab-go" title="執行待命 Cue 並推進 (空白鍵 Space；G 亦可)">
           <span class="go-pill">▶ GO</span>
           <span class="go-label" id="qlab-go-label">就緒</span>
           <span class="go-meta" id="qlab-go-meta"></span>
-          <kbd class="k">G</kbd>
+          <kbd class="k">Space</kbd>
         </button>
         <div class="ql-nav">
-          <button class="ql-step" id="qlab-up" title="待命游標上移 ([)">▲</button>
-          <button class="ql-step" id="qlab-down" title="待命游標下移 (])">▼</button>
+          <button class="ql-step" id="qlab-up" title="待命游標上移 (↑ 或 [)">▲</button>
+          <button class="ql-step" id="qlab-down" title="待命游標下移 (↓ 或 ])">▼</button>
         </div>
         <div id="qlab-stat">
           <span class="st-pos" id="qlab-pos">0 / 0</span>
@@ -1657,7 +1671,6 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     </div>
   </div>
   <div class="drawer-body">
-    <div class="sfx-grid" id="sfx-grid"></div>
     <div id="mb-dsfx"></div>
     <div class="slider-row">
       <label>主音樂音量</label>
@@ -1670,7 +1683,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       <span class="val" id="sfx-vol-val">100%</span>
     </div>
     <div class="set-row">
-      <span>音效期間主音樂自動閃避（降至 45%）</span>
+      <span>音效期間主音樂自動閃避（降至 15%）</span>
       <button class="set-btn" id="duck-toggle">開啟中</button>
     </div>
     <div class="set-row">
@@ -1685,18 +1698,17 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   <div class="mac-help-card">
     <h3><span>⌨️ Mac 鍵盤快捷鍵</span><button class="mac-tbtn" id="mac-help-close">關閉 Esc</button></h3>
     <table>
-      <tr><td><kbd class="k">Space</kbd></td><td>主音樂 播放／暫停</td></tr>
-      <tr><td><kbd class="k">→</kbd> / <kbd class="k">J</kbd></td><td>下一個 Cue</td></tr>
+            <tr><td><kbd class="k">→</kbd> / <kbd class="k">J</kbd></td><td>下一個 Cue</td></tr>
       <tr><td><kbd class="k">Shift</kbd> + <kbd class="k">→</kbd></td><td>瞬切並推進下一個 Cue</td></tr>
       <tr><td><kbd class="k">←</kbd> / <kbd class="k">K</kbd></td><td>上一個 Cue</td></tr>
       <tr><td><kbd class="k">F</kbd></td><td>主音樂 1.5s 淡出（淡出中再按立刻瞬停）</td></tr>
-      <tr><td><kbd class="k">1</kbd>–<kbd class="k">6</kbd></td><td>觸發右側疊播板第 1–6 顆（音效不中斷主音樂）</td></tr>
+      <tr><td>音效板</td><td>點一下預選，再點一次或按「▶ 播放已選」才疊播（防誤點）</td></tr>
       <tr><td><kbd class="k">0</kbd> / <kbd class="k">Esc</kbd></td><td>一鍵只停音效（或關閉此視窗）</td></tr>
       <tr><td><kbd class="k">M</kbd></td><td>切換「只看我＋接話句」</td></tr>
       <tr><td><kbd class="k">T</kbd></td><td>切換 OLED 真暗色／紙感亮色</td></tr>
-      <tr><td><kbd class="k">G</kbd></td><td><b>QLab GO</b>：執行待命軌並自動推進（Pre-Wait 中再按立即開播）</td></tr>
+      <tr><td><kbd class="k">Space</kbd>（或 <kbd class="k">G</kbd>）</td><td><b>QLab GO</b>：執行待命軌並自動推進（Pre-Wait 中再按立即開播）</td></tr>
       <tr><td><kbd class="k">P</kbd></td><td><b>QLab PANIC</b>：全軌 1.5s 淡出＋取消倒數（再按立刻全軌瞬停）</td></tr>
-      <tr><td><kbd class="k">[</kbd> / <kbd class="k">]</kbd></td><td>QLab 待命游標 上移／下移</td></tr>
+      <tr><td><kbd class="k">↑</kbd> / <kbd class="k">↓</kbd>（或 <kbd class="k">[</kbd> / <kbd class="k">]</kbd>）</td><td>QLab 待命游標 上移（上一首）／下移（下一首）</td></tr>
       <tr><td><kbd class="k">Q</kbd></td><td>循環切換中欄視圖（文本＋QLab ／ 純 QLab ／ 純文本）</td></tr>
       <tr><td><kbd class="k">L</kbd></td><td><b>單曲循環</b>：切換目前主音樂的單曲循環（與 QLab 該軌 🔁 同步）</td></tr>
       <tr><td><kbd class="k">?</kbd></td><td>開啟／關閉快捷鍵提示</td></tr>
@@ -1713,7 +1725,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
-  const AUDIO_CACHE = "lm-v2-audio-v4";
+  const AUDIO_CACHE = "lm-v2-audio-v5";
   const KEY_STORAGE = "lm_v2_key";
   const STATE_STORAGE = "lm_v2_state";
 
@@ -1839,7 +1851,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   };
 
   // ==================== 桌面匯入音效（14） ====================
-  const LM_DESKTOP_SFX = [{"src": "audio/sfx01.m4a", "name": "開場", "dur": "0:18", "bytes": 285606, "secs": 18}, {"src": "audio/sfx02.m4a", "name": "開場 2", "dur": "0:10", "bytes": 153323, "secs": 10}, {"src": "audio/sfx03.m4a", "name": "金獅醫院", "dur": "1:17", "bytes": 1206176, "secs": 77}, {"src": "audio/sfx04.m4a", "name": "奧丁", "dur": "0:09", "bytes": 140202, "secs": 9}, {"src": "audio/sfx05.m4a", "name": "盲 1", "dur": "0:10", "bytes": 157787, "secs": 10}, {"src": "audio/sfx06.m4a", "name": "盲 2", "dur": "0:04", "bytes": 59250, "secs": 4}, {"src": "audio/sfx07.m4a", "name": "程 1", "dur": "0:12", "bytes": 192736, "secs": 12}, {"src": "audio/sfx08.m4a", "name": "程 2", "dur": "0:13", "bytes": 214147, "secs": 13}, {"src": "audio/sfx09.m4a", "name": "程 3", "dur": "0:07", "bytes": 116759, "secs": 7}, {"src": "audio/sfx10.m4a", "name": "程 4", "dur": "0:05", "bytes": 77266, "secs": 5}, {"src": "audio/sfx11.m4a", "name": "程 5", "dur": "0:09", "bytes": 141471, "secs": 9}, {"src": "audio/sfx12.m4a", "name": "程 6", "dur": "0:18", "bytes": 291640, "secs": 18}, {"src": "audio/sfx13.m4a", "name": "程 7", "dur": "0:12", "bytes": 181989, "secs": 12}, {"src": "audio/sfx14.m4a", "name": "程 8", "dur": "0:09", "bytes": 137306, "secs": 9}];
+  const LM_DESKTOP_SFX = [{"src": "audio/sfx01.m4a", "name": "開場", "dur": "0:18", "bytes": 296689, "secs": 18}, {"src": "audio/sfx02.m4a", "name": "開場 2", "dur": "0:10", "bytes": 156736, "secs": 10}, {"src": "audio/sfx03.m4a", "name": "金獅醫院", "dur": "1:17", "bytes": 1234165, "secs": 77}, {"src": "audio/sfx04.m4a", "name": "奧丁", "dur": "0:09", "bytes": 146041, "secs": 9}, {"src": "audio/sfx05.m4a", "name": "盲 1", "dur": "0:10", "bytes": 164535, "secs": 10}, {"src": "audio/sfx06.m4a", "name": "盲 2", "dur": "0:04", "bytes": 61119, "secs": 4}, {"src": "audio/sfx07.m4a", "name": "程 1", "dur": "0:12", "bytes": 198440, "secs": 12}, {"src": "audio/sfx08.m4a", "name": "程 2", "dur": "0:13", "bytes": 218216, "secs": 13}, {"src": "audio/sfx09.m4a", "name": "程 3", "dur": "0:07", "bytes": 119228, "secs": 7}, {"src": "audio/sfx10.m4a", "name": "程 4", "dur": "0:05", "bytes": 82270, "secs": 5}, {"src": "audio/sfx11.m4a", "name": "程 5", "dur": "0:09", "bytes": 145760, "secs": 9}, {"src": "audio/sfx12.m4a", "name": "程 6", "dur": "0:18", "bytes": 301148, "secs": 18}, {"src": "audio/sfx13.m4a", "name": "程 7", "dur": "0:12", "bytes": 189430, "secs": 12}, {"src": "audio/sfx14.m4a", "name": "程 8", "dur": "0:09", "bytes": 141242, "secs": 9}];
   function lmExtendAudioManifest() {
     if (!DATA || !DATA.audioManifest || !Array.isArray(DATA.audioManifest.files)) return;
     const files = DATA.audioManifest.files;
@@ -1847,14 +1859,25 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       if (!files.some((f) => f.path === x.src)) { files.push({ path: x.src, bytes: x.bytes, dur: x.secs }); DATA.audioManifest.total = (DATA.audioManifest.total || 0) + x.bytes; }
     });
   }
+  // v7: 音效板「預選再播」防誤點：點一下預選（待命），再點同一格或按「▶ 播放已選」才疊播
+  let lmArmedSfx = null; // { src, name }
   function lmRenderDesktopSfx(hostId) {
     const host = document.getElementById(hostId);
     if (!host || host.dataset.built === "1") return;
     host.dataset.built = "1";
     host.innerHTML = "";
-    const h = document.createElement("div");
-    h.className = "dsfx-head";
-    h.innerHTML = "<span>桌面匯入音效（14）</span><small>疊播・不中斷主音樂</small>";
+    const tools = document.createElement("div");
+    tools.className = "dsfx-tools";
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "dsfx-play";
+    play.disabled = true;
+    play.textContent = "▶ 播放已選：（尚未預選）";
+    play.addEventListener("click", () => lmPlayArmedSfx());
+    const hint = document.createElement("div");
+    hint.className = "dsfx-hint";
+    hint.textContent = "點一下預選，再點一次或按「▶ 播放」觸發（防誤點）";
+    tools.appendChild(play); tools.appendChild(hint);
     const g = document.createElement("div");
     g.className = "dsfx-grid";
     LM_DESKTOP_SFX.forEach((x) => {
@@ -1863,18 +1886,42 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       b.className = "dsfx-pad";
       b.dataset.src = x.src;
       b.dataset.n = x.name;
-      b.title = x.name + "（" + x.dur + "）";
+      b.title = x.name + "（" + x.dur + "）・點一下預選，再點一次播放";
       const st = document.createElement("strong"); st.textContent = x.name;
       const d = document.createElement("span"); d.className = "dsfx-dur"; d.textContent = x.dur;
-      b.appendChild(st); b.appendChild(d);
-      b.addEventListener("click", () => playSfx(x.src, x.name, b));
+      const arm = document.createElement("span"); arm.className = "dsfx-arm"; arm.textContent = "待命・再點播放";
+      b.appendChild(st); b.appendChild(d); b.appendChild(arm);
+      b.addEventListener("click", () => lmArmOrPlaySfx(x.src, x.name));
       g.appendChild(b);
     });
-    host.appendChild(h); host.appendChild(g);
+    host.appendChild(tools); host.appendChild(g);
+    lmSyncDesktopSfxPads();
+  }
+  function lmArmOrPlaySfx(src, name) {
+    if (lmArmedSfx && lmArmedSfx.src === src) { lmPlayArmedSfx(); return; }
+    lmArmedSfx = { src: src, name: name };
+    lmSyncDesktopSfxPads();
+    toast("已預選音效：" + name + "（再點一次或按「▶ 播放已選」觸發）");
+  }
+  function lmPlayArmedSfx() {
+    if (!lmArmedSfx) { toast("請先點一下音效預選"); return; }
+    const a = lmArmedSfx;
+    lmArmedSfx = null;
+    playSfx(a.src, a.name, null);
+    lmSyncDesktopSfxPads();
   }
   function lmSyncDesktopSfxPads() {
     const live = new Set(Array.from(activeSfx).map((x) => x.src));
-    document.querySelectorAll(".dsfx-pad[data-src]").forEach((b) => b.classList.toggle("playing", live.has(b.dataset.src)));
+    document.querySelectorAll(".dsfx-pad[data-src]").forEach((b) => {
+      b.classList.toggle("playing", live.has(b.dataset.src));
+      const armed = !!(lmArmedSfx && lmArmedSfx.src === b.dataset.src);
+      b.classList.toggle("armed", armed);
+      b.setAttribute("aria-pressed", armed ? "true" : "false");
+    });
+    document.querySelectorAll(".dsfx-play").forEach((p) => {
+      p.disabled = !lmArmedSfx;
+      p.textContent = lmArmedSfx ? ("▶ 播放已選：" + lmArmedSfx.name) : "▶ 播放已選：（尚未預選）";
+    });
   }
 
   function bootApp(data) {
@@ -1920,8 +1967,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       strip.appendChild(btn);
     });
 
-    // Build SFX Board
-    buildSfxBoard();
+    // v7: 舊 6 格音效板已移除，只保留桌面匯入的 14 個音效
     lmRenderDesktopSfx("mb-dsfx");
 
     // Bind all .mp audio buttons
@@ -2240,7 +2286,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   function effectiveBgmTargetVol() {
     const base = state.bgmVol;
-    if (state.ducking && activeSfx.size > 0) return base * 0.45;
+    if (state.ducking && activeSfx.size > 0) return base * 0.15;
     return base;
   }
 
@@ -2458,7 +2504,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     $("#mp-title").textContent = curBgm ? ("♪ " + curBgm.name) : "（尚未播放）";
     const modeTxt = state.cutMode === "hard" ? "⚡ 瞬切模式" : "柔切 1.4s";
     $("#mp-sub").textContent = bgmPlaying
-      ? ("播放中・" + modeTxt + (state.ducking && activeSfx.size > 0 ? "・閃避45%" : ""))
+      ? ("播放中・" + modeTxt + (state.ducking && activeSfx.size > 0 ? "・閃避15%" : ""))
       : (curBgm ? ("已暫停・" + modeTxt) : ("雙軌就緒・" + modeTxt));
 
     const playBtn = $("#mp-play-btn");
@@ -2496,7 +2542,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     mb.textContent = isHard ? "⚡ 瞬切" : "柔切";
     mb.classList.toggle("cut", isHard);
     $("#mode-toggle-drawer").textContent = isHard ? "⚡ 瞬切 0ms" : "柔切 1.4s";
-    $("#duck-toggle").textContent = state.ducking ? "開啟中 (45%)" : "已關閉";
+    $("#duck-toggle").textContent = state.ducking ? "開啟中 (15%)" : "已關閉";
     $("#bgm-vol").value = Math.round(state.bgmVol * 100);
     $("#bgm-vol-val").textContent = Math.round(state.bgmVol * 100) + "%";
     $("#sfx-vol").value = Math.round(state.sfxVol * 100);
@@ -2526,21 +2572,6 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   }
   $("#drawer-backdrop").addEventListener("click", closeDrawers);
   $$("[data-close]").forEach((b) => b.addEventListener("click", closeDrawers));
-
-  function buildSfxBoard() {
-    const grid = $("#sfx-grid");
-    grid.innerHTML = "";
-    DATA.sfxBoard.forEach((pad) => {
-      const btn = document.createElement("button");
-      btn.className = "sfx-pad" + (pad.ch === "m" ? " bgm-pad" : "");
-      btn.innerHTML = "<strong>" + pad.label + "</strong><span>" + pad.sub + "</span>";
-      btn.addEventListener("click", () => {
-        if (pad.ch === "s") playSfx(pad.src, pad.name, null);
-        else playBgm(pad.src, pad.name, 0, null, false);
-      });
-      grid.appendChild(btn);
-    });
-  }
 
   function renderPropsDrawer(mode) {
     $$("#drawer-props .seg-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.pview === mode));
@@ -2780,7 +2811,6 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   // ==================== MAC / DESKTOP CONSOLE (>= 1024px) ====================
   const macMQ = window.matchMedia("(min-width: 1024px)");
   const isMacLayout = () => macMQ.matches;
-  let macPads = [];
   let macSeeking = false;
 
   function macFmt(t) {
@@ -2888,54 +2918,6 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     });
   }
 
-  function buildMacPads() {
-    const grid = $("#mx-sfx-grid");
-    grid.innerHTML = "";
-    macPads = [];
-    const seen = new Set();
-    // 1) existing SFX board pads (SFX first)＋證人證詞主音頻（保留原播板第 2 格位置）
-    (DATA.sfxBoard || []).forEach((p) => {
-      if ((p.ch === "s" || lmIsWitnessSrc(p.src)) && p.src && !seen.has(p.src)) { seen.add(p.src); macPads.push({ ch: lmIsWitnessSrc(p.src) ? "m" : "s", src: p.src, name: p.name, label: p.label, sub: p.sub }); }
-    });
-    // 2) other distinct SFX used by cue cards
-    $$("button.mp[data-ch=s]").forEach((b) => {
-      const f = b.dataset.f;
-      if (f && !seen.has(f)) { seen.add(f); macPads.push({ ch: "s", src: f, name: b.dataset.n || "音效", label: "⚡ " + (b.dataset.n || "音效"), sub: "音效疊播・不中斷主音樂" }); }
-    });
-    // 3) fill remaining slots with the board's BGM shortcuts (clearly marked as 主音樂)
-    (DATA.sfxBoard || []).forEach((p) => {
-      if (macPads.length < 6 && p.ch !== "s" && p.src && !macPads.some((x) => x.src === p.src)) macPads.push({ ch: "m", src: p.src, name: p.name, label: p.label, sub: p.sub });
-    });
-    macPads = macPads.slice(0, 6);
-    for (let i = 0; i < 6; i++) {
-      const pad = macPads[i];
-      const btn = document.createElement("button");
-      btn.dataset.slot = String(i + 1);
-      if (!pad) {
-        btn.className = "mx-pad empty";
-        btn.innerHTML = '<span class="key">' + (i + 1) + '</span><strong>—</strong>';
-      } else {
-        btn.className = "mx-pad" + (pad.ch === "m" ? " bgm-pad" : "");
-        btn.dataset.src = pad.src;
-        btn.dataset.ch = pad.ch;
-        btn.innerHTML = '<span class="key">' + (i + 1) + '</span><strong></strong><span></span>';
-        btn.querySelector("strong").textContent = pad.label;
-        btn.querySelector("span:last-child").textContent = pad.sub || "";
-        btn.addEventListener("click", () => triggerMacPad(i));
-      }
-      grid.appendChild(btn);
-    }
-  }
-
-  function triggerMacPad(i) {
-    const pad = macPads[i];
-    if (!pad) return;
-    const el = $('#mx-sfx-grid .mx-pad[data-slot="' + (i + 1) + '"]');
-    if (el) { el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 140); }
-    if (pad.ch === "s") playSfx(pad.src, pad.name, null);
-    else playBgm(pad.src, pad.name, 0, null, false);
-  }
-
   function syncMacMixer() {
     if (!DATA) return;
     const bgmPlaying = !!(curBgm && !front.paused);
@@ -2946,7 +2928,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     badge.classList.toggle("live", bgmPlaying);
     const pb = $("#mx-play");
     pb.disabled = !curBgm;
-    pb.innerHTML = '<span>' + (bgmPlaying ? "⏸ 暫停" : "▶ 播放") + '</span><kbd class="k">Space</kbd>';
+    pb.innerHTML = '<span>' + (bgmPlaying ? "⏸ 暫停" : "▶ 播放") + '</span>';
     const fb = $("#mx-fade");
     fb.disabled = !bgmPlaying && !fadeOutActive;
     fb.innerHTML = '<span>' + (fadeOutActive ? "瞬停" : "淡出") + '</span><kbd class="k">F</kbd>';
@@ -2968,17 +2950,12 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     sb.classList.toggle("sfxlive", activeSfx.size > 0);
     const st = $("#mx-sfx-status");
     if (activeSfx.size) {
-      st.textContent = "⚡ " + Array.from(activeSfx).map((x) => x.name).join(" ＋ ") + (state.ducking ? "（主音樂閃避 45%）" : "");
+      st.textContent = "⚡ " + Array.from(activeSfx).map((x) => x.name).join(" ＋ ") + (state.ducking ? "（主音樂閃避 15%）" : "");
       st.classList.add("live");
     } else {
-      st.textContent = "按 1–6 或點擊疊播，主音樂不中斷";
+      st.textContent = lmArmedSfx ? ("已預選：" + lmArmedSfx.name + "・再點一次或按「▶ 播放已選」觸發") : "點一下預選，再點一次或按「▶ 播放」觸發（防誤點）";
       st.classList.remove("live");
     }
-    const live = new Set(Array.from(activeSfx).map((x) => x.src));
-    $$("#mx-sfx-grid .mx-pad[data-src]").forEach((b) => {
-      if (b.dataset.ch === "s") b.classList.toggle("playing", live.has(b.dataset.src));
-      else b.classList.toggle("playing", bgmPlaying && curBgm && curBgm.src === b.dataset.src);
-    });
     $("#mx-seek").classList.toggle("disabled", !curBgm);
     updateMacSeek();
   }
@@ -3080,7 +3057,6 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
   function initMacConsole() {
     buildMacActs();
-    buildMacPads();
     lmRenderDesktopSfx("mx-dsfx");
     syncMacAll();
   }
@@ -3145,10 +3121,12 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       if (activeSfx.size) stopAllSfx();
       return;
     }
-    if (k === " " || k === "Spacebar") {
+    if (e.code === "Space" || k === " " || k === "Spacebar") {
+      // v7: 空白鍵統一為 QLab GO（阻止捲頁與觸發焦點按鈕）
       e.preventDefault();
+      if (e.repeat) return;
       if (t && t.tagName === "BUTTON") t.blur();
-      if (curBgm) $("#mp-play-btn").click();
+      qlabGo();
       return;
     }
     if (k === "ArrowRight") { e.preventDefault(); advanceCue(!!e.shiftKey); return; }
@@ -3156,11 +3134,12 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (k === "ArrowLeft" || k === "k" || k === "K") { e.preventDefault(); retreatCue(); return; }
     if (k === "f" || k === "F") { e.preventDefault(); fadeOutBgm(); return; }
     if (k === "l" || k === "L") { e.preventDefault(); toggleBgmLoop(); return; }
-    if (/^[1-6]$/.test(k)) { e.preventDefault(); triggerMacPad(+k - 1); return; }
     if (k === "0") { e.preventDefault(); if (activeSfx.size) stopAllSfx(); return; }
     if (k === "m" || k === "M") { e.preventDefault(); $("#tb-onlyme-btn").click(); return; }
     if (k === "t" || k === "T") { e.preventDefault(); $("#tb-theme-btn").click(); return; }
     if (k === "g" || k === "G") { e.preventDefault(); qlabGo(); return; }
+    if (k === "ArrowDown") { e.preventDefault(); qlabStepStandby(1); lmScrollStandbyRow(); return; }
+    if (k === "ArrowUp") { e.preventDefault(); qlabStepStandby(-1); lmScrollStandbyRow(); return; }
     if (k === "p" || k === "P") { e.preventDefault(); qlabPanic(); return; }
     if (k === "[") { e.preventDefault(); qlabStepStandby(-1); return; }
     if (k === "]") { e.preventDefault(); qlabStepStandby(1); return; }
@@ -3642,6 +3621,13 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     return -1;
   }
 
+  function lmScrollStandbyRow() {
+    const sid = state.qlabStandby[qlabScopeKey()];
+    if (!sid) return;
+    const row = $("#qlab-list .ql-row[data-cid='" + CSS.escape(sid) + "']");
+    if (row) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
   function qlabStepStandby(dir) {
     if (!qlabCues.length) return;
     const cur = qlabGetStandbyIdx();
@@ -3995,7 +3981,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         '<button class="ql-ibtn qds-play" title="播放此小黑屋音樂（不推進主場 GO）">▶</button>' +
         '<span class="qds-rem"></span>';
       row.querySelector(".qds-room").textContent = "🔒 " + (cue.roomLabel || "小黑屋") + (cue.nofile ? "" : "");
-      row.querySelector(".qds-song").textContent = "♪ " + cue.name + (cue.nofile ? "（自備曲）" : "") + (cue.mergeCount > 1 ? " ×" + cue.mergeCount : "");
+      row.querySelector(".qds-song").textContent = "♪ " + cue.name + (cue.nofile ? "（自備曲）" : "");
       const cutB = row.querySelector(".qds-cut");
       const hard = cue.cut === "hard" || (cue.cut === "inherit" && state.cutMode === "hard");
       cutB.textContent = hard ? "⚡瞬切" : "柔切";
@@ -4153,7 +4139,6 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       if (cue.start > 0) badges.push('<span class="ql-badge">' + macFmt(cue.start) + ' 起播</span>');
       if (cue.nofile) badges.push('<span class="ql-badge nofile">自備曲</span>');
       if (cue.inserted) badges.push('<span class="ql-badge">自訂</span>');
-      if (cue.mergeCount > 1) badges.push('<span class="ql-badge merged" title="已合併 ' + cue.mergeCount + ' 張重複卡（含本幕頂部捷徑列）">×' + cue.mergeCount + '</span>');
       if (cue.palette && !cue.dark) badges.push('<span class="ql-badge palette" title="本幕頂部捷徑列按鈕">捷徑列</span>');
       if (qlabInDarkScope()) badges.push('<span class="ql-badge darkroom">🔒 ' + escapeHtmlLite(cue.actShort + "・" + (cue.roomLabel || "小黑屋")) + '</span>');
       else if (cue.zone === "readcue") badges.push('<span class="ql-badge readcue-badge" title="本幕底部「下一幕讀本 cue」">下一幕讀本</span>');
@@ -4473,40 +4458,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     const pop = $("#ql-sfx-pop");
     if (!pop || !DATA || !DATA.sfxBoard) return;
     pop.innerHTML = '<div class="pop-title">插入音效到待命列下方（不中斷 BGM）</div>';
-    const sfxItems = DATA.sfxBoard.filter((p) => p.ch === "s");
-    sfxItems.forEach((pad) => {
-      const b = document.createElement("button");
-      b.className = "pop-item";
-      b.innerHTML = "<strong>" + pad.label + "</strong><span>＋ 插入</span>";
-      b.addEventListener("click", () => {
-        const idx = qlabGetStandbyIdx();
-        const insertAt = idx >= 0 ? idx + 1 : qlabCues.length;
-        const newCue = {
-          id: "ins_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-          qid: "", actId: state.act, actShort: "插入",
-          src: pad.src, name: pad.name, ch: "s", start: 0, nofile: false,
-          context: "手動插入音效（" + (pad.sub || "疊播") + "）",
-          preWait: 0, cut: "inherit", autoFollow: false, skipped: false, inserted: true
-        };
-        let planAt = qlabPlanCues.length;
-        if (idx >= 0 && qlabCues[idx]) {
-          const mem = qlabRowMembers(qlabCues[idx]);
-          const last = mem[mem.length - 1];
-          const pi = qlabPlanIndexOf(last.id);
-          planAt = pi >= 0 ? pi + 1 : qlabPlanCues.length;
-        }
-        qlabPlanCues.splice(planAt, 0, newCue);
-        qlabApplyDedupe();
-        qlabPersistPlan();
-        qlabRenderList();
-        pop.classList.remove("show");
-        toast("已插入音效：" + pad.name);
-      });
-      pop.appendChild(b);
-    });
     const sep = document.createElement("div");
     sep.className = "pop-sep";
-    sep.textContent = "桌面匯入音效（14）";
+    sep.textContent = "音效疊播（14）";
     pop.appendChild(sep);
     LM_DESKTOP_SFX.forEach((x) => {
       const b = document.createElement("button");
@@ -4823,7 +4777,6 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       if (cue.start > 0) badges.push('<span class="mql-badge">' + macFmt(cue.start) + ' 起</span>');
       if (cue.nofile) badges.push('<span class="mql-badge">自備曲</span>');
       if (cue.inserted) badges.push('<span class="mql-badge">自訂</span>');
-      if (cue.mergeCount > 1) badges.push('<span class="mql-badge merged">×' + cue.mergeCount + '</span>');
       card.innerHTML =
         '<div class="mql-l1">' +
           '<span class="mql-st"></span>' +
@@ -4937,7 +4890,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         '<button type="button" class="mql-play mql-ds-play" title="播放此小黑屋音樂（不推進主場 GO）">▶</button>' +
         '<span class="mql-ds-rem"></span>';
       row.querySelector(".mql-ds-room").textContent = "🔒 " + (cue.roomLabel || "小黑屋");
-      row.querySelector(".mql-ds-song").textContent = "♪ " + cue.name + (cue.nofile ? "（自備曲）" : "") + (cue.mergeCount > 1 ? " ×" + cue.mergeCount : "");
+      row.querySelector(".mql-ds-song").textContent = "♪ " + cue.name + (cue.nofile ? "（自備曲）" : "");
       row.addEventListener("click", (ev) => { if (ev.target.closest("button")) return; qlabJumpToRoom(cue); });
       row.querySelector(".mql-ds-play").addEventListener("click", (ev) => { ev.stopPropagation(); qlabDarkPlay(cue); mqlSyncRows(); });
       row.querySelector(".mql-ds-loop").addEventListener("click", (ev) => {
