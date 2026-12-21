@@ -1450,7 +1450,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
         <input type="range" id="mx-sfx-vol" min="0" max="100" value="100">
         <span class="val" id="mx-sfx-vol-val">100%</span>
       </div>
-      <button id="mx-stop-sfx">⏹ 一鍵只停音效 <kbd class="k">0</kbd><kbd class="k">Esc</kbd></button>
+      <button id="mx-stop-sfx">⏹ 一鍵只停音效 <kbd class="k">0</kbd></button>
     </section>
   </aside>
 
@@ -1502,9 +1502,9 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
           <span class="st-pos" id="qlab-pos">0 / 0</span>
           <span class="st-live" id="qlab-live">待命</span>
         </div>
-        <button id="qlab-panic" title="全軌 1.5s 淡出＋取消倒數；淡出中再按瞬停 (快捷鍵 P)">
+        <button id="qlab-panic" title="全軌 1.5s 淡出＋取消倒數；淡出中再按瞬停 (快捷鍵 Esc；P 亦可)">
           <span>⏹ PANIC</span>
-          <kbd class="k">P</kbd>
+          <kbd class="k">Esc</kbd>
         </button>
       </div>
       <div class="ql-head">
@@ -1703,11 +1703,11 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       <tr><td><kbd class="k">←</kbd> / <kbd class="k">K</kbd></td><td>上一個 Cue</td></tr>
       <tr><td><kbd class="k">F</kbd></td><td>主音樂 1.5s 淡出（淡出中再按立刻瞬停）</td></tr>
       <tr><td>音效板</td><td>點一下預選，再點一次或按「▶ 播放已選」才疊播（防誤點）</td></tr>
-      <tr><td><kbd class="k">0</kbd> / <kbd class="k">Esc</kbd></td><td>一鍵只停音效（或關閉此視窗）</td></tr>
+      <tr><td><kbd class="k">0</kbd></td><td>一鍵只停音效（主音樂續播）</td></tr>
       <tr><td><kbd class="k">M</kbd></td><td>切換「只看我＋接話句」</td></tr>
       <tr><td><kbd class="k">T</kbd></td><td>切換 OLED 真暗色／紙感亮色</td></tr>
       <tr><td><kbd class="k">Space</kbd>（或 <kbd class="k">G</kbd>）</td><td><b>QLab GO</b>：執行待命軌並自動推進（Pre-Wait 中再按立即開播）</td></tr>
-      <tr><td><kbd class="k">P</kbd></td><td><b>QLab PANIC</b>：全軌 1.5s 淡出＋取消倒數（再按立刻全軌瞬停）</td></tr>
+      <tr><td><kbd class="k">Esc</kbd>（或 <kbd class="k">P</kbd>）</td><td><b>終止全部音樂與音效／QLab PANIC</b>：全軌 1.5s 淡出＋取消倒數（再按立刻全軌瞬停）；若僅開啟說明視窗或「＋ 插入音效」選單且無音樂播放，則先關閉該視窗</td></tr>
       <tr><td><kbd class="k">↑</kbd> / <kbd class="k">↓</kbd>（或 <kbd class="k">[</kbd> / <kbd class="k">]</kbd>）</td><td>QLab 待命游標 上移（上一首）／下移（下一首）</td></tr>
       <tr><td><kbd class="k">Q</kbd></td><td>循環切換中欄視圖（文本＋QLab ／ 純 QLab ／ 純文本）</td></tr>
       <tr><td><kbd class="k">L</kbd></td><td><b>單曲循環</b>：切換目前主音樂的單曲循環（與 QLab 該軌 🔁 同步）</td></tr>
@@ -3114,11 +3114,23 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const help = $("#mac-help");
     const k = e.key;
-    if (k === "Escape") {
+    if (k === "Escape" || e.code === "Escape") {
+      // v8: Esc＝終止全部音樂與音效（PANIC）；只有在沒有任何音樂／音效／倒數進行時，才先關閉說明視窗或插入音效選單
       e.preventDefault();
-      if (help.classList.contains("show")) { help.classList.remove("show"); return; }
-      if (openDrawerId) { closeDrawers(); return; }
-      if (activeSfx.size) stopAllSfx();
+      const pop = $("#ql-sfx-pop");
+      const helpOpen = help.classList.contains("show");
+      const popOpen = !!(pop && pop.classList.contains("show"));
+      const busy = !!(curBgm && !front.paused) || activeSfx.size > 0 || fadeOutActive || qlabPanicActive || (typeof qlabPreWaits !== "undefined" && qlabPreWaits.size > 0);
+      if (!busy && (helpOpen || popOpen)) {
+        if (helpOpen) help.classList.remove("show");
+        if (popOpen) pop.classList.remove("show");
+        return;
+      }
+      if (!busy && openDrawerId) { closeDrawers(); return; }
+      if (helpOpen) help.classList.remove("show");
+      if (popOpen) pop.classList.remove("show");
+      if (openDrawerId) closeDrawers();
+      qlabPanic();
       return;
     }
     if (e.code === "Space" || k === " " || k === "Spacebar") {
@@ -3859,7 +3871,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       }, 1560);
     }
 
-    toast("⏹ PANIC：全軌 1.5s 淡出（再按 P 立刻瞬停）");
+    toast("⏹ PANIC：全軌 1.5s 淡出（再按 Esc 立刻瞬停）");
     qlabSyncRowStates();
     qlabUpdateTransport();
   }
