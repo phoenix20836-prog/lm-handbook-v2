@@ -1361,6 +1361,147 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 @media (max-width: 360px) { #drawer-sfx .mql-tabs button { padding: 7px 8px; font-size: 12px; } .mql-scopes button { padding: 6px 7px; font-size: 12px; } }
 @media (min-width: 1024px) { #drawer-sfx .mql-tabs, #drawer-sfx #mql-expand, #mql-qlab { display: none !important; } }
 
+
+/* ===== lm v10: 小黑屋獨立外框（與主場環節明確區隔） ===== */
+#script-root .room.lm-droom {
+  position: relative;
+  margin: 20px 0 !important;
+  border-radius: 14px !important;
+  border: 2px solid #C084FC !important;
+  border-left: 5px solid #F59E0B !important;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.14), rgba(245, 158, 11, 0.05) 140px, rgba(168, 85, 247, 0.08)) !important;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.26), 0 0 22px rgba(168, 85, 247, 0.20), 0 10px 26px rgba(0, 0, 0, 0.35) !important;
+  overflow: hidden;
+  padding: 0 0 6px;
+}
+#script-root .room.lm-droom.my-room {
+  box-shadow: 0 0 0 2px var(--role-accent), 0 0 26px rgba(168, 85, 247, 0.35) !important;
+}
+#script-root .room.lm-droom > .lm-droom-head {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+  width: 100%;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.26), rgba(168, 85, 247, 0.30));
+  border-bottom: 2px solid rgba(245, 158, 11, 0.65);
+}
+#script-root .lm-droom-badge {
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 900; letter-spacing: 0.04em; line-height: 1.4;
+  color: #1A0F00; background: linear-gradient(90deg, #FBBF24, #F59E0B);
+  border: 1px solid #FDE68A;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+  white-space: nowrap;
+}
+#script-root .room.lm-droom > .lm-droom-head > .rh {
+  flex: 1 1 auto; min-width: 0;
+  padding: 0 !important; background: transparent !important; border: 0 !important;
+  font-size: 14.5px; font-weight: 900; color: #F5D0FE !important;
+}
+#script-root .room.lm-droom > .rm {
+  padding: 8px 16px;
+  border-bottom: 1px dashed rgba(192, 132, 252, 0.35);
+}
+#script-root .room.lm-droom > .rbody { padding: 10px 14px 8px; }
+#script-root .room.lm-droom .stage {
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px dashed rgba(192, 132, 252, 0.40);
+}
+#script-root .room.lm-droom .card { background: rgba(168, 85, 247, 0.07); border-color: rgba(192, 132, 252, 0.30); }
+#script-root .room.lm-droom button.mp {
+  background: rgba(168, 85, 247, 0.20) !important;
+  border: 1.5px solid #C084FC !important;
+  color: #F3E8FF !important;
+  box-shadow: inset 3px 0 0 #F59E0B;
+}
+#script-root .room.lm-droom button.mp::before { content: "🔒 "; font-size: 0.9em; }
+#script-root .room.lm-droom button.mp.playing {
+  background: #7E22CE !important; color: #fff !important;
+  box-shadow: inset 3px 0 0 #F59E0B, 0 0 0 2px rgba(192, 132, 252, 0.45);
+}
+/* 左側欄／手機道具抽屜：小黑屋配對卡片 */
+#mac-props .lm-droom-group, #props-content .lm-droom-group {
+  margin: 10px 0 12px; padding: 8px 8px 2px;
+  border: 2px solid rgba(192, 132, 252, 0.75);
+  border-left: 5px solid #F59E0B;
+  border-radius: 14px;
+  background: rgba(168, 85, 247, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+#mac-props .lm-droom-group > .prop-group-title, #props-content .lm-droom-group > .prop-group-title {
+  color: #F5D0FE !important;
+  padding: 2px 4px 7px; margin: 0 0 8px;
+  border-bottom: 1.5px solid rgba(245, 158, 11, 0.55);
+}
+.room-card.lm-droom-card {
+  position: relative;
+  border: 2px solid #C084FC !important;
+  border-left: 5px solid #F59E0B !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.14), rgba(245, 158, 11, 0.05)) !important;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.18);
+  padding: 10px 11px !important;
+  margin: 0 0 10px !important;
+}
+.room-card.lm-droom-card.mine { box-shadow: 0 0 0 2px var(--role-accent), 0 0 16px rgba(168, 85, 247, 0.28) !important; }
+.room-card .lm-droom-badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+  font-size: 11px; font-weight: 900; letter-spacing: 0.03em;
+  color: #1A0F00; background: linear-gradient(90deg, #FBBF24, #F59E0B);
+  border: 1px solid #FDE68A;
+}
+.room-card.lm-droom-card .room-card-title {
+  color: #F5D0FE !important;
+  padding-bottom: 6px; margin-bottom: 6px;
+  border-bottom: 1.5px solid rgba(245, 158, 11, 0.55);
+}
+.room-card.lm-droom-card .room-play {
+  background: rgba(168, 85, 247, 0.22) !important;
+  border: 1.5px solid #C084FC !important;
+  color: #F3E8FF !important;
+}
+.room-card.lm-droom-card .room-play::before { content: "🔒"; font-size: 0.9em; }
+/* Light mode */
+[data-theme="light"] #script-root .room.lm-droom {
+  border-color: #9333EA !important;
+  border-left-color: #D97706 !important;
+  background: linear-gradient(180deg, rgba(147, 51, 234, 0.10), rgba(217, 119, 6, 0.05) 140px, rgba(147, 51, 234, 0.05)) !important;
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.30), 0 6px 18px rgba(88, 28, 135, 0.14) !important;
+}
+[data-theme="light"] #script-root .room.lm-droom > .lm-droom-head {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.20), rgba(147, 51, 234, 0.16));
+  border-bottom-color: rgba(217, 119, 6, 0.60);
+}
+[data-theme="light"] #script-root .room.lm-droom > .lm-droom-head > .rh { color: #581C87 !important; }
+[data-theme="light"] #script-root .room.lm-droom .stage,
+[data-theme="light"] #script-root .room.lm-droom .card { background: rgba(147, 51, 234, 0.05); }
+[data-theme="light"] #script-root .room.lm-droom button.mp {
+  background: rgba(147, 51, 234, 0.10) !important;
+  border-color: #9333EA !important;
+  color: #581C87 !important;
+  box-shadow: inset 3px 0 0 #D97706;
+}
+[data-theme="light"] #script-root .room.lm-droom button.mp.playing { background: #7E22CE !important; color: #fff !important; }
+[data-theme="light"] #mac-props .lm-droom-group, [data-theme="light"] #props-content .lm-droom-group {
+  border-color: rgba(147, 51, 234, 0.7); border-left-color: #D97706; background: rgba(147, 51, 234, 0.05);
+  box-shadow: 0 3px 10px rgba(88, 28, 135, 0.10);
+}
+[data-theme="light"] #mac-props .lm-droom-group > .prop-group-title, [data-theme="light"] #props-content .lm-droom-group > .prop-group-title { color: #581C87 !important; }
+[data-theme="light"] .room-card.lm-droom-card {
+  border-color: #9333EA !important; border-left-color: #D97706 !important;
+  background: linear-gradient(180deg, rgba(147, 51, 234, 0.10), rgba(217, 119, 6, 0.04)) !important;
+  box-shadow: 0 4px 12px rgba(88, 28, 135, 0.10);
+}
+[data-theme="light"] .room-card.lm-droom-card .room-card-title { color: #581C87 !important; border-bottom-color: rgba(217, 119, 6, 0.55); }
+[data-theme="light"] .room-card.lm-droom-card .room-play { background: rgba(147, 51, 234, 0.10) !important; border-color: #9333EA !important; color: #581C87 !important; }
+[data-theme="light"] .room-card.lm-droom-card .room-play.playing { background: #7E22CE !important; color: #fff !important; }
+@media (max-width: 1023px) {
+  #script-root .room.lm-droom { margin: 18px 0 !important; }
+  #script-root .room.lm-droom > .lm-droom-head { padding: 9px 11px; }
+  #script-root .room.lm-droom > .rbody { padding: 9px 10px 7px; }
+  #script-root .room.lm-droom > .rm { padding: 7px 12px; }
+}
 </style>
 </head>
 <body>
@@ -1924,6 +2065,53 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     });
   }
 
+
+  // ==================== lm v10: 小黑屋獨立外框 ====================
+  const LM_DROOM_BADGE = "🔒 小黑屋・獨立環節";
+  function lmMakeDroomBadge(asDiv) {
+    const b = document.createElement(asDiv ? "div" : "span");
+    b.className = "lm-droom-badge";
+    b.textContent = LM_DROOM_BADGE;
+    return b;
+  }
+  function lmFrameDarkRooms() {
+    const root = $("#script-root");
+    if (!root) return;
+    $$(".room", root).forEach((room) => {
+      if (room.classList.contains("lm-droom")) return;
+      room.classList.add("lm-droom");
+      if (room.querySelector(":scope > .lm-droom-head")) return;
+      const head = document.createElement("div");
+      head.className = "lm-droom-head";
+      head.appendChild(lmMakeDroomBadge(false));
+      const rh = room.querySelector(":scope > .rh");
+      room.insertBefore(head, room.firstChild);
+      if (rh) head.appendChild(rh);
+    });
+  }
+  function lmDecorateRoomCards() {
+    $$(".room-card").forEach((card) => {
+      if (!card.classList.contains("lm-droom-card")) {
+        card.classList.add("lm-droom-card");
+        card.insertBefore(lmMakeDroomBadge(true), card.firstChild);
+      }
+      const parent = card.parentNode;
+      if (parent && !parent.classList.contains("lm-droom-group")) {
+        const group = document.createElement("div");
+        group.className = "lm-droom-group";
+        const prev = card.previousElementSibling;
+        parent.insertBefore(group, (prev && prev.classList.contains("prop-group-title")) ? prev : card);
+        if (prev && prev.classList.contains("prop-group-title")) group.appendChild(prev);
+        let n = card;
+        while (n && n.classList && n.classList.contains("room-card")) {
+          const nx = n.nextElementSibling;
+          group.appendChild(n);
+          n = nx;
+        }
+      }
+    });
+  }
+
   function bootApp(data) {
     DATA = data;
     lmExtendAudioManifest();
@@ -1933,6 +2121,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
 
     // Inject full verbatim script HTML
     $("#script-root").innerHTML = DATA.mainHtml;
+    lmFrameDarkRooms();
     lmPromoteWitnessAudio();
 
     // Open all <details class="flow"> by default for seamless Cue flow
@@ -2574,6 +2763,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   $$("[data-close]").forEach((b) => b.addEventListener("click", closeDrawers));
 
   function renderPropsDrawer(mode) {
+    try { setTimeout(lmDecorateRoomCards, 0); } catch (e) {}
     $$("#drawer-props .seg-tabs button").forEach((b) => b.classList.toggle("on", b.dataset.pview === mode));
     const box = $("#props-content");
     box.innerHTML = "";
@@ -2851,6 +3041,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
   }
 
   function renderMacProps() {
+    try { setTimeout(lmDecorateRoomCards, 0); } catch (e) {}
     if (!DATA) return;
     const box = $("#mac-props");
     box.innerHTML = "";
