@@ -2390,6 +2390,41 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     if (!hit) hit = (qlabPlanCues || []).find((c) => c.qid === id) || null;
     return hit;
   }
+  // T-22: 過場提示音 → default Auto-Follow ↓ (loop 1×)
+  function isTransitionCue(cue) {
+    if (!cue) return false;
+    const src = lmSrcKey(cue.src || "");
+    if (lmIsRainCue(cue)) return true;                                   // Thunder&Rain 讀本開始提示音
+    if (lmIsChainSrc(cue.src) || /(^|\/)a04\.m4a$/.test(src)) return true; // 開場電台音訊（暫停3秒後切下一首）
+    if (cue.ch === "s") {
+      if (lmIsWitnessSrc(src)) return false;                             // 證人證詞完整音頻
+      if (/(^|\/)(a26|a40)\.m4a$/.test(src)) return false;               // 以音效形式播放的讀本樂（Runaway / Wait）
+      return true;                                                     // 音效 cue（槍聲、桌面匯入音效…）
+    }
+    if (!src && /槍聲/.test(cue.name || "")) return true;
+    return false;
+  }
+  const QLAB_TRANS_AF_VER = 1;
+  function qlabApplyTransitionDefaults(saved, key) {
+    if (!state.qlabTransAfMig || typeof state.qlabTransAfMig !== "object") state.qlabTransAfMig = {};
+    const hasSaved = Array.isArray(saved) && saved.length > 0;
+    // saved plan written before this update: its stored autoFollow:false is the old default, not a user choice
+    const stale = hasSaved && state.qlabTransAfMig[key] !== QLAB_TRANS_AF_VER;
+    const savedAf = new Map();
+    if (hasSaved) saved.forEach((it) => { if (it && it.id && typeof it.autoFollow === "boolean") savedAf.set(it.id, it.autoFollow); });
+    qlabPlanCues.forEach((c) => {
+      if (!isTransitionCue(c)) return;
+      if (hasSaved && !stale && savedAf.has(c.id)) { c.autoFollow = savedAf.get(c.id); return; }
+      if (stale && savedAf.get(c.id) === true) { c.autoFollow = true; return; }
+      c.autoFollow = true;
+      if (state.qlabLoop && Object.prototype.hasOwnProperty.call(state.qlabLoop, c.id) && (!hasSaved || stale)) delete state.qlabLoop[c.id];
+    });
+    if (state.qlabTransAfMig[key] !== QLAB_TRANS_AF_VER) {
+      state.qlabTransAfMig[key] = QLAB_TRANS_AF_VER;
+      if (hasSaved) { try { qlabPersistPlan(); } catch (e) {} }
+      saveState();
+    }
+  }
   function qlabCueLoop(cue) {
     if (!cue) return false;
     const ov = state.qlabLoop || {};
@@ -3434,7 +3469,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
           const nofile = !src || btn.classList.contains("nofile");
           const context = qlabExtractContext(btn);
           const preWait = qlabDetectPreWait(btn, name);
-          const autoFollow = !!(DATA.chains && src && DATA.chains.some((c) => c.fromSrc === src));
+          const autoFollow = !!(DATA.chains && src && DATA.chains.some((c) => c.fromSrc === src)) || isTransitionCue({ src, name, ch });
           const mgBox = btn.closest(".mg");
           const mlEl = mgBox ? mgBox.querySelector(".ml") : null;
           const zone = mgBox ? "palette" : (btn.closest(".readcue") ? "readcue" : "flow");
@@ -3755,6 +3790,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
     }
 
     if (!qlabInDarkScope()) qlabApplyRainDefaults(base, Array.isArray(saved) && saved.length ? saved : null);
+    qlabApplyTransitionDefaults(saved, key);
     qlabApplyDedupe();
   }
 
@@ -4680,7 +4716,7 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
           qid: "", actId: state.act, actShort: "插入",
           src: x.src, name: x.name, ch: "s", start: 0, nofile: false,
           context: "手動插入音效（桌面匯入・" + x.dur + "）",
-          preWait: 0, cut: "inherit", autoFollow: false, skipped: false, inserted: true
+          preWait: 0, cut: "inherit", autoFollow: isTransitionCue({ src: x.src, name: x.name, ch: "s" }), skipped: false, inserted: true
         };
         let planAt = qlabPlanCues.length;
         if (idx >= 0 && qlabCues[idx]) {
@@ -4824,6 +4860,12 @@ button.mp .note { font-size: 11px; opacity: 0.8; margin-left: 2px; }
       const key = qlabScopeKey();
       delete state.qlabPlans[key];
       delete state.qlabStandby[key];
+      try {
+        (qlabPlanCues || []).forEach((c) => {
+          if (state.qlabLoop) delete state.qlabLoop[c.id];
+          (c.members || []).forEach((m) => { if (state.qlabLoop) delete state.qlabLoop[m.id]; });
+        });
+      } catch (e) {}
       saveState();
       qlabLoadActiveList();
       qlabRenderList();
